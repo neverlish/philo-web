@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { DISCOVERY_KIND_LABELS, saveDiscovery, type DiscoveryKind } from '@/lib/discoveries'
 import { DISCOVERY_FALLBACKS, DISCOVERY_PROMPTS, EPISODE_LINKS } from '@/lib/discovery-prompts'
 import { trackDiscovery } from '@/lib/posthog/discovery-events'
@@ -157,6 +158,19 @@ export function DiscoveryCard({ episode }: { episode: string }) {
           <p className="mt-3 whitespace-pre-wrap break-words font-serif text-xl leading-9">{choice.text}</p>
         </div>
         <p role="status" className="mt-4 text-sm leading-7">이 브라우저에 저장했어요. 다음 방문에서 지난 생각으로 다시 만날 수 있어요.</p>
+        {prompt.application && (
+          <div className="mt-6 border-t border-[#88704b]/30 pt-5">
+            <p className="text-xs leading-6 text-[#766347]">여기서 마쳐도 괜찮아요. 혹시 이 질문이 머무는 일이 있다면 —</p>
+            <Link
+              href={prompt.application.path}
+              prefetch={false}
+              onClick={() => trackDiscovery('discovery_application_clicked', { episode })}
+              className="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+            >
+              {prompt.application.label}로 가져가기 →
+            </Link>
+          </div>
+        )}
       </>}
     </section>
   )

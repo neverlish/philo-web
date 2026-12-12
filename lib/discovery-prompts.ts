@@ -3,6 +3,10 @@ import type { DiscoveryKind } from './discoveries'
 export type DiscoveryPrompt = {
   question: string
   suggestions: { kind: DiscoveryKind; text: string }[]
+  // Optional bridge into applying the question to one's own life.
+  // Deliberately absent where no genuine application path exists:
+  // not every philosophical experience should end in practice.
+  application?: { path: string; label: string }
 }
 
 // Human-curated closing lines, one per explorable question. These are editorial
@@ -17,6 +21,7 @@ export const DISCOVERY_PROMPTS: Record<string, DiscoveryPrompt> = {
     ],
   },
   aristotle: {
+    application: { path: '/practice/friendship', label: '친구에게 화가 난 날 연습' },
     question: '같은 말도, 상황이 다르면 달라질까?',
     suggestions: [
       { kind: 'distinction', text: '사정을 이해하는 것과 내 불편을 말하는 것은 함께 가능하다' },

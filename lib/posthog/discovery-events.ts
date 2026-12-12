@@ -13,6 +13,7 @@ const EVENTS = [
   'thought_episode_clicked',
   'thought_deleted',
   'home_recall_clicked',
+  'discovery_application_clicked',
 ] as const
 export type DiscoveryEvent = typeof EVENTS[number]
 
