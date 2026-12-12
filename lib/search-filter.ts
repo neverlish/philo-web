@@ -1,5 +1,6 @@
 export const SEARCH_FILTERS = [
   { value: 'all', label: '전체' },
+  { value: 'episodes', label: '탐구' },
   { value: 'philosophers', label: '철학자' },
   { value: 'quotes', label: '명언' },
   { value: 'topics', label: '가이드' },

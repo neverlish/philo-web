@@ -24,10 +24,32 @@ export interface SearchableQuote {
   concerns: string[] | null
 }
 
+export interface SearchableEpisode {
+  id: string
+  path: string
+  label: string
+  question: string
+  kind: 'explore' | 'practice'
+  keywords: string[]
+}
+
+// The interactive episodes are the core experience, so they are part of search.
+// Keywords are curated per episode rather than derived from page copy.
+export const EPISODE_SEARCH_INDEX: SearchableEpisode[] = [
+  { id: 'plato', path: '/explore/plato', label: '플라톤의 동굴', question: '보이는 것은, 전부일까?', kind: 'explore', keywords: ['동굴', '그림자', '플라톤', '국가', '시선', '빛', '보이는 것'] },
+  { id: 'aristotle', path: '/explore/aristotle', label: '아리스토텔레스의 중용', question: '같은 말도, 상황이 다르면 달라질까?', kind: 'explore', keywords: ['중용', '아리스토텔레스', '상황', '판단', '친구', '니코마코스 윤리학'] },
+  { id: 'descartes', path: '/explore/descartes', label: '데카르트의 방', question: '확실하다는 판단을, 잠시 멈출 수 있을까?', kind: 'explore', keywords: ['데카르트', '의심', '확신', '성찰', '방법적 회의'] },
+  { id: 'compare', path: '/explore/compare', label: '플라톤과 데카르트 비교', question: '두 의심은, 어디가 달랐을까?', kind: 'explore', keywords: ['비교', '플라톤', '데카르트', '의심', '동굴'] },
+  { id: 'friendship', path: '/practice/friendship', label: '친구에게 화가 난 날', question: '사정을 이해하는 것과 내 불편을 말하는 것은 함께 가능할까?', kind: 'practice', keywords: ['친구', '화', '서운', '연락', '약속', '인간관계'] },
+  { id: 'control', path: '/practice/control', label: '통제할 수 있는 것 나누기', question: '무엇이 내 선택이고, 무엇이 아닐까?', kind: 'practice', keywords: ['통제', '선택', '불안', '에픽테토스', '스토아'] },
+  { id: 'promise', path: '/practice/promise', label: '아무도 보지 않는다면', question: '아무도 보지 않아도, 약속을 지킬 이유가 있을까?', kind: 'practice', keywords: ['약속', '반지', '기게스', '정의', '플라톤', '국가', '보지 않는'] },
+]
+
 export interface ContentSearchResults {
   philosophers: SearchablePhilosopher[]
   topics: WisdomTopic[]
   quotes: SearchableQuote[]
+  episodes: SearchableEpisode[]
 }
 
 function normalize(value: string) {
@@ -61,7 +83,7 @@ export function searchContent(
   quotes: SearchableQuote[] = [],
 ): ContentSearchResults {
   const query = normalize(rawQuery)
-  if (!query) return { philosophers: [], topics: [], quotes: [] }
+  if (!query) return { philosophers: [], topics: [], quotes: [], episodes: [] }
 
   const rankedPhilosophers = philosophers
     .map((philosopher) => ({
@@ -120,5 +142,14 @@ export function searchContent(
     .sort((a, b) => b.score - a.score || a.item.text.localeCompare(b.item.text, 'ko'))
     .map(({ item }) => item)
 
-  return { philosophers: rankedPhilosophers, topics: rankedTopics, quotes: rankedQuotes }
+  const rankedEpisodes = EPISODE_SEARCH_INDEX
+    .map((episode) => ({
+      item: episode,
+      score: matchScore(query, [episode.label, episode.question], episode.keywords),
+    }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || a.item.label.localeCompare(b.item.label, 'ko'))
+    .map(({ item }) => item)
+
+  return { philosophers: rankedPhilosophers, topics: rankedTopics, quotes: rankedQuotes, episodes: rankedEpisodes }
 }

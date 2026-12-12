@@ -67,6 +67,26 @@ describe('searchContent', () => {
   })
 
   it('returns empty groups for a blank query', () => {
-    expect(searchContent('   ', philosophers, WISDOM_TOPIC_LIST, quotes)).toEqual({ philosophers: [], topics: [], quotes: [] })
+    expect(searchContent('   ', philosophers, WISDOM_TOPIC_LIST, quotes)).toEqual({ philosophers: [], topics: [], quotes: [], episodes: [] })
+  })
+})
+
+describe('episode search', () => {
+  it('finds interactive episodes by their themes', () => {
+    const byRing = searchContent('반지', [], []).episodes.map((item) => item.id)
+    expect(byRing).toContain('promise')
+    const byCave = searchContent('동굴', [], []).episodes.map((item) => item.id)
+    expect(byCave).toContain('plato')
+    const byControl = searchContent('통제', [], []).episodes.map((item) => item.id)
+    expect(byControl).toContain('control')
+  })
+
+  it('finds episodes by their questions', () => {
+    const found = searchContent('보이는 것은', [], []).episodes.map((item) => item.id)
+    expect(found[0]).toBe('plato')
+  })
+
+  it('returns no episodes for unrelated queries', () => {
+    expect(searchContent('니체의 근본 정신', [], []).episodes).toEqual([])
   })
 })

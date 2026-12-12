@@ -25,7 +25,7 @@ describe('search navigation', () => {
     render(<SearchPage philosophers={[]} topics={WISDOM_TOPIC_LIST} quotes={[]} initialQuery="불안" initialFilter="quotes" />)
     expect(screen.getByRole('button', { name: '명언 0' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.queryByRole('region', { name: '고민별 철학 가이드' })).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: '전체 결과 1개 보기' }))
+    fireEvent.click(screen.getByRole('button', { name: '전체 결과 2개 보기' }))
     expect(screen.getByRole('region', { name: '고민별 철학 가이드' })).toBeInTheDocument()
     expect(new URL(window.location.href).searchParams.has('type')).toBe(false)
   })

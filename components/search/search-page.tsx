@@ -31,7 +31,7 @@ export function SearchPage({ philosophers, topics, quotes, initialQuery, initial
     () => searchContent(trimmedQuery, philosophers, topics, quotes),
     [trimmedQuery, philosophers, topics, quotes],
   )
-  const total = results.philosophers.length + results.topics.length + results.quotes.length
+  const total = results.episodes.length + results.philosophers.length + results.topics.length + results.quotes.length
   const visibleCount = filter === 'all' ? total : results[filter].length
 
   const updateFilter = (nextFilter: SearchFilter) => {
@@ -64,7 +64,7 @@ export function SearchPage({ philosophers, topics, quotes, initialQuery, initial
     const found = searchContent(value, philosophers, topics, quotes)
     posthog?.capture('content_searched', {
       query: value,
-      result_count: found.philosophers.length + found.topics.length + found.quotes.length,
+      result_count: found.episodes.length + found.philosophers.length + found.topics.length + found.quotes.length,
     })
   }
 
@@ -171,6 +171,34 @@ export function SearchPage({ philosophers, topics, quotes, initialQuery, initial
                 ) : (
                   <p className="mt-3 text-sm leading-6 text-muted">짧은 단어로 다시 찾아보거나 추천 검색어를 선택해보세요.</p>
                 )}
+              </section>
+            )}
+
+            {(filter === 'all' || filter === 'episodes') && results.episodes.length > 0 && (
+              <section aria-labelledby="episode-results" className="mb-12">
+                <div className="mb-4 flex items-center justify-between border-b border-foreground/10 pb-3">
+                  <h2 id="episode-results" className="text-[10px] font-semibold tracking-[0.22em] text-muted">직접 해보는 탐구</h2>
+                  <span className="font-mono text-[10px] text-muted">{String(results.episodes.length).padStart(2, '0')}</span>
+                </div>
+                <div className="space-y-3">
+                  {results.episodes.map((episode) => (
+                    <Link
+                      key={episode.id}
+                      href={episode.path}
+                      onClick={() => posthog?.capture('search_result_clicked', { query: trimmedQuery, type: 'episode', id: episode.id })}
+                      className="group block rounded-2xl border border-foreground/10 bg-card p-5 transition hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-[0_10px_30px_rgba(44,36,32,0.07)]"
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <p className="text-[10px] font-semibold tracking-[0.18em] text-primary-readable">{episode.kind === 'practice' ? '생활 속 연습' : '질문 탐구'}</p>
+                          <h3 className="mt-2 font-serif text-xl leading-snug text-foreground">{episode.label}</h3>
+                        </div>
+                        <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
+                      </div>
+                      <p className="mt-3 text-sm leading-6 text-muted">{episode.question}</p>
+                    </Link>
+                  ))}
+                </div>
               </section>
             )}
 
