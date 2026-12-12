@@ -13,9 +13,9 @@ const scenes = [
 export function EverydayPhilosophy() {
   const [selected, setSelected] = useState(0)
   const scene = scenes[selected]
-  return <section aria-labelledby="everyday-heading" className="mb-9 pt-6 text-[#29372f]">
+  return <section aria-labelledby="everyday-heading" className="mb-9 pt-7 text-[#29372f]">
     <p className="mb-4 text-[10px] tracking-[0.22em] text-muted">오늘의철학 · 생활 속 사유</p>
-    <h1 id="everyday-heading" className="font-serif text-[30px] leading-[1.65] tracking-tight break-keep">오늘 마음에<br />남은 일이 있나요?</h1>
+    <h2 id="everyday-heading" className="font-serif text-[26px] leading-[1.65] tracking-tight break-keep">마음에 걸리는 일이<br />있다면, 여기서</h2>
     <p className="mt-4 text-sm leading-7 text-muted">정답을 서두르지 않아도 괜찮아요.<br />익숙한 일을 다른 눈으로 보는 데서 시작해요.</p>
 
     <fieldset className="ph-no-capture mt-6" data-private>

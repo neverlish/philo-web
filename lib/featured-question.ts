@@ -1,0 +1,40 @@
+export type FeaturedQuestion = {
+  episode: 'plato' | 'aristotle' | 'descartes'
+  question: string
+  hook: string
+  image: string
+  alt: string
+}
+
+// Curiosity-type entries that need no personal confession, rotating one per KST day.
+export const FEATURED_QUESTIONS: readonly FeaturedQuestion[] = [
+  {
+    episode: 'plato',
+    question: '보이는 것은, 전부일까?',
+    hook: '그림자만 보아온 사람이 시선을 돌리는 다섯 장면',
+    image: '/explorer/plato-scene-v2.webp',
+    alt: '어두운 돌벽에 드리워진 그림자와 빛을 그린 상징 회화',
+  },
+  {
+    episode: 'aristotle',
+    question: '같은 말도, 상황이 다르면 달라질까?',
+    hook: '약속에 늦은 친구에게 건넬 한마디를 세 가지 사정으로 바꿔보는 체험',
+    image: '/explorer/aristotle-scene-v2.webp',
+    alt: '마주한 두 사람의 손과 작은 잔을 그린 회화',
+  },
+  {
+    episode: 'descartes',
+    question: '확실하다는 판단을, 잠시 멈출 수 있을까?',
+    hook: '익숙한 방이 잠시 낯설어지는 시간',
+    image: '/explorer/descartes-scene-v2.webp',
+    alt: '흐린 창문과 물이 든 유리잔이 놓인 고요한 방을 그린 회화',
+  },
+] as const
+
+// Deterministic daily rotation: everyone in the same KST day meets the same question.
+export function getFeaturedQuestion(dateKST: string): FeaturedQuestion {
+  const [year, month, day] = dateKST.split('-').map(Number)
+  if (!year || !month || !day) return FEATURED_QUESTIONS[0]
+  const epochDay = Math.floor(Date.UTC(year, month - 1, day) / 86400000)
+  return FEATURED_QUESTIONS[((epochDay % FEATURED_QUESTIONS.length) + FEATURED_QUESTIONS.length) % FEATURED_QUESTIONS.length]
+}

@@ -17,8 +17,8 @@ import { usePostHog } from 'posthog-js/react';
 import Link from 'next/link';
 import { getTodayKST, getRecentDaysKST } from "@/lib/date";
 import { calculateStreak } from "@/lib/streak";
-import { trackExplorer } from "@/lib/posthog/explorer-events";
 import { EverydayPhilosophy } from "@/components/home/everyday-philosophy";
+import { FeaturedQuestion } from "@/components/home/featured-question";
 import { trackHomePractice } from "@/lib/posthog/home-practice-events";
 import { AI_INTERPRETATION_LABEL } from '@/lib/prescription-provenance';
 
@@ -51,9 +51,10 @@ export type CategoryFilter = { keyword?: string; region?: string; era?: string; 
 interface HomePageProps {
   initialPhilosophers: DbPhilosopher[];
   initialHasMore: boolean;
+  serverDate?: string;
 }
 
-export function HomePage({ initialPhilosophers, initialHasMore }: HomePageProps) {
+export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: HomePageProps) {
   const { user, loading } = useAuth();
   const posthog = usePostHog();
   const { show: showOnboarding, done: doneOnboarding } = useOnboarding();
@@ -177,6 +178,8 @@ export function HomePage({ initialPhilosophers, initialHasMore }: HomePageProps)
       <Header title="지혜의 다리" />
 
       <main className="flex-1 flex flex-col px-6 pt-2 pb-32 overflow-y-auto">
+        <FeaturedQuestion serverDate={serverDate} />
+        <div className="h-px w-full bg-primary/15 mt-2 mb-1" />
         <EverydayPhilosophy />
         <div className="px-6 py-3 text-center">
           <Link href="/opening" onClick={() => trackHomePractice('home_checkin_clicked')} className="text-sm text-primary underline underline-offset-4">
@@ -296,13 +299,6 @@ export function HomePage({ initialPhilosophers, initialHasMore }: HomePageProps)
           </div>
         )}
 
-        <Link href="/explore" prefetch={false}
-          onClick={() => trackExplorer('explorer_entry_clicked', 'index', { source: 'home' })}
-          className="mb-6 block border-y border-primary/20 py-6">
-          <span className="text-xs text-muted">글보다 장면이 편한 날 · 로그인 없이</span>
-          <p className="mt-2 font-serif text-2xl">그림 속에서 질문 만나기 →</p>
-          <p className="mt-2 text-xs leading-6 text-muted">플라톤의 동굴부터 생각의 관계 지도까지</p>
-        </Link>
 
         {/* 철학자 유형 테스트 배너 */}
         <Link

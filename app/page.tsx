@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { HomePage } from "@/components/home/home-page";
 import { supabase } from "@/lib/supabase";
 import type { DbPhilosopher } from "@/types";
+import { getTodayKST } from "@/lib/date";
 
 const PAGE_SIZE = 5;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://philo-web.vercel.app";
@@ -44,6 +45,7 @@ export default async function Page() {
       <HomePage
         initialPhilosophers={initialPhilosophers}
         initialHasMore={initialPhilosophers.length === PAGE_SIZE}
+        serverDate={getTodayKST()}
       />
     </>
   );

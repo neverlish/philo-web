@@ -26,7 +26,7 @@ it('switches the scene, question, image and destination together and can switch 
   const control = screen.getByRole('button', { name: '내 뜻대로 되지 않아요' })
   fireEvent.click(control)
   expect(control).toHaveAttribute('aria-pressed', 'true')
-  expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('내 뜻대로 되지 않는 날')
+  expect(screen.getByRole('heading', { level: 2, name: '내 뜻대로 되지 않는 날' })).toBeInTheDocument()
   expect(screen.getByRole('img').getAttribute('src')).not.toBe(firstImage)
   expect(screen.getByRole('link', { name: /이 장면에서 시작하기/ })).toHaveAttribute('href', '/practice/control')
   expect(screen.getByText(/작성 내용은 저장되지 않아요/)).toBeVisible()
@@ -38,7 +38,7 @@ it('switches the scene, question, image and destination together and can switch 
 
 it('opens with an everyday question and links directly to the public exercise', () => {
   render(<EverydayPhilosophy />)
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('오늘 마음에남은 일이 있나요?')
+  expect(screen.getByRole('heading', { level: 2, name: /마음에 걸리는 일이/ })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /이 장면에서 시작하기/ })).toHaveAttribute('href', '/practice/friendship')
   expect(screen.getByRole('link', { name: /내 뜻대로 되지 않는 날/ })).toHaveAttribute('href', '/practice/control')
 })
