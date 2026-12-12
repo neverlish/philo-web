@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: '통제할 수 있는 것 나누기 — 로그인 없는 3분 철학 연습',
   description: '걱정 속에서 내가 선택할 행동과 뜻대로 되지 않는 결과를 나눠보세요. 에픽테토스의 철학에서 착안한 무료 연습 도구로, 로그인이나 AI 전송 없이 사용할 수 있습니다.',
   alternates: { canonical: '/practice/control' },
-  openGraph: { title: '통제할 수 있는 것 나누기', description: '지금 선택할 수 있는 작은 행동 하나를 찾아보세요. 로그인 없이 쓰는 3분 철학 연습.', url: '/practice/control' },
+  openGraph: { title: '통제할 수 있는 것 나누기', description: '지금 선택할 수 있는 작은 행동 하나를 찾아보세요. 로그인 없이 쓰는 3분 철학 연습.', url: '/practice/control', images: ['/explorer/descartes-scene-v2.webp'] },
+  twitter: { card: 'summary_large_image', title: '통제할 수 있는 것 나누기', description: '에픽테토스의 구분에서 출발하는 3분 철학 연습.', images: ['/explorer/descartes-scene-v2.webp'] },
 }
 
 export default function ControlPage() {
