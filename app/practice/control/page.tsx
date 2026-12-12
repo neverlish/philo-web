@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ControlPractice } from '@/components/practice/control-practice'
 
 export const metadata: Metadata = {
@@ -19,6 +20,10 @@ export default function ControlPage() {
           <h1 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">통제할 수 있는 것<br />나누기</h1>
           <p className="mt-6 max-w-lg leading-8 text-[#655D56]">내가 바꿀 수 없는 결과와 지금 선택할 행동을 나눠보세요. 약 3분, 로그인 없이 나만의 다음 한 걸음을 정합니다.</p>
         </header>
+        <figure className="pt-10">
+          <Image src="/explorer/descartes-scene-v2.webp" alt="흐린 창문과 물이 든 유리잔이 놓인 고요한 방. 잠시 마음이 가라앉는 자리를 그린 회화" width={1536} height={1024} sizes="(max-width: 768px) calc(100vw - 40px), 720px" preload className="h-auto w-full" />
+          <figcaption className="mt-2 text-right text-[10px] text-[#655D56]">잠시 마음이 가라앉는 자리 · AI 생성 상상화</figcaption>
+        </figure>
         <section className="py-8 text-sm leading-7 text-[#655D56]" aria-label="사용 방법">
           <p>① 걱정을 짧게 적고 → ② 두 칸으로 나눈 뒤 → ③ 오늘 할 행동 하나를 정해보세요.</p>
           <p className="mt-2">예: 면접의 합격 여부는 내 뜻대로 정할 수 없지만, 예상 질문을 연습하는 행동은 선택할 수 있습니다.</p>

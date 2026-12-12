@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useId, useRef, useState } from 'react'
 import { AristotleTable } from '@/components/explorer/aristotle-table'
 import { EXPERIMENTS, REFLECTION_KEY, parseReflection, type ReflectionRecord } from '@/lib/friendship-reflection'
@@ -54,6 +55,10 @@ export function FriendshipReflection() {
     <p className="mb-3 mt-8 text-xs tracking-widest">생활 속 철학 · {step === 0 ? '한 가지 상황에서 시작하기' : `${step} / 4`}</p>
     <h1 ref={heading} tabIndex={-1} className="mb-6 font-serif text-3xl leading-relaxed focus:outline-none sm:text-4xl">{titles[step]}</h1>
     {step === 0 && <>
+      <figure className="mb-6">
+        <Image src="/explorer/aristotle-scene-v2.webp" alt="마주한 두 사람의 손과 작은 잔. 아직 건네지 않은 말이 머무는 탁자를 그린 회화" width={1536} height={1024} sizes="(max-width: 768px) calc(100vw - 48px), 672px" className="h-auto w-full" />
+        <figcaption className="mt-2 text-right text-[10px] text-muted">아직 건네지 않은 말 · AI 생성 상상화</figcaption>
+      </figure>
       <p className="text-base leading-8">친구가 약속에 늦었어요. 기다리는 동안 “나를 가볍게 여기는 걸까?”라는 생각이 들었어요. 이 장면에서 내 판단을 천천히 살펴볼까요?</p>
       <p className="mt-4 text-sm leading-7">제작진의 가상 상황입니다. 실제 일을 적어도, 이 예시로만 생각해도 괜찮아요. 이름 같은 개인 정보는 쓰지 않아도 됩니다.</p>
       <div className="mt-8 flex flex-wrap gap-3">

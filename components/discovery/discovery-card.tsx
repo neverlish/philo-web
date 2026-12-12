@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import { DISCOVERY_KIND_LABELS, saveDiscovery, type DiscoveryKind } from '@/lib/discoveries'
-import { DISCOVERY_FALLBACKS, DISCOVERY_PROMPTS } from '@/lib/discovery-prompts'
+import { DISCOVERY_FALLBACKS, DISCOVERY_PROMPTS, EPISODE_LINKS } from '@/lib/discovery-prompts'
 import { trackDiscovery } from '@/lib/posthog/discovery-events'
 
 const MAX_TEXT = 140
@@ -126,6 +127,12 @@ export function DiscoveryCard({ episode }: { episode: string }) {
 
       {phase === 'confirm' && choice && <>
         <div className="mt-5 border-y border-[#88704b]/50 px-1 py-6">
+          {EPISODE_LINKS[episode] && (
+            <figure className="mb-5">
+              <Image src={EPISODE_LINKS[episode].image} alt={EPISODE_LINKS[episode].imageAlt} width={1536} height={1024} sizes="(max-width: 768px) calc(100vw - 96px), 576px" className="h-auto w-full" />
+              <figcaption className="mt-2 text-[10px] text-[#766347]">이 장면에서 남기는 한 줄 · AI 생성 상상화</figcaption>
+            </figure>
+          )}
           <p className="text-[11px] tracking-widest text-[#715b3b]">{DISCOVERY_KIND_LABELS[choice.kind]}</p>
           <p className="mt-3 whitespace-pre-wrap break-words font-serif text-xl leading-9">{choice.text}</p>
         </div>
@@ -140,6 +147,12 @@ export function DiscoveryCard({ episode }: { episode: string }) {
 
       {phase === 'saved' && choice && <>
         <div className="mt-5 border-y border-[#88704b]/50 px-1 py-6">
+          {EPISODE_LINKS[episode] && (
+            <figure className="mb-5">
+              <Image src={EPISODE_LINKS[episode].image} alt={EPISODE_LINKS[episode].imageAlt} width={1536} height={1024} sizes="(max-width: 768px) calc(100vw - 96px), 576px" className="h-auto w-full" />
+              <figcaption className="mt-2 text-[10px] text-[#766347]">이 장면에서 남긴 한 줄 · AI 생성 상상화</figcaption>
+            </figure>
+          )}
           <p className="text-[11px] tracking-widest text-[#715b3b]">{DISCOVERY_KIND_LABELS[choice.kind]}</p>
           <p className="mt-3 whitespace-pre-wrap break-words font-serif text-xl leading-9">{choice.text}</p>
         </div>

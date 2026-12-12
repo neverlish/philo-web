@@ -65,11 +65,12 @@ export const DISCOVERY_FALLBACKS: { kind: DiscoveryKind; text: string }[] = [
 ]
 
 // Where each explorable question lives, for returning to it later.
-export const EPISODE_LINKS: Record<string, { path: string; label: string }> = {
-  plato: { path: '/explore/plato', label: '플라톤의 동굴' },
-  aristotle: { path: '/explore/aristotle', label: '아리스토텔레스의 중용' },
-  descartes: { path: '/explore/descartes', label: '데카르트의 방' },
-  compare: { path: '/explore/compare', label: '플라톤과 데카르트 비교' },
-  friendship: { path: '/practice/friendship', label: '친구에게 화가 난 날' },
-  control: { path: '/practice/control', label: '통제할 수 있는 것 나누기' },
+// The scene artwork travels with the question as a visual memory anchor.
+export const EPISODE_LINKS: Record<string, { path: string; label: string; image: string; imageAlt: string }> = {
+  plato: { path: '/explore/plato', label: '플라톤의 동굴', image: '/explorer/plato-scene-v2.webp', imageAlt: '어두운 돌벽에 드리워진 그림자와 빛을 그린 상징 회화' },
+  aristotle: { path: '/explore/aristotle', label: '아리스토텔레스의 중용', image: '/explorer/aristotle-scene-v2.webp', imageAlt: '마주한 두 사람의 손과 작은 잔을 그린 회화' },
+  descartes: { path: '/explore/descartes', label: '데카르트의 방', image: '/explorer/descartes-scene-v2.webp', imageAlt: '흐린 창문과 물이 든 유리잔이 놓인 고요한 방을 그린 회화' },
+  compare: { path: '/explore/compare', label: '플라톤과 데카르트 비교', image: '/explorer/academy-scene-v2.webp', imageAlt: '오래된 학문의 공간을 상상해 그린 회화' },
+  friendship: { path: '/practice/friendship', label: '친구에게 화가 난 날', image: '/explorer/aristotle-scene-v2.webp', imageAlt: '마주한 두 사람의 손과 작은 잔을 그린 회화' },
+  control: { path: '/practice/control', label: '통제할 수 있는 것 나누기', image: '/explorer/descartes-scene-v2.webp', imageAlt: '흐린 창문과 물이 든 유리잔이 놓인 고요한 방을 그린 회화' },
 }

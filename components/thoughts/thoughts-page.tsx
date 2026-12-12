@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowLeft } from 'lucide-react'
 import { formatInTimeZone } from 'date-fns-tz'
 import { DISCOVERY_KIND_LABELS, loadDiscoveries, removeDiscovery, type DiscoveryRecord } from '@/lib/discoveries'
@@ -66,7 +67,12 @@ export function ThoughtsPage() {
                   <p className="text-[11px] tracking-widest text-[#715b3b]">{DISCOVERY_KIND_LABELS[record.kind]}</p>
                   <p className="text-[11px] text-muted">{formatDay(record.savedAt)}</p>
                 </div>
-                <p className="mt-3 whitespace-pre-wrap break-words font-serif text-lg leading-8">{record.text}</p>
+                <div className="mt-3 flex items-start gap-4">
+                  {link && (
+                    <Image src={link.image} alt="" width={1536} height={1024} className="mt-1 h-16 w-24 flex-none object-cover" />
+                  )}
+                  <p className="whitespace-pre-wrap break-words font-serif text-lg leading-8">{record.text}</p>
+                </div>
                 {link && (
                   <Link
                     href={link.path}
