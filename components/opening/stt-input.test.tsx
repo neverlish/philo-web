@@ -22,16 +22,17 @@ vi.mock('framer-motion', async () => {
     AnimatePresence: ({ children }: { children?: React.ReactNode }) => React.createElement(React.Fragment, null, children),
   }
 })
+vi.mock('@/lib/posthog/concern-entry-events', () => ({ trackConcernEntry: vi.fn() }))
 vi.mock('@/lib/supabase/client', () => ({ supabase: { from: () => ({ upsert: async () => ({}) }) } }))
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); sessionStorage.clear(); vi.unstubAllGlobals(); vi.clearAllMocks(); authState.user = null })
 
 const previewPrescription = { title: '제목', subtitle: '부제', philosopher: { name: '철학자', school: '학파', era: '시대' }, quote: { text: '요약', meaning: '해설', application: '제안' } }
 
-const submitText = (value: string) => {
+const submitText = (value: string, mode: 'dialogue' | 'reading' = 'reading') => {
   fireEvent.click(screen.getByRole('button', { name: /글로 써도 돼요/ }))
   fireEvent.change(screen.getByPlaceholderText('지금 마음에 있는 이야기를 써주세요'), { target: { value } })
-  fireEvent.click(screen.getByRole('button', { name: '처방 받기' }))
+  fireEvent.click(screen.getByRole('button', { name: mode === 'dialogue' ? '대화하며 생각하기' : '정리된 관점 읽기' }))
 }
 
 describe('STT input prescription routing', () => {
@@ -53,6 +54,16 @@ describe('STT input prescription routing', () => {
     submitText('요즘 마음이 힘들어요')
     await waitFor(() => expect(router.push).toHaveBeenCalledWith('/prescription/ai/rx-1'))
     expect(fetchMock.mock.calls[0][0]).toBe('/api/prescription/generate')
+  })
+
+  it('offers dialogue as an equal first choice without spending an AI request', async () => {
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+    render(<STTInput />)
+    submitText('요즘 마음이 힘들어요', 'dialogue')
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith('/preview/dialogue'))
+    expect(sessionStorage.getItem('dialogueConcern')).toBe('요즘 마음이 힘들어요')
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 
   it('shows a recoverable error without losing input when the request fails', async () => {

@@ -9,8 +9,9 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/lib/supabase/client";
 import { usePostHog } from 'posthog-js/react'
 import { getTodayKST } from "@/lib/date"
+import { trackConcernEntry, type ConcernMode } from "@/lib/posthog/concern-entry-events"
 
-type Status = "idle" | "listening" | "done" | "generating" | "noInput" | "error";
+type Status = "idle" | "listening" | "choose" | "generating" | "noInput" | "error";
 
 export function STTInput() {
   const [status, setStatus] = useState<Status>("idle");
@@ -124,25 +125,29 @@ export function STTInput() {
         setStatus("noInput");
         return;
       }
-      setStatus("done");
-      saveCheckIn().then(() => {
-        generatePrescription(transcriptRef.current, 'voice');
-      });
+      setStatus("choose");
     };
 
     recognition.start();
   };
 
-  const handleTextSubmit = () => {
-    const concern = textInput.trim();
-    if (!concern) return;
-    setStatus("done");
-    saveCheckIn().then(() => {
-      generatePrescription(concern, 'text');
-    });
+  const chooseMode = (mode: ConcernMode, concern: string, inputMethod: 'voice' | 'text') => {
+    trackConcernEntry('concern_entry_submitted', mode, 'opening_input');
+    if (mode === 'dialogue') {
+      sessionStorage.setItem('dialogueConcern', concern);
+      saveCheckIn().finally(() => router.push('/preview/dialogue'));
+    } else {
+      saveCheckIn().then(() => generatePrescription(concern, inputMethod));
+    }
   };
 
-  const isActive = status === "listening" || status === "done" || status === "generating";
+  const resetInput = () => {
+    transcriptRef.current = "";
+    setTranscript("");
+    setStatus("idle");
+  };
+
+  const isActive = status === "listening" || status === "choose" || status === "generating";
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-10 text-center bg-background">
@@ -201,21 +206,27 @@ export function STTInput() {
               autoFocus
               value={textInput}
               onChange={(e) => setTextInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) handleTextSubmit();
-              }}
               placeholder="지금 마음에 있는 이야기를 써주세요"
               disabled={isActive}
               rows={4}
               className="w-full resize-none rounded-2xl border border-border bg-card px-5 py-4 text-base text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50 font-serif leading-relaxed"
             />
-            <button
-              onClick={handleTextSubmit}
-              disabled={!textInput.trim() || isActive}
-              className="mt-3 w-full py-3 rounded-2xl bg-primary text-primary-foreground text-sm font-medium disabled:opacity-40 transition-opacity"
-            >
-              {status === "generating" ? "처방 준비 중..." : "처방 받기"}
-            </button>
+            <div className="mt-3 space-y-2">
+              <button
+                onClick={() => chooseMode('dialogue', textInput.trim(), 'text')}
+                disabled={!textInput.trim() || isActive}
+                className="w-full py-3 rounded-2xl bg-primary text-primary-foreground text-sm font-medium disabled:opacity-40 transition-opacity"
+              >
+                대화하며 생각하기
+              </button>
+              <button
+                onClick={() => chooseMode('reading', textInput.trim(), 'text')}
+                disabled={!textInput.trim() || isActive}
+                className="w-full py-3 rounded-2xl border border-primary/30 text-sm font-medium text-foreground disabled:opacity-40 transition-opacity"
+              >
+                {status === "generating" ? "준비 중..." : "정리된 관점 읽기"}
+              </button>
+            </div>
             <button
               onClick={() => setTextMode(false)}
               disabled={isActive}
@@ -253,7 +264,7 @@ export function STTInput() {
             </div>
 
             <p className="text-sm font-medium text-primary mb-6">
-              {status === "listening" ? "듣고 있어요..." : status === "done" || status === "generating" ? "잘 들었어요" : "눌러서 이야기하기"}
+              {status === "listening" ? "듣고 있어요..." : status === "generating" ? "잘 들었어요" : "눌러서 이야기하기"}
             </p>
 
             {/* Text input toggle */}
@@ -272,6 +283,37 @@ export function STTInput() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Mode choice after voice input */}
+      {status === "choose" && !textMode && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full max-w-sm"
+        >
+          <p className="mb-4 text-sm text-muted">이 이야기를 어떻게 살펴볼까요?</p>
+          <div className="space-y-2">
+            <button
+              onClick={() => chooseMode('dialogue', transcriptRef.current, 'voice')}
+              className="w-full py-3 rounded-2xl bg-primary text-primary-foreground text-sm font-medium transition-opacity"
+            >
+              대화하며 생각하기
+            </button>
+            <button
+              onClick={() => chooseMode('reading', transcriptRef.current, 'voice')}
+              className="w-full py-3 rounded-2xl border border-primary/30 text-sm font-medium text-foreground transition-opacity"
+            >
+              정리된 관점 읽기
+            </button>
+          </div>
+          <button
+            onClick={resetInput}
+            className="mt-4 text-xs text-muted hover:text-foreground transition-colors underline underline-offset-4"
+          >
+            다시 입력하기
+          </button>
+        </motion.div>
+      )}
 
       {/* Generating feedback */}
       {status === "generating" && (
