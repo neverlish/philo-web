@@ -5,8 +5,8 @@ import { isCronAuthorized, initVapid, sendPushBatch } from '@/lib/push/send'
 
 const PAYLOAD = JSON.stringify({
   title: '오늘의철학',
-  body: '오늘 하루 마음속 고민을 철학으로 풀어볼까요?',
-  url: '/opening',
+  body: '오늘의 질문 하나, 잠시 머물러 살펴볼까요?',
+  url: '/',
   icon: '/favicon.ico',
 })
 
