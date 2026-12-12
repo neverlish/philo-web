@@ -1,4 +1,5 @@
 import type { DiscoveryKind } from './discoveries'
+import { WISDOM_TOPICS } from './wisdom-topics'
 
 export type DiscoveryPrompt = {
   question: string
@@ -87,4 +88,16 @@ export const EPISODE_LINKS: Record<string, { path: string; label: string; image:
   friendship: { path: '/practice/friendship', label: '친구에게 화가 난 날', image: '/explorer/aristotle-scene-v2.webp', imageAlt: '마주한 두 사람의 손과 작은 잔을 그린 회화' },
   control: { path: '/practice/control', label: '통제할 수 있는 것 나누기', image: '/explorer/descartes-scene-v2.webp', imageAlt: '흐린 창문과 물이 든 유리잔이 놓인 고요한 방을 그린 회화' },
   promise: { path: '/practice/promise', label: '아무도 보지 않는다면', image: '/explorer/plato-oil-v1.webp', imageAlt: '어두운 공간에 드리워진 그림자와 빛을 그린 회화' },
+}
+
+export type EpisodeLink = { path: string; label: string; image?: string; imageAlt?: string; accent?: string; symbol?: string }
+
+// Resolves where a saved line can be revisited. Exploration episodes carry their
+// scene artwork; wisdom guides carry their accent color and symbol instead.
+export function getEpisodeLink(episode: string): EpisodeLink | undefined {
+  const direct = EPISODE_LINKS[episode]
+  if (direct) return direct
+  const topic = WISDOM_TOPICS[episode]
+  if (topic) return { path: `/wisdom/${topic.slug}`, label: topic.shortTitle, accent: topic.accent, symbol: topic.symbol }
+  return undefined
 }

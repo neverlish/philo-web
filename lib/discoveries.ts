@@ -1,5 +1,5 @@
 export const DISCOVERIES_KEY = 'philo.discoveries.v1'
-export const DISCOVERY_KINDS = ['distinction', 'reason', 'question', 'unchanged', 'pause'] as const
+export const DISCOVERY_KINDS = ['distinction', 'reason', 'question', 'unchanged', 'pause', 'practice'] as const
 export type DiscoveryKind = typeof DISCOVERY_KINDS[number]
 
 export const DISCOVERY_KIND_LABELS: Record<DiscoveryKind, string> = {
@@ -8,6 +8,7 @@ export const DISCOVERY_KIND_LABELS: Record<DiscoveryKind, string> = {
   question: '남은 질문',
   unchanged: '생각은 그대로',
   pause: '판단 보류',
+  practice: '오늘 가져갈 하나',
 }
 
 export type DiscoveryRecord = {

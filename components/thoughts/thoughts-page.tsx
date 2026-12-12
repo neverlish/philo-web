@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { ArrowLeft } from 'lucide-react'
 import { formatInTimeZone } from 'date-fns-tz'
 import { DISCOVERY_KIND_LABELS, loadDiscoveries, removeDiscovery, type DiscoveryRecord } from '@/lib/discoveries'
-import { EPISODE_LINKS } from '@/lib/discovery-prompts'
+import { getEpisodeLink } from '@/lib/discovery-prompts'
 import { trackDiscovery } from '@/lib/posthog/discovery-events'
 
 function formatDay(savedAt: number): string {
@@ -60,7 +60,7 @@ export function ThoughtsPage() {
       ) : (
         <ul className="divide-y divide-[#35463d]/15">
           {records.map(record => {
-            const link = EPISODE_LINKS[record.episode]
+            const link = getEpisodeLink(record.episode)
             return (
               <li key={record.id} className="py-7">
                 <div className="flex items-baseline justify-between gap-3">
@@ -68,9 +68,13 @@ export function ThoughtsPage() {
                   <p className="text-[11px] text-muted">{formatDay(record.savedAt)}</p>
                 </div>
                 <div className="mt-3 flex items-start gap-4">
-                  {link && (
+                  {link && (link.image ? (
                     <Image src={link.image} alt="" width={1536} height={1024} className="mt-1 h-16 w-24 flex-none object-cover" />
-                  )}
+                  ) : (
+                    <span aria-hidden="true" className="mt-1 flex h-16 w-24 flex-none items-center justify-center" style={{ backgroundColor: `${link.accent}14` }}>
+                      <span className="font-serif text-2xl" style={{ color: link.accent }}>{link.symbol}</span>
+                    </span>
+                  ))}
                   <p className="whitespace-pre-wrap break-words font-serif text-lg leading-8">{record.text}</p>
                 </div>
                 {link && (

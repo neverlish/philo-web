@@ -1,6 +1,7 @@
 import posthog from 'posthog-js'
 import { DISCOVERY_KINDS, type DiscoveryKind } from '@/lib/discoveries'
 import { DISCOVERY_PROMPTS } from '@/lib/discovery-prompts'
+import { WISDOM_TOPICS } from '@/lib/wisdom-topics'
 
 const EVENTS = [
   'discovery_card_viewed',
@@ -24,7 +25,7 @@ export function trackDiscovery(event: DiscoveryEvent, properties: { episode?: st
   try {
     if (posthog.has_opted_out_capturing()) return
     const safe: Record<string, string> = {}
-    if (typeof properties.episode === 'string' && Object.hasOwn(DISCOVERY_PROMPTS, properties.episode)) safe.episode = properties.episode
+    if (typeof properties.episode === 'string' && (Object.hasOwn(DISCOVERY_PROMPTS, properties.episode) || Object.hasOwn(WISDOM_TOPICS, properties.episode))) safe.episode = properties.episode
     if (typeof properties.kind === 'string' && (DISCOVERY_KINDS as readonly string[]).includes(properties.kind)) safe.kind = properties.kind as DiscoveryKind
     posthog.capture(event, { ...safe, analytics_schema_version: 1 })
   } catch { /* Analytics cannot interrupt the ending. */ }

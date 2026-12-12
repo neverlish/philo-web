@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { WISDOM_TOPICS, WISDOM_TOPIC_LIST } from '@/lib/wisdom-topics'
+import { WisdomTakeaway } from '@/components/wisdom-takeaway'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://philo-web.vercel.app'
 
@@ -104,17 +105,7 @@ export default async function WisdomTopicPage({ params }: Props) {
           <section className="my-10 rounded-[2rem] bg-[#29231F] px-6 py-9 text-[#F4F0E8] sm:px-10 sm:py-12">
             <p className="text-[10px] font-semibold tracking-[0.26em] text-[#D6A46F]">TODAY&apos;S PRACTICE</p>
             <h2 className="mt-4 font-serif text-3xl">오늘 해볼 세 가지</h2>
-            <ol className="mt-8 divide-y divide-white/15">
-              {topic.practices.map((practice, index) => (
-                <li key={practice.title} className="grid grid-cols-[2rem_1fr] gap-3 py-5 first:pt-0 last:pb-0">
-                  <span className="font-mono text-xs text-white/40">{index + 1}</span>
-                  <div>
-                    <h3 className="font-serif text-lg">{practice.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-white/60">{practice.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <WisdomTakeaway slug={topic.slug} practices={topic.practices} accent={topic.accent} />
           </section>
 
           {topic.sources && (

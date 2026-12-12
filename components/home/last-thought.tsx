@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { loadDiscoveries, DISCOVERY_KIND_LABELS, type DiscoveryRecord } from '@/lib/discoveries'
-import { EPISODE_LINKS } from '@/lib/discovery-prompts'
+import { getEpisodeLink } from '@/lib/discovery-prompts'
 import { trackDiscovery } from '@/lib/posthog/discovery-events'
 
 // A reason to return that is not a streak: the line the user kept last time,
@@ -22,15 +22,19 @@ export function LastThought() {
   }, [])
 
   if (!record) return null
-  const link = EPISODE_LINKS[record.episode]
+  const link = getEpisodeLink(record.episode)
 
   return (
     <section aria-labelledby="last-thought-heading" className="mt-2 border-y border-[#88704b]/30 py-6">
       <p className="text-[10px] tracking-[0.22em] text-muted">지난번에 남긴 {DISCOVERY_KIND_LABELS[record.kind]}</p>
       <div className="mt-3 flex items-start gap-4">
-        {link && (
+        {link && (link.image ? (
           <Image src={link.image} alt="" width={1536} height={1024} className="mt-1 h-16 w-24 flex-none object-cover" />
-        )}
+        ) : (
+          <span aria-hidden="true" className="mt-1 flex h-16 w-24 flex-none items-center justify-center" style={{ backgroundColor: `${link.accent}14` }}>
+            <span className="font-serif text-2xl" style={{ color: link.accent }}>{link.symbol}</span>
+          </span>
+        ))}
         <blockquote className="font-serif text-lg leading-8 text-[#29372f]">{record.text}</blockquote>
       </div>
       <p id="last-thought-heading" className="mt-3 text-sm leading-7 text-muted">그때는 이렇게 생각했어요. 지금도 비슷한가요?</p>
