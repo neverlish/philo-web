@@ -53,6 +53,14 @@ export const DISCOVERY_PROMPTS: Record<string, DiscoveryPrompt> = {
       { kind: 'question', text: '이해와 경계를 함께 말하려면 어떻게 해야 할까?' },
     ],
   },
+  promise: {
+    question: '아무도 보지 않아도, 약속을 지킬 이유가 있을까?',
+    suggestions: [
+      { kind: 'distinction', text: '남의 눈 때문에 지키는 것과 나의 기준으로 지키는 것은 다르다' },
+      { kind: 'reason', text: '보이지 않을 때의 선택이 내 진짜 기준을 보여준다' },
+      { kind: 'question', text: '아무도 모를 때에도 지키고 싶은 약속은 무엇일까?' },
+    ],
+  },
   control: {
     question: '무엇이 내 선택이고, 무엇이 아닐까?',
     suggestions: [
@@ -78,4 +86,5 @@ export const EPISODE_LINKS: Record<string, { path: string; label: string; image:
   compare: { path: '/explore/compare', label: '플라톤과 데카르트 비교', image: '/explorer/academy-scene-v2.webp', imageAlt: '오래된 학문의 공간을 상상해 그린 회화' },
   friendship: { path: '/practice/friendship', label: '친구에게 화가 난 날', image: '/explorer/aristotle-scene-v2.webp', imageAlt: '마주한 두 사람의 손과 작은 잔을 그린 회화' },
   control: { path: '/practice/control', label: '통제할 수 있는 것 나누기', image: '/explorer/descartes-scene-v2.webp', imageAlt: '흐린 창문과 물이 든 유리잔이 놓인 고요한 방을 그린 회화' },
+  promise: { path: '/practice/promise', label: '아무도 보지 않는다면', image: '/explorer/plato-oil-v1.webp', imageAlt: '어두운 공간에 드리워진 그림자와 빛을 그린 회화' },
 }

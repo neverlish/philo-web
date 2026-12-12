@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { getFeaturedQuestion } from '@/lib/featured-question'
 import { getTodayKST } from '@/lib/date'
 import { trackExplorer } from '@/lib/posthog/explorer-events'
+import { trackHomePractice } from '@/lib/posthog/home-practice-events'
 
 // The front door for a first visit: one curiosity question that needs
 // no login, no confession, and no correct answer.
@@ -18,7 +19,7 @@ export function FeaturedQuestion({ serverDate }: { serverDate?: string }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setFeatured(current => current.episode === today.episode ? current : today)
   }, [])
-  const href = `/explore/${featured.episode}`
+  const href = featured.path
   return (
     <section aria-labelledby="featured-question-heading" className="pt-6 pb-2 text-[#29372f]">
       <p className="mb-4 text-[10px] tracking-[0.22em] text-muted">오늘의철학 · 오늘의 질문</p>
@@ -29,7 +30,10 @@ export function FeaturedQuestion({ serverDate }: { serverDate?: string }) {
       <Link
         href={href}
         prefetch={false}
-        onClick={() => trackExplorer('explorer_entry_clicked', featured.episode, { source: 'home' })}
+        onClick={() => {
+          if (featured.episode === 'promise') trackHomePractice('home_practice_opened', 'promise')
+          else trackExplorer('explorer_entry_clicked', featured.episode, { source: 'home' })
+        }}
         className="group mt-6 block border border-[#35463d]/20 bg-[#eeece3] p-3 focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <figure>

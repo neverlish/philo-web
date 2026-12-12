@@ -20,7 +20,7 @@ it('covers every question over consecutive days and survives malformed input', (
 
 it('points every question at an existing curiosity episode with an image', () => {
   for (const question of FEATURED_QUESTIONS) {
-    expect(['plato', 'aristotle', 'descartes']).toContain(question.episode)
+    expect(['plato', 'aristotle', 'descartes', 'promise']).toContain(question.episode)
     expect(question.image).toMatch(/^\/explorer\/.+\.webp$/)
     expect(question.question.length).toBeGreaterThan(0)
     expect(question.hook.length).toBeGreaterThan(0)

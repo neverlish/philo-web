@@ -1,5 +1,6 @@
 export type FeaturedQuestion = {
-  episode: 'plato' | 'aristotle' | 'descartes'
+  episode: 'plato' | 'aristotle' | 'descartes' | 'promise'
+  path: string
   question: string
   hook: string
   image: string
@@ -10,6 +11,7 @@ export type FeaturedQuestion = {
 export const FEATURED_QUESTIONS: readonly FeaturedQuestion[] = [
   {
     episode: 'plato',
+    path: '/explore/plato',
     question: '보이는 것은, 전부일까?',
     hook: '그림자만 보아온 사람이 시선을 돌리는 다섯 장면',
     image: '/explorer/plato-scene-v2.webp',
@@ -17,6 +19,7 @@ export const FEATURED_QUESTIONS: readonly FeaturedQuestion[] = [
   },
   {
     episode: 'aristotle',
+    path: '/explore/aristotle',
     question: '같은 말도, 상황이 다르면 달라질까?',
     hook: '약속에 늦은 친구에게 건넬 한마디를 세 가지 사정으로 바꿔보는 체험',
     image: '/explorer/aristotle-scene-v2.webp',
@@ -24,10 +27,19 @@ export const FEATURED_QUESTIONS: readonly FeaturedQuestion[] = [
   },
   {
     episode: 'descartes',
+    path: '/explore/descartes',
     question: '확실하다는 판단을, 잠시 멈출 수 있을까?',
     hook: '익숙한 방이 잠시 낯설어지는 시간',
     image: '/explorer/descartes-scene-v2.webp',
     alt: '흐린 창문과 물이 든 유리잔이 놓인 고요한 방을 그린 회화',
+  },
+  {
+    episode: 'promise',
+    path: '/practice/promise',
+    question: '아무도 보지 않아도, 약속을 지킬 이유가 있을까?',
+    hook: '투명해지는 반지를 손에 넣는 생각 실험',
+    image: '/explorer/plato-oil-v1.webp',
+    alt: '어두운 벽에 드리워진 그림자와 빛을 그린 회화',
   },
 ] as const
 
