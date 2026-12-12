@@ -15,10 +15,11 @@ import { ConcernSheet } from "@/components/home/concern-sheet";
 import { OnboardingSlides, useOnboarding } from "@/components/onboarding/onboarding-slides";
 import { usePostHog } from 'posthog-js/react';
 import Link from 'next/link';
-import { getTodayKST, getRecentDaysKST } from "@/lib/date";
+import { getTodayKST } from "@/lib/date";
 import { calculateStreak } from "@/lib/streak";
 import { EverydayPhilosophy } from "@/components/home/everyday-philosophy";
 import { FeaturedQuestion } from "@/components/home/featured-question";
+import { LastThought } from "@/components/home/last-thought";
 import { trackHomePractice } from "@/lib/posthog/home-practice-events";
 import { AI_INTERPRETATION_LABEL } from '@/lib/prescription-provenance';
 
@@ -65,11 +66,9 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
   const [showSheet, setShowSheet] = useState(false);
   const [prescriptionDismissed, setPrescriptionDismissed] = useState(false);
   const [streak, setStreak] = useState(0);
-  const [streakDates, setStreakDates] = useState<string[]>([]);
   const philosophersRef = useRef<HTMLDivElement>(null);
   const homeTrackedRef = useRef(false);
 
-  const last7Days = getRecentDaysKST(7);
 
   const handleCategorySelect = (index: number) => {
     setSelectedCategory(index);
@@ -87,7 +86,6 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
       .then(({ data }) => {
         if (!data) return;
         const dates = data.map((d) => d.check_in_date);
-        setStreakDates(dates);
         setStreak(calculateStreak(dates));
       });
   }, [user, loading]);
@@ -179,6 +177,7 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
 
       <main className="flex-1 flex flex-col px-6 pt-2 pb-32 overflow-y-auto">
         <FeaturedQuestion serverDate={serverDate} />
+        <LastThought />
         <div className="h-px w-full bg-primary/15 mt-2 mb-1" />
         <EverydayPhilosophy />
         <div className="px-6 py-3 text-center">
@@ -187,24 +186,6 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
           </Link>
           <p className="mt-1 text-xs text-muted">고민 없이 철학을 둘러봐도 괜찮아요.</p>
         </div>
-        {/* Streak mini widget — D */}
-        {user && streak > 0 && (
-          <div className="flex items-center gap-2.5 py-3 mb-1">
-            <div className="flex gap-1">
-              {last7Days.map((date) => (
-                <div
-                  key={date}
-                  className={`w-2 h-2 rounded-full transition-colors ${
-                    streakDates.includes(date) ? "bg-primary" : "bg-border"
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="text-xs text-muted">
-              {streak > 1 ? `${streak}일 연속` : "오늘 시작"}
-            </span>
-          </div>
-        )}
 
         {reflectionTarget && (
           <ReflectionCard

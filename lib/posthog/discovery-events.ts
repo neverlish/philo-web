@@ -9,6 +9,10 @@ const EVENTS = [
   'discovery_completed_unsaved',
   'discovery_dismissed',
   'discovery_storage_failed',
+  'thoughts_viewed',
+  'thought_episode_clicked',
+  'thought_deleted',
+  'home_recall_clicked',
 ] as const
 export type DiscoveryEvent = typeof EVENTS[number]
 

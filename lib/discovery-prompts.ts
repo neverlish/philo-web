@@ -63,3 +63,13 @@ export const DISCOVERY_FALLBACKS: { kind: DiscoveryKind; text: string }[] = [
   { kind: 'unchanged', text: '생각은 그대로지만, 이유는 더 분명해졌다' },
   { kind: 'pause', text: '아직 잘 모르겠다. 판단을 미뤄둔다' },
 ]
+
+// Where each explorable question lives, for returning to it later.
+export const EPISODE_LINKS: Record<string, { path: string; label: string }> = {
+  plato: { path: '/explore/plato', label: '플라톤의 동굴' },
+  aristotle: { path: '/explore/aristotle', label: '아리스토텔레스의 중용' },
+  descartes: { path: '/explore/descartes', label: '데카르트의 방' },
+  compare: { path: '/explore/compare', label: '플라톤과 데카르트 비교' },
+  friendship: { path: '/practice/friendship', label: '친구에게 화가 난 날' },
+  control: { path: '/practice/control', label: '통제할 수 있는 것 나누기' },
+}

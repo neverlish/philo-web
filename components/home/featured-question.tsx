@@ -14,6 +14,8 @@ export function FeaturedQuestion({ serverDate }: { serverDate?: string }) {
   useEffect(() => {
     // The server-rendered date can be stale on a statically generated page or across midnight KST.
     const today = getFeaturedQuestion(getTodayKST())
+    // Re-checking the day after hydration can only change anything across midnight KST or on stale static markup.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFeatured(current => current.episode === today.episode ? current : today)
   }, [])
   const href = `/explore/${featured.episode}`
