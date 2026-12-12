@@ -173,7 +173,7 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
       className="min-h-dvh flex flex-col max-w-md mx-auto bg-background shadow-2xl"
       aria-hidden={showOnboarding || undefined}
     >
-      <Header title="지혜의 다리" />
+      <Header title="오늘의철학" />
 
       <main className="flex-1 flex flex-col px-6 pt-2 pb-32 overflow-y-auto">
         <FeaturedQuestion serverDate={serverDate} />
