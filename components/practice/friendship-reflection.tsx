@@ -5,6 +5,7 @@ import { useId, useRef, useState } from 'react'
 import { AristotleTable } from '@/components/explorer/aristotle-table'
 import { EXPERIMENTS, REFLECTION_KEY, parseReflection, type ReflectionRecord } from '@/lib/friendship-reflection'
 import { trackExplorer } from '@/lib/posthog/explorer-events'
+import { DiscoveryCard } from '@/components/discovery/discovery-card'
 
 const button = 'min-h-11 border border-[#35463d] px-5 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-40'
 const field = 'mt-3 block min-h-28 w-full border border-[#35463d]/35 bg-[#faf9f5] p-4 text-base leading-7 focus-visible:outline-2 focus-visible:outline-[#35463d]'
@@ -96,6 +97,7 @@ export function FriendshipReflection() {
       <p className="mt-8 text-xs leading-6">저장은 선택이에요. 저장 버튼을 누를 때만 기존 기록 1건을 덮어씁니다. 이 브라우저에 암호화 없이 보관되므로 공용 기기에서는 저장하지 마세요. 서버·AI로 보내지 않으며, 브라우저 데이터를 지우면 복구할 수 없어요. 저장 후 30일이 지난 기록은 이어보지 않습니다.</p>
       <button className={`${button} mt-4 bg-[#35463d] text-white`} onClick={save}>이 기기에 저장하기</button>
       <p className="mt-4 text-sm leading-7">저장하지 않고 나가도 괜찮아요. 저장했다면 다음에 이 페이지의 “기록 이어보기”에서 돌아볼 수 있어요.</p>
+      <DiscoveryCard episode="friendship" />
     </>}
     {step > 0 && <button className={`${button} mt-6 mr-3`} onClick={() => go(step - 1)}>이전으로</button>}
     <div className="mt-8 border-t border-[#35463d]/20 pt-6">

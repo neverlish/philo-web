@@ -1,0 +1,65 @@
+import type { DiscoveryKind } from './discoveries'
+
+export type DiscoveryPrompt = {
+  question: string
+  suggestions: { kind: DiscoveryKind; text: string }[]
+}
+
+// Human-curated closing lines, one per explorable question. These are editorial
+// drafts the user confirms or replaces, never generated text or scoring.
+export const DISCOVERY_PROMPTS: Record<string, DiscoveryPrompt> = {
+  plato: {
+    question: '보이는 것은, 전부일까?',
+    suggestions: [
+      { kind: 'distinction', text: '익숙하게 보는 것과 실제로 아는 것은 다를 수 있다' },
+      { kind: 'question', text: '나는 지금 어떤 그림자를 전부라고 믿고 있을까?' },
+      { kind: 'reason', text: '시선을 돌리는 일이 불편한 이유를 조금 알 것 같다' },
+    ],
+  },
+  aristotle: {
+    question: '같은 말도, 상황이 다르면 달라질까?',
+    suggestions: [
+      { kind: 'distinction', text: '사정을 이해하는 것과 내 불편을 말하는 것은 함께 가능하다' },
+      { kind: 'reason', text: '누구에게·언제·무엇 때문에인지가 판단을 바꾼다' },
+      { kind: 'question', text: '반복된다면 어디까지 이해해야 할까?' },
+    ],
+  },
+  descartes: {
+    question: '확실하다는 판단을, 잠시 멈출 수 있을까?',
+    suggestions: [
+      { kind: 'distinction', text: '의심해보는 것과 사라졌다고 단정하는 것은 다르다' },
+      { kind: 'reason', text: '확실하다는 느낌과 근거 있는 확신은 다르다' },
+      { kind: 'question', text: '무엇까지 의심해봐야 안다고 말할 수 있을까?' },
+    ],
+  },
+  compare: {
+    question: '두 의심은, 어디가 달랐을까?',
+    suggestions: [
+      { kind: 'distinction', text: '같은 의심이라도 어디에서 출발하는지가 다르다' },
+      { kind: 'question', text: '내 의심은 동굴에 가까울까, 데카르트의 방에 가까울까?' },
+      { kind: 'reason', text: '무엇을 의심하는가보다 왜 의심하는가가 먼저였다' },
+    ],
+  },
+  friendship: {
+    question: '사정을 이해하는 것과 내 불편을 말하는 것은 함께 가능할까?',
+    suggestions: [
+      { kind: 'distinction', text: '일어난 사실과 내가 붙인 해석은 다르다' },
+      { kind: 'reason', text: '존중받고 있는지가 내 판단의 기준이었다' },
+      { kind: 'question', text: '이해와 경계를 함께 말하려면 어떻게 해야 할까?' },
+    ],
+  },
+  control: {
+    question: '무엇이 내 선택이고, 무엇이 아닐까?',
+    suggestions: [
+      { kind: 'distinction', text: '결과와 행동은 다른 칸에 있다' },
+      { kind: 'reason', text: '불안의 크기와 내가 할 수 있는 일의 크기는 다르다' },
+      { kind: 'question', text: '오늘 정한 한 걸음은 정말 내가 선택할 수 있는 일인가?' },
+    ],
+  },
+}
+
+// Always-available legitimate endings. Not knowing and deferring are valid results.
+export const DISCOVERY_FALLBACKS: { kind: DiscoveryKind; text: string }[] = [
+  { kind: 'unchanged', text: '생각은 그대로지만, 이유는 더 분명해졌다' },
+  { kind: 'pause', text: '아직 잘 모르겠다. 판단을 미뤄둔다' },
+]

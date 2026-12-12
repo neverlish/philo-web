@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { trackPractice } from '@/lib/posthog/practice-events'
+import { DiscoveryCard } from '@/components/discovery/discovery-card'
 
 const fields = [
   { key: 'concern', label: '지금 마음에 걸리는 일', placeholder: '예: 면접 결과가 걱정된다' },
@@ -44,11 +45,14 @@ export function ControlPractice() {
         </div>}
       </form>
       <div role="status" className="mt-6">
-        {done && <div className="border-l-2 border-[#9A5B38] bg-[#EAE2D5] p-6">
-          <h2 className="font-serif text-xl">오늘의 한 걸음을 정했어요</h2>
-          <p className="mt-3 whitespace-pre-wrap break-words leading-7">{values.action}</p>
-          <p className="mt-4 text-sm text-[#655D56]">결과를 보장하기보다, 정한 행동을 시도했는지 돌아보세요. 이 내용은 저장되지 않습니다.</p>
-        </div>}
+        {done && <>
+          <div className="border-l-2 border-[#9A5B38] bg-[#EAE2D5] p-6">
+            <h2 className="font-serif text-xl">오늘의 한 걸음을 정했어요</h2>
+            <p className="mt-3 whitespace-pre-wrap break-words leading-7">{values.action}</p>
+            <p className="mt-4 text-sm text-[#655D56]">결과를 보장하기보다, 정한 행동을 시도했는지 돌아보세요. 이 내용은 저장되지 않습니다.</p>
+          </div>
+          <DiscoveryCard episode="control" />
+        </>}
       </div>
     </section>
   )

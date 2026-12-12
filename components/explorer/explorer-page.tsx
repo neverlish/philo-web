@@ -4,6 +4,7 @@ import content from '@/lib/explorer/content.json'
 import { EXPLORER_PAGES, type ExplorerSlug } from '@/lib/explorer/pages'
 import { Experience } from './experience'
 import { ContinueExploring } from './continue-exploring'
+import { DiscoveryCard } from '@/components/discovery/discovery-card'
 import { VisualNotebook } from './visual-notebook'
 import { RelationshipPlate } from './relationship-plate'
 import { ComparisonSheet } from './comparison-sheet'
@@ -54,6 +55,7 @@ export function ExplorerPage({ slug }: { slug: ExplorerSlug }) {
         {page.paragraphs.map(text => <p key={text} className="my-4 text-sm leading-8">{text}</p>)}
         <SearchQuestions slug={slug} />
         <p className="mt-6 text-xs leading-6">서비스 개선을 위해 장면 이동·해설 열기 등의 사용 이벤트를 수집합니다. 선택한 답변 내용은 수집하지 않습니다. 체험에는 AI 호출이나 계정 저장이 없으며 새로고침하면 초기화됩니다.</p>
+        {['plato', 'aristotle', 'descartes', 'compare'].includes(slug) && <DiscoveryCard episode={slug} />}
         <ContinueExploring slug={slug} />
       </div>
     </section>
