@@ -48,6 +48,14 @@ export function ExplorerPage({ slug }: { slug: ExplorerSlug }) {
         <Link href="/practice/friendship" className="mt-4 inline-flex min-h-11 items-center underline underline-offset-4">내 상황으로 철학 연습하기 →</Link>
       </div>
     </aside>}
+    {slug === 'plato' && <aside className="bg-[#f2f0e9] px-6 py-12 text-[#29372f]">
+      <div className="mx-auto max-w-3xl border-y border-[#35463d]/20 py-8">
+        <p className="text-xs tracking-widest">같은 책의 다른 질문 · 『국가』 2권</p>
+        <h2 className="mt-3 font-serif text-2xl">아무도 보지 않는다면</h2>
+        <p className="mt-4 text-sm leading-8">투명해지는 반지를 손에 넣었다면, 그래도 약속을 지킬 이유가 있을까요? 글라우콘의 도전을 짧은 생각 실험으로 겪어보세요.</p>
+        <Link href="/practice/promise" className="mt-4 inline-flex min-h-11 items-center underline underline-offset-4">반지를 손에 넣기 →</Link>
+      </div>
+    </aside>}
     <section id="explorer-reading" className="bg-[#e7e9e2] px-6 py-14 text-[#29372f]">
       <div className="mx-auto max-w-3xl">
         <p className="text-xs tracking-widest">오늘의철학 · 로그인 없는 철학 입문</p>

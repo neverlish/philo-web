@@ -25,19 +25,9 @@
 
 ## 🐛 버그 / 기술 부채
 
-### KST 날짜 버그 — `toISOString().split('T')[0]` 금지 패턴 (5곳)
-CLAUDE.md 규칙 위반: UTC 기준이라 KST 자정~오전9시 사이에 전날 날짜로 처리됨.
-`lib/date.ts`의 `getTodayKST()` 로 교체 필요.
+### ✅ KST 날짜 버그 — 수정 완료 (c07c420)
+`toISOString().split` 패턴 5곳 모두 `getTodayKST()`로 교체됨. 코드베이스에 해당 패턴 없음 확인 (2026-12-12 재검증).
 
-| 파일 | 라인 | 용도 |
-|------|------|------|
-| `app/api/prescription/generate/route.ts` | 37 | 오늘 체크인 중복 방지 쿼리 |
-| `app/api/push/send-reminder/route.ts` | 30 | 오늘 체크인 여부 확인 |
-| `app/api/quotes/route.ts` | 29 | 오늘의 인용구 조회 |
-| `lib/supabase-server.ts` | 39 | 오늘 처방 조회 |
-| `app/profile/page.tsx` | 105 | KST 변환 후 split (의도적이나 패턴 통일 필요) |
-
----
 
 ## 5. 개선 후보
 

@@ -36,22 +36,40 @@ export function STTInput() {
     posthog?.capture('concern_submitted', {
       concern_length: concern.length,
       input_method: inputMethod,
+      is_logged_in: !!user,
     });
     setStatus("generating");
+    const request = new AbortController();
+    const timeout = setTimeout(() => request.abort(), 30000);
     try {
-      const res = await fetch('/api/prescription/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ concern }),
-      });
-      if (res.ok) {
+      if (user) {
+        const res = await fetch('/api/prescription/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ concern }),
+          signal: request.signal,
+        });
+        if (!res.ok) throw new Error();
         const { prescriptionId } = await res.json();
+        if (typeof prescriptionId !== 'string' || !prescriptionId) throw new Error();
         router.push(`/prescription/ai/${prescriptionId}`);
       } else {
-        setStatus('error');
+        const res = await fetch('/api/prescription/preview', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ concern }),
+          signal: request.signal,
+        });
+        if (!res.ok) throw new Error();
+        const { prescription: p } = await res.json();
+        if (![p?.title, p?.subtitle, p?.philosopher?.name, p?.philosopher?.school, p?.philosopher?.era, p?.quote?.text, p?.quote?.meaning, p?.quote?.application].every(value => typeof value === 'string' && value.trim())) throw new Error();
+        sessionStorage.setItem('previewPrescription', JSON.stringify({ ...p, concern }));
+        router.push('/preview/prescription');
       }
     } catch {
       setStatus('error');
+    } finally {
+      clearTimeout(timeout);
     }
   };
 
@@ -71,7 +89,19 @@ export function STTInput() {
     transcriptRef.current = "";
     setTranscript("");
 
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    type RecognitionInstance = {
+      lang: string;
+      continuous: boolean;
+      interimResults: boolean;
+      onstart: () => void;
+      onresult: (event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
+      onend: () => void;
+      start: () => void;
+    };
+    type RecognitionConstructor = new () => RecognitionInstance;
+    const speechWindow = window as Window & { SpeechRecognition?: RecognitionConstructor; webkitSpeechRecognition?: RecognitionConstructor };
+    const SpeechRecognition = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
+    if (!SpeechRecognition) { setTextMode(true); return; }
     const recognition = new SpeechRecognition();
 
     recognition.lang = "ko-KR";
@@ -83,7 +113,7 @@ export function STTInput() {
       posthog?.capture('stt_started');
     };
 
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event) => {
       const result = event.results[0][0].transcript;
       transcriptRef.current = result;
       setTranscript(result);

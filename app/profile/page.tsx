@@ -6,7 +6,7 @@ export const metadata: Metadata = { robots: { index: false, follow: false } }
 import { Header } from "@/components/navigation/header";
 import { LoginPrompt } from "@/components/auth/LoginPrompt";
 import { createClient } from "@/lib/supabase/server-auth";
-import { Settings, HelpCircle, Shield, ChevronRight, User } from "lucide-react";
+import { Settings, HelpCircle, Shield, ChevronRight, User, Feather } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { StreakCard } from "@/components/profile/streak-card";
@@ -115,6 +115,7 @@ export default async function ProfilePage() {
   };
 
   const menuItems: MenuItem[] = [
+    { icon: Feather, label: "생각의 흔적", description: "이 브라우저에 남긴 한 줄들", href: "/thoughts" },
     { icon: HelpCircle, label: "도움말", description: "앱 사용 가이드", href: "/profile/help" },
     { icon: Shield, label: "개인정보 처리방침", description: "데이터 처리 정책", href: "/profile/privacy" },
     { icon: Settings, label: "설정", description: "앱 설정", href: "/profile/settings" },
