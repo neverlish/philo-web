@@ -16,11 +16,60 @@ export function ResultTracker({ philosopherKey }: ResultTrackerProps) {
   const posthog = usePostHog();
 
   useEffect(() => {
-    posthog?.capture("quiz_result_viewed", { philosopher: philosopherKey });
+    const viaShare = new URLSearchParams(window.location.search).get('utm_source') === 'share'
+    posthog?.capture("quiz_result_viewed", { philosopher: philosopherKey, via_share: viaShare });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return null;
+}
+
+interface ShareLandingBannerProps {
+  philosopherName: string;
+}
+
+export function ShareLandingBanner({ philosopherName }: ShareLandingBannerProps) {
+  const posthog = usePostHog();
+  const [isShareLanding, setIsShareLanding] = useState(false);
+
+  useEffect(() => {
+    // Query string must be read after hydration to match server markup.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsShareLanding(new URLSearchParams(window.location.search).get('utm_source') === 'share')
+  }, []);
+
+  if (!isShareLanding) return null;
+
+  return (
+    <section
+      className="rounded-2xl p-6 mb-8"
+      style={{
+        background: 'linear-gradient(135deg, #2C2420 0%, #3d2e28 100%)',
+        boxShadow: '0 8px 32px rgba(44,36,32,0.18)',
+      }}
+    >
+      <p className="text-white/50 text-[11px] tracking-widest uppercase mb-2 font-sans">
+        친구가 공유한 결과예요
+      </p>
+      <h3 className="font-serif text-white text-xl font-bold leading-snug mb-3">
+        당신은 어떤 철학자에<br />가까운 사람인가요?
+      </h3>
+      <p className="text-white/65 text-sm leading-relaxed mb-5 font-sans">
+        아래는 친구의 결과({philosopherName}형)예요. 8개의 질문에 답하면 당신의 유형도 알려드려요.
+      </p>
+      <Link
+        href="/type"
+        onClick={() => posthog?.capture("quiz_share_landing_cta_clicked", { philosopher_result: philosopherName })}
+        className="flex items-center justify-center w-full py-3.5 rounded-xl font-serif font-medium text-sm tracking-wide text-white transition-all active:scale-[0.98]"
+        style={{
+          background: "rgba(255,255,255,0.14)",
+          border: "1px solid rgba(255,255,255,0.25)",
+        }}
+      >
+        나도 테스트하기
+      </Link>
+    </section>
+  );
 }
 
 interface MbtiBannerProps {

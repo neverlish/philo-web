@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, RotateCcw, Quote, Heart, Sparkles } from 'lucide-react'
 import { PHILOSOPHER_TYPES, type PhilosopherKey } from '@/lib/quiz'
-import { ResultTracker, ResultCta, MbtiBanner } from '@/components/type/result-tracker'
+import { ResultTracker, ResultCta, MbtiBanner, ShareLandingBanner } from '@/components/type/result-tracker'
 
 interface Props {
   params: Promise<{ key: string }>
@@ -60,6 +60,7 @@ export default async function ResultPage({ params }: Props) {
       </header>
 
       <main className="flex-1 px-6 pt-6 pb-16">
+        <ShareLandingBanner philosopherName={type.name} />
         {/* 유형 Hero */}
         <section className="mb-10">
           <p className="text-muted text-xs tracking-widest uppercase mb-3 font-sans">
