@@ -5,8 +5,8 @@ export const metadata: Metadata = {
   title: '이 삶이 영원히 반복된다면 — 니체 영원회귀 철학 탐구',
   description: '같은 삶을 영원히 다시 산다면 다시 살겠다고 말할 수 있을까? 니체의 영원회귀 생각 실험을 짧은 체험으로. 로그인 없이, 고백 없이 시작하는 철학 입문.',
   alternates: { canonical: '/practice/recurrence' },
-  openGraph: { title: '이 삶이 영원히 반복된다면', description: '니체가 가장 무거운 무게라 부른 질문을 직접 겪어보세요.', url: '/practice/recurrence', images: ['/explorer/friedrich-wanderer-pd.webp'] },
-  twitter: { card: 'summary_large_image', title: '이 삶이 영원히 반복된다면 — 니체 영원회귀', description: '니체의 생각 실험을 짧은 체험으로.', images: ['/explorer/friedrich-wanderer-pd.webp'] },
+  openGraph: { title: '이 삶이 영원히 반복된다면', description: '니체가 가장 무거운 무게라 부른 질문을 직접 겪어보세요.', url: '/practice/recurrence', images: ['/cards/recurrence'] },
+  twitter: { card: 'summary_large_image', title: '이 삶이 영원히 반복된다면 — 니체 영원회귀', description: '니체의 생각 실험을 짧은 체험으로.', images: ['/cards/recurrence'] },
 }
 
 export default function RecurrencePage() {

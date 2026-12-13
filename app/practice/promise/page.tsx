@@ -5,8 +5,8 @@ export const metadata: Metadata = {
   title: '아무도 보지 않는다면 — 기게스의 반지 철학 탐구',
   description: '아무도 보지 않아도 약속을 지킬 이유가 있을까? 플라톤 『국가』 2권의 생각 실험을 짧은 체험으로. 로그인 없이, 고백 없이 시작하는 철학 입문.',
   alternates: { canonical: '/practice/promise' },
-  openGraph: { title: '아무도 보지 않는다면', description: '반지를 끼면 아무도 나를 볼 수 없습니다. 그래도 약속을 지킬 이유가 있을까요?', url: '/practice/promise', images: ['/explorer/plato-oil-v1.webp'] },
-  twitter: { card: 'summary_large_image', title: '아무도 보지 않는다면 — 기게스의 반지', description: '플라톤의 생각 실험을 짧은 체험으로.', images: ['/explorer/plato-oil-v1.webp'] },
+  openGraph: { title: '아무도 보지 않는다면', description: '반지를 끼면 아무도 나를 볼 수 없습니다. 그래도 약속을 지킬 이유가 있을까요?', url: '/practice/promise', images: ['/cards/promise'] },
+  twitter: { card: 'summary_large_image', title: '아무도 보지 않는다면 — 기게스의 반지', description: '플라톤의 생각 실험을 짧은 체험으로.', images: ['/cards/promise'] },
 }
 
 export default function PromisePage() {

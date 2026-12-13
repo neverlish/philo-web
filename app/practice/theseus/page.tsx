@@ -5,8 +5,8 @@ export const metadata: Metadata = {
   title: '모든 판자가 바뀐 배는 — 테세우스의 배 철학 탐구',
   description: '모든 부분이 바뀌어도 같은 것일까? 테세우스의 배 생각 실험을 짧은 체험으로. 로그인 없이, 고백 없이 시작하는 철학 입문.',
   alternates: { canonical: '/practice/theseus' },
-  openGraph: { title: '모든 판자가 바뀐 배는', description: '판자가 모두 바뀐 배는 아직도 테세우스의 배일까요? 이천 년 된 질문을 직접 겪어보세요.', url: '/practice/theseus', images: ['/explorer/theseus-ship-pd.webp'] },
-  twitter: { card: 'summary_large_image', title: '모든 판자가 바뀐 배는 — 테세우스의 배', description: '이천 년 된 질문을 짧은 체험으로.', images: ['/explorer/theseus-ship-pd.webp'] },
+  openGraph: { title: '모든 판자가 바뀐 배는', description: '판자가 모두 바뀐 배는 아직도 테세우스의 배일까요? 이천 년 된 질문을 직접 겪어보세요.', url: '/practice/theseus', images: ['/cards/theseus'] },
+  twitter: { card: 'summary_large_image', title: '모든 판자가 바뀐 배는 — 테세우스의 배', description: '이천 년 된 질문을 짧은 체험으로.', images: ['/cards/theseus'] },
 }
 
 export default function TheseusPage() {
