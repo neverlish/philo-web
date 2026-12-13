@@ -12,13 +12,16 @@ import { SearchIntroduction, SearchQuestions } from './search-introduction'
 import { PAGE_VISUALS, visualPath, EXPLORER_UPDATED_AT } from '@/lib/explorer/visual-assets'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://philo-web.vercel.app'
+const CARD_OG_SLUGS = new Set(['plato', 'aristotle', 'descartes'])
+
 export function explorerMetadata(slug: ExplorerSlug): Metadata {
   const page = EXPLORER_PAGES[slug]
-  const image = visualPath(PAGE_VISUALS[slug][0])
+  // 질문 카드가 있는 철학자는 문구·브랜딩이 들어간 카드가 공유 미리보기로 낫다
+  const image = CARD_OG_SLUGS.has(slug) ? `/cards/${slug}` : visualPath(PAGE_VISUALS[slug][0])
   return {
     title: page.title, description: page.description,
     alternates: { canonical: page.path },
-    openGraph: { title: page.title, description: page.description, url: page.path, images: [{ url: image, alt: '철학의 질문을 시각적으로 해석한 AI 생성 작품' }] },
+    openGraph: { title: page.title, description: page.description, url: page.path, images: [{ url: image, alt: CARD_OG_SLUGS.has(slug) ? `${page.title} — 질문 카드` : '철학의 질문을 시각적으로 해석한 AI 생성 작품' }] },
     twitter: { card: 'summary_large_image', title: page.title, description: page.description, images: [image] },
   }
 }
