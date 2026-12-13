@@ -4,26 +4,81 @@ import { BottomNav } from "@/components/navigation/bottom-nav";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } }
 import { Header } from "@/components/navigation/header";
-import { LoginPrompt } from "@/components/auth/LoginPrompt";
+import { LoginInviteButton } from "@/components/auth/login-invite-button";
 import { createClient } from "@/lib/supabase/server-auth";
-import { Settings, HelpCircle, Shield, ChevronRight, User, Feather } from "lucide-react";
+import { Settings, HelpCircle, Shield, ChevronRight, User, Feather, Compass } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { StreakCard } from "@/components/profile/streak-card";
 import { getRecentDaysKST, toKSTDateString, getFirstDayOfMonthKST, getKSTMonthName } from "@/lib/date";
 import { calculateStreak } from "@/lib/streak";
 
+function MenuList({ items }: { items: { icon: LucideIcon; label: string; description: string; href: string }[] }) {
+  return (
+    <div className="w-full space-y-2">
+      {items.map((item) => {
+        const Icon = item.icon;
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="w-full flex items-center gap-4 p-4 bg-card border border-border rounded-xl hover:border-primary/30 transition-colors"
+          >
+            <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center flex-shrink-0">
+              <Icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
+            </div>
+            <div className="flex-1 text-left">
+              <p className="text-sm font-medium text-foreground mb-0.5">{item.label}</p>
+              <p className="text-xs text-muted">{item.description}</p>
+            </div>
+            <ChevronRight className="w-4 h-4 text-muted" />
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+const baseMenuItems = [
+  { icon: Feather, label: "생각의 흔적", description: "이 브라우저에 남긴 한 줄들", href: "/thoughts" },
+  { icon: HelpCircle, label: "도움말", description: "앱 사용 가이드", href: "/profile/help" },
+  { icon: Shield, label: "개인정보 처리방침", description: "데이터 처리 정책", href: "/profile/privacy" },
+  { icon: Settings, label: "설정", description: "앱 설정", href: "/profile/settings" },
+]
+
 export default async function ProfilePage() {
   const supabase = await createClient();
   const { data: { session } } = await supabase.auth.getSession();
 
   if (!session) {
-    return <LoginPrompt message="프로필을 보려면 로그인이 필요해요" />;
+    return (
+      <div className="min-h-screen flex flex-col max-w-md mx-auto bg-background shadow-2xl">
+        <Header title="프로필" />
+        <main className="flex-1 px-6 pt-2 pb-32 overflow-y-auto">
+          <div className="w-full py-6 mb-4">
+            <div className="bg-card border border-border rounded-xl p-5">
+              <h2 className="font-serif text-lg text-foreground mb-2">로그인하지 않아도 괜찮아요</h2>
+              <p className="text-sm text-muted leading-relaxed mb-4">
+                질문 탐구와 생각의 흔적은 그대로 사용할 수 있어요. 로그인하면 고민에 대한 처방과 다짐, 성찰이 계정에 저장되어 기기를 바꿔도 이어집니다.
+              </p>
+              <LoginInviteButton />
+            </div>
+          </div>
+          <MenuList items={baseMenuItems} />
+          <div className="w-full mt-8 text-center">
+            <p className="text-xs text-muted">오늘의철학 v1.0.0</p>
+          </div>
+        </main>
+        <BottomNav />
+      </div>
+    );
   }
 
   const user = session.user;
 
   const firstDayOfMonth = getFirstDayOfMonthKST();
+  // Server Component — Date.now runs once per request, not per client render.
+  // eslint-disable-next-line react-hooks/purity
   const eightDaysAgo = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString();
 
   const [
@@ -84,7 +139,6 @@ export default async function ProfilePage() {
       .filter((d) => last7DaysSet.has(d))
   ).size;
 
-  const checkInSet = new Set((checkIns ?? []).map((c) => c.check_in_date));
   const last7Days = getRecentDaysKST(7);
 
   const monthName = getKSTMonthName();
@@ -115,10 +169,9 @@ export default async function ProfilePage() {
   };
 
   const menuItems: MenuItem[] = [
-    { icon: Feather, label: "생각의 흔적", description: "이 브라우저에 남긴 한 줄들", href: "/thoughts" },
-    { icon: HelpCircle, label: "도움말", description: "앱 사용 가이드", href: "/profile/help" },
-    { icon: Shield, label: "개인정보 처리방침", description: "데이터 처리 정책", href: "/profile/privacy" },
-    { icon: Settings, label: "설정", description: "앱 설정", href: "/profile/settings" },
+    baseMenuItems[0],
+    { icon: Compass, label: "탐색", description: "받은 처방과 성찰의 흐름", href: "/journey" },
+    ...baseMenuItems.slice(1),
   ];
 
   return (
@@ -212,27 +265,7 @@ export default async function ProfilePage() {
         )}
 
         {/* Menu Items */}
-        <div className="w-full space-y-2">
-          {menuItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="w-full flex items-center gap-4 p-4 bg-card border border-border rounded-xl hover:border-primary/30 transition-colors"
-              >
-                <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
-                </div>
-                <div className="flex-1 text-left">
-                  <p className="text-sm font-medium text-foreground mb-0.5">{item.label}</p>
-                  <p className="text-xs text-muted">{item.description}</p>
-                </div>
-                <ChevronRight className="w-4 h-4 text-muted" />
-              </Link>
-            );
-          })}
-        </div>
+        <MenuList items={menuItems} />
 
         {/* Version Info */}
         <div className="w-full mt-8 text-center">

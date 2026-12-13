@@ -12,6 +12,8 @@ vi.mock('next/link', () => ({
   ),
 }))
 
+vi.mock('posthog-js/react', () => ({ usePostHog: () => undefined }))
+
 import { BottomNav } from './bottom-nav'
 
 describe('BottomNav', () => {
@@ -28,11 +30,30 @@ describe('BottomNav', () => {
     expect(homeLink).toHaveClass('text-primary')
   })
 
-  it('marks saved tab as active when pathname is /saved', () => {
-    vi.mocked(usePathname).mockReturnValue('/saved')
+  it('marks explore tab as active when pathname is /explore', () => {
+    vi.mocked(usePathname).mockReturnValue('/explore')
     render(<BottomNav />)
-    const savedLink = screen.getByRole('link', { name: '처방함' })
-    expect(savedLink).toHaveClass('text-primary')
+    const exploreLink = screen.getByRole('link', { name: '탐구' })
+    expect(exploreLink).toHaveClass('text-primary')
+  })
+
+  it('marks explore tab as active on episode subpages', () => {
+    vi.mocked(usePathname).mockReturnValue('/explore/plato')
+    render(<BottomNav />)
+    const exploreLink = screen.getByRole('link', { name: '탐구' })
+    expect(exploreLink).toHaveClass('text-primary')
+  })
+
+  it('marks thoughts tab as active when pathname is /thoughts', () => {
+    vi.mocked(usePathname).mockReturnValue('/thoughts')
+    render(<BottomNav />)
+    expect(screen.getByRole('link', { name: '생각의 흔적' })).toHaveClass('text-primary')
+  })
+
+  it('does not mark home active on subpages', () => {
+    vi.mocked(usePathname).mockReturnValue('/thoughts')
+    render(<BottomNav />)
+    expect(screen.getByRole('link', { name: '홈' })).not.toHaveClass('text-primary')
   })
 
   it('marks profile tab as active when pathname is /profile', () => {
@@ -45,7 +66,13 @@ describe('BottomNav', () => {
   it('inactive tabs do not have text-primary class', () => {
     vi.mocked(usePathname).mockReturnValue('/')
     render(<BottomNav />)
-    const savedLink = screen.getByRole('link', { name: '처방함' })
-    expect(savedLink).not.toHaveClass('text-primary')
+    const exploreLink = screen.getByRole('link', { name: '탐구' })
+    expect(exploreLink).not.toHaveClass('text-primary')
+  })
+
+  it('every tab is reachable without login', () => {
+    render(<BottomNav />)
+    const hrefs = screen.getAllByRole('link').map(link => link.getAttribute('href'))
+    expect(hrefs).toEqual(['/', '/explore', '/thoughts', '/profile'])
   })
 })
