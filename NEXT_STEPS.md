@@ -61,3 +61,20 @@
 - **대화 메모의 생각의 흔적 통합**: 홈 회상 카드에 친밀한 내용이 노출될 수 있어 T06 프라이버시 경계 설계 필요. 명시적 동의 저장은 가능하나 노출 범위 설계가 선행되어야 함.
 
 *최종 업데이트: 2026-12-12*
+
+## 빌드 인프라: next/font/google 일시 실패 (2026-12-13 진단 완료)
+
+증상: Turbopack 빌드가 `next/font/google queries have exactly one entry` / `Can't resolve '@vercel/turbopack-next/internal/font/google/font'` 496건으로 실패.
+
+확인된 사실:
+- 코드 무관 — 같은 커밋이 재시도에서 통과. 로컬에서도 변경 없이 실패→성공 재현됨
+- 실패 순간에도 fonts.googleapis.com은 네트워크 정상(200, 0.15s)
+- 프로덕션 무영향 — 실패한 배포는 도메인에 연결되지 않음
+- 추정 원인: 한글 폰트는 unicode-range 서브셋이 ~110개×weight 수라 빌드 시 수백~천 개의 폰트 파일을 fetch함. 일부 fetch가 간헐 실패하면 Turbopack이 전체 resolution을 실패 처리하는 것으로 보임. 관측 실패율은 대략 빌드 4회 중 1회 꼴
+
+완화 옵션 (미적용 — 판단 보류):
+1. weight 수 축소 또는 variable font 전환 — fetch량을 줄여 실패 표면을 줄임. 단 사이트 전체 타이포에 영향이라 신중한 검증 필요
+2. 폰트 셀프호스트(next/font/local) — 근본 해결이나 한글 서브셋팅을 직접 챙겨야 해 비용 큼
+3. 그대로 두고 실패 시 재시도 — 현재 상태. 실패해도 서비스 무영향
+
+판단 기준: git 자동 배포 실패가 일상적으로 반복되면 1번부터.
