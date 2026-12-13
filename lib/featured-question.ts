@@ -1,5 +1,5 @@
 export type FeaturedQuestion = {
-  episode: 'plato' | 'aristotle' | 'descartes' | 'promise' | 'theseus'
+  episode: 'plato' | 'aristotle' | 'descartes' | 'promise' | 'theseus' | 'recurrence'
   path: string
   question: string
   hook: string
@@ -66,6 +66,17 @@ export const FEATURED_QUESTIONS: readonly FeaturedQuestion[] = [
     imageWidth: 1296,
     imageHeight: 641,
     credit: '존 윌리엄 워터하우스(1891) · 공개 저작물',
+  },
+  {
+    episode: 'recurrence',
+    path: '/practice/recurrence',
+    question: '이 삶이 영원히 반복된다면?',
+    hook: '니체가 가장 무거운 무게라 부른 질문',
+    image: '/explorer/friedrich-wanderer-pd.webp',
+    alt: '안개 낀 산봉우리를 내려다보는 사람의 뒷모습을 그린 회화',
+    imageWidth: 1280,
+    imageHeight: 1639,
+    credit: '카스파르 다비드 프리드리히(1818경) · 공개 저작물',
   },
 ] as const
 

@@ -44,6 +44,7 @@ export const EPISODE_SEARCH_INDEX: SearchableEpisode[] = [
   { id: 'control', path: '/practice/control', label: '통제할 수 있는 것 나누기', question: '무엇이 내 선택이고, 무엇이 아닐까?', kind: 'practice', keywords: ['통제', '선택', '불안', '에픽테토스', '스토아'] },
   { id: 'promise', path: '/practice/promise', label: '아무도 보지 않는다면', question: '아무도 보지 않아도, 약속을 지킬 이유가 있을까?', kind: 'practice', keywords: ['약속', '반지', '기게스', '정의', '플라톤', '국가', '보지 않는'] },
   { id: 'theseus', path: '/practice/theseus', label: '모든 판자가 바뀐 배는', question: '모든 부분이 바뀌어도, 같은 것일까?', kind: 'practice', keywords: ['테세우스', '배', '판자', '정체성', '홉스', '플루타르코스', '같은 것', '바뀌'] },
+  { id: 'recurrence', path: '/practice/recurrence', label: '이 삶이 영원히 반복된다면', question: '이 삶이 영원히 반복된다면, 다시 살겠다고 말할 수 있을까?', kind: 'practice', keywords: ['니체', '영원회귀', '반복', '삶', '후회', '운명', '악마'] },
 ]
 
 export interface ContentSearchResults {

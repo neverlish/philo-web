@@ -15,7 +15,7 @@ it('opens with one curiosity question as the main heading and a direct episode l
   const heading = screen.getByRole('heading', { level: 1 })
   expect(questions).toContain(heading.textContent!.replace(/\s/g, ''))
   const start = screen.getByRole('link', { name: /이 질문에서 시작하기/ })
-  expect(start.getAttribute('href')).toMatch(/^\/(explore\/(plato|aristotle|descartes)|practice\/promise)$/)
+  expect(start.getAttribute('href')).toMatch(/^\/(explore\/(plato|aristotle|descartes)|practice\/(promise|theseus|recurrence))$/)
   expect(screen.getByText(/로그인 없이/)).toBeInTheDocument()
 })
 
@@ -31,5 +31,5 @@ it('tracks episode entry and index entry separately', () => {
 it('renders crawlable links on the server', () => {
   const html = renderToStaticMarkup(<FeaturedQuestion />)
   expect(html).toContain('href="/explore"')
-  expect(html).toMatch(/href="\/(explore\/(plato|aristotle|descartes)|practice\/promise)"/)
+  expect(html).toMatch(/href="\/(explore\/(plato|aristotle|descartes)|practice\/(promise|theseus|recurrence))"/)
 })

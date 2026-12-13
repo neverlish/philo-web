@@ -31,7 +31,7 @@ export function FeaturedQuestion({ serverDate }: { serverDate?: string }) {
         href={href}
         prefetch={false}
         onClick={() => {
-          if (featured.episode === 'promise' || featured.episode === 'theseus') trackHomePractice('home_practice_opened', featured.episode)
+          if (featured.episode === 'promise' || featured.episode === 'theseus' || featured.episode === 'recurrence') trackHomePractice('home_practice_opened', featured.episode)
           else trackExplorer('explorer_entry_clicked', featured.episode, { source: 'home' })
         }}
         className="group mt-6 block border border-[#35463d]/20 bg-[#eeece3] p-3 focus-visible:outline-2 focus-visible:outline-offset-4"

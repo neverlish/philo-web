@@ -70,6 +70,14 @@ export const DISCOVERY_PROMPTS: Record<string, DiscoveryPrompt> = {
       { kind: 'question', text: '나를 나로 만드는 기준은 어디에 있을까?' },
     ],
   },
+  recurrence: {
+    question: '이 삶이 영원히 반복된다면, 다시 살겠다고 말할 수 있을까?',
+    suggestions: [
+      { kind: 'distinction', text: '고통을 없애는 것과 삶을 통째로 긍정하는 것은 다르다' },
+      { kind: 'reason', text: '반복해도 되는 하루인지가 오늘을 고르는 잣대가 된다' },
+      { kind: 'question', text: '오늘이 영원히 반복된다면, 무엇을 바꾸고 싶을까?' },
+    ],
+  },
   control: {
     question: '무엇이 내 선택이고, 무엇이 아닐까?',
     suggestions: [
@@ -97,6 +105,7 @@ export const EPISODE_LINKS: Record<string, { path: string; label: string; image:
   control: { path: '/practice/control', label: '통제할 수 있는 것 나누기', image: '/explorer/descartes-scene-v2.webp', imageAlt: '흐린 창문과 물이 든 유리잔이 놓인 고요한 방을 그린 회화' },
   promise: { path: '/practice/promise', label: '아무도 보지 않는다면', image: '/explorer/plato-oil-v1.webp', imageAlt: '어두운 공간에 드리워진 그림자와 빛을 그린 회화' },
   theseus: { path: '/practice/theseus', label: '모든 판자가 바뀐 배는', image: '/explorer/theseus-ship-pd.webp', imageAlt: '돛을 올린 고대 그리스 배가 바다를 항해하는 회화' },
+  recurrence: { path: '/practice/recurrence', label: '이 삶이 영원히 반복된다면', image: '/explorer/friedrich-wanderer-pd.webp', imageAlt: '안개 낀 산봉우리를 내려다보는 사람의 뒷모습을 그린 회화' },
 }
 
 export type EpisodeLink = { path: string; label: string; image?: string; imageAlt?: string; accent?: string; symbol?: string }

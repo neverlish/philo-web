@@ -58,6 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/practice/friendship`, lastModified: '2026-09-26', images: [`${siteUrl}/explorer/aristotle-scene-v2.webp`], changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/practice/promise`, lastModified: '2026-12-12', images: [`${siteUrl}/explorer/plato-oil-v1.webp`], changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/practice/theseus`, lastModified: '2026-12-13', images: [`${siteUrl}/explorer/theseus-ship-pd.webp`], changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/practice/recurrence`, lastModified: '2026-12-13', images: [`${siteUrl}/explorer/friedrich-wanderer-pd.webp`], changeFrequency: 'monthly', priority: 0.8 },
     ...typeResultUrls,
     ...wisdomUrls,
     ...EXPLORER_SLUGS.map((slug) => ({
