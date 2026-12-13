@@ -71,8 +71,14 @@ describe('STT input prescription routing', () => {
     vi.stubGlobal('fetch', fetchMock)
     render(<STTInput />)
     submitText('요즘 마음이 힘들어요')
-    await waitFor(() => expect(screen.getByText(/처방 생성에 실패했어요/)).toBeTruthy())
+    await waitFor(() => expect(screen.getByText(/관점을 준비하지 못했어요/)).toBeTruthy())
     expect(router.push).not.toHaveBeenCalled()
     expect((screen.getByPlaceholderText('지금 마음에 있는 이야기를 써주세요') as HTMLTextAreaElement).value).toBe('요즘 마음이 힘들어요')
+  })
+
+  it('discloses how input is processed before the user chooses', () => {
+    render(<STTInput />)
+    fireEvent.click(screen.getByText('글로 써도 돼요'))
+    expect(screen.getByText(/고민은 AI에 보내 처리해요/)).toBeTruthy()
   })
 })

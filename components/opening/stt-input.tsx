@@ -13,6 +13,8 @@ import { trackConcernEntry, type ConcernMode } from "@/lib/posthog/concern-entry
 
 type Status = "idle" | "listening" | "choose" | "generating" | "noInput" | "error";
 
+const PROCESSING_NOTE = '고민은 AI에 보내 처리해요. 대화는 저장하지 않으며, 화면을 떠나면 사라져요.';
+
 export function STTInput() {
   const [status, setStatus] = useState<Status>("idle");
   const [transcript, setTranscript] = useState("");
@@ -227,6 +229,7 @@ export function STTInput() {
                 {status === "generating" ? "준비 중..." : "정리된 관점 읽기"}
               </button>
             </div>
+            <p className="mt-3 text-[11px] leading-5 text-muted">{PROCESSING_NOTE}</p>
             <button
               onClick={() => setTextMode(false)}
               disabled={isActive}
@@ -306,6 +309,7 @@ export function STTInput() {
               정리된 관점 읽기
             </button>
           </div>
+          <p className="mt-3 text-[11px] leading-5 text-muted">{PROCESSING_NOTE}</p>
           <button
             onClick={resetInput}
             className="mt-4 text-xs text-muted hover:text-foreground transition-colors underline underline-offset-4"
@@ -332,7 +336,7 @@ export function STTInput() {
               />
             ))}
           </div>
-          <p className="text-sm text-muted">철학적 처방을 준비하고 있어요...</p>
+          <p className="text-sm text-muted">이야기에 맞는 관점을 준비하고 있어요...</p>
         </motion.div>
       )}
 
@@ -343,7 +347,7 @@ export function STTInput() {
           animate={{ opacity: 1 }}
           className="mt-8 flex flex-col items-center gap-4"
         >
-          <p className="text-sm text-destructive">처방 생성에 실패했어요.<br />잠시 후 다시 시도해주세요.</p>
+          <p className="text-sm text-destructive">관점을 준비하지 못했어요.<br />입력은 그대로 남아 있으니 잠시 후 다시 시도해주세요.</p>
           <button
             onClick={() => setStatus("idle")}
             className="text-xs text-muted hover:text-foreground transition-colors underline underline-offset-4"
