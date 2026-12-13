@@ -5,6 +5,7 @@ import { PhilosopherExperienceLink } from './philosopher-experience-link'
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }))
 vi.mock('@/lib/posthog/explorer-events', () => ({ trackExplorer: track }))
+vi.mock('posthog-js/react', () => ({ usePostHog: () => undefined }))
 afterEach(() => { cleanup(); vi.clearAllMocks() })
 
 describe('philosopher experience invitation', () => {
@@ -22,5 +23,14 @@ describe('philosopher experience invitation', () => {
     const { container } = render(<PhilosopherExperienceLink slug={slug} />)
     expect(container).toBeEmptyDOMElement()
     expect(track).not.toHaveBeenCalled()
+  })
+})
+
+describe('epictetus invitation', () => {
+  it('links the epictetus page to the control practice without a painting', () => {
+    render(<PhilosopherExperienceLink slug="epictetus" />)
+    const link = screen.getByRole('link', { name: /무엇이 내 선택이고/ })
+    expect(link.getAttribute('href')).toBe('/practice/control')
+    expect(document.querySelector('img')).toBeNull()
   })
 })
