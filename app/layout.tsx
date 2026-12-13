@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     default: '오늘의철학',
     template: '%s | 오늘의철학',
   },
-  description: '매일 1분, 철학과 친구되기. 나의 고민에 꼭 맞는 철학 처방을 받아보세요.',
+  description: '로그인도 고민 고백도 없이, 하루 한 질문으로 시작하는 철학. 장면을 따라 생각하고, 남은 한 줄을 가져가보세요.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -48,12 +48,12 @@ export const metadata: Metadata = {
     locale: 'ko_KR',
     siteName: '오늘의철학',
     title: '오늘의철학',
-    description: '매일 1분, 철학과 친구되기. 나의 고민에 꼭 맞는 철학 처방을 받아보세요.',
+    description: '로그인도 고민 고백도 없이, 하루 한 질문으로 시작하는 철학. 장면을 따라 생각하고, 남은 한 줄을 가져가보세요.',
   },
   twitter: {
     card: 'summary_large_image',
     title: '오늘의철학',
-    description: '매일 1분, 철학과 친구되기. 나의 고민에 꼭 맞는 철학 처방을 받아보세요.',
+    description: '로그인도 고민 고백도 없이, 하루 한 질문으로 시작하는 철학. 장면을 따라 생각하고, 남은 한 줄을 가져가보세요.',
   },
 };
 
