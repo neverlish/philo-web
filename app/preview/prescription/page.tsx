@@ -6,6 +6,7 @@ import { ArrowLeft, Clock, Sparkles, Bell } from "lucide-react";
 import Link from "next/link";
 import { AI_INTERPRETATION_LABEL, AI_INTERPRETATION_NOTICE } from '@/lib/prescription-provenance'
 import { LoginModal } from "@/components/auth/LoginModal";
+import { usePostHog } from "posthog-js/react";
 import { PhilosophyDialogue } from '@/components/practice/philosophy-dialogue';
 
 interface PreviewPrescription {
@@ -20,8 +21,10 @@ export default function PreviewPrescriptionPage() {
   const router = useRouter();
   const [data, setData] = useState<PreviewPrescription | null>(null);
   const [showLogin, setShowLogin] = useState(false);
+  const posthog = usePostHog();
 
-  const openLoginWithSaveIntent = () => {
+  const openLoginWithSaveIntent = (placement: 'cta' | 'notification_hook') => {
+    posthog?.capture('preview_signup_clicked', { placement });
     sessionStorage.setItem('pendingPreviewSave', 'true');
     setShowLogin(true);
   };
@@ -122,13 +125,13 @@ export default function PreviewPrescriptionPage() {
             <p className="text-[15px] leading-relaxed text-foreground/90">{quote.application}</p>
           </div>
           <p className="mt-3 text-xs text-muted">실천 방법은 로그인 없이 볼 수 있어요. 저장과 기록은 로그인 후 이용할 수 있습니다.</p>
-          <Link href="/practice/control" className="mt-4 inline-block text-sm underline underline-offset-4">지금 할 수 있는 행동 나눠보기 →</Link>
+          <Link href="/practice/control" onClick={() => posthog?.capture('preview_practice_link_clicked')} className="mt-4 inline-block text-sm underline underline-offset-4">지금 할 수 있는 행동 나눠보기 →</Link>
         </section>
 
         {/* Notification Hook */}
         <section className="mb-8">
           <button
-            onClick={() => openLoginWithSaveIntent()}
+            onClick={() => openLoginWithSaveIntent('notification_hook')}
             className="w-full flex items-center gap-4 bg-foreground/5 hover:bg-foreground/10 rounded-2xl p-5 text-left transition-colors active:scale-[0.98]"
           >
             <div className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center flex-shrink-0">
@@ -145,7 +148,7 @@ export default function PreviewPrescriptionPage() {
         {/* CTA */}
         <section className="pb-12">
           <button
-            onClick={() => openLoginWithSaveIntent()}
+            onClick={() => openLoginWithSaveIntent('cta')}
             className="relative flex items-center justify-center w-full py-4 rounded-xl font-serif font-medium text-sm tracking-wide transition-all active:scale-[0.98] overflow-hidden group"
             style={{
               background: "linear-gradient(135deg, #6b3a1f 0%, #c9872a 50%, #7c4f1a 100%)",

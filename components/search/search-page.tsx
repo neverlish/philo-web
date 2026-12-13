@@ -63,7 +63,7 @@ export function SearchPage({ philosophers, topics, quotes, initialQuery, initial
   const trackSearch = (value: string) => {
     const found = searchContent(value, philosophers, topics, quotes)
     posthog?.capture('content_searched', {
-      query: value,
+      query_length: value.trim().length,
       result_count: found.episodes.length + found.philosophers.length + found.topics.length + found.quotes.length,
     })
   }
@@ -185,7 +185,7 @@ export function SearchPage({ philosophers, topics, quotes, initialQuery, initial
                     <Link
                       key={episode.id}
                       href={episode.path}
-                      onClick={() => posthog?.capture('search_result_clicked', { query: trimmedQuery, type: 'episode', id: episode.id })}
+                      onClick={() => posthog?.capture('search_result_clicked', { type: 'episode', id: episode.id })}
                       className="group block rounded-2xl border border-foreground/10 bg-card p-5 transition hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-[0_10px_30px_rgba(44,36,32,0.07)]"
                     >
                       <div className="flex items-start justify-between gap-4">
@@ -213,7 +213,7 @@ export function SearchPage({ philosophers, topics, quotes, initialQuery, initial
                     <Link
                       key={topic.slug}
                       href={`/wisdom/${topic.slug}`}
-                      onClick={() => posthog?.capture('search_result_clicked', { query: trimmedQuery, type: 'wisdom', slug: topic.slug })}
+                      onClick={() => posthog?.capture('search_result_clicked', { type: 'wisdom', slug: topic.slug })}
                       className="group block rounded-2xl border border-foreground/10 bg-card p-5 transition hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-[0_10px_30px_rgba(44,36,32,0.07)]"
                     >
                       <div className="flex items-start justify-between gap-4">
@@ -241,7 +241,7 @@ export function SearchPage({ philosophers, topics, quotes, initialQuery, initial
                     <Link
                       key={quote.id}
                       href={`${getPhilosopherPath(quote.philosopherId, quote.philosopherNameEn)}#quotes`}
-                      onClick={() => posthog?.capture('search_result_clicked', { query: trimmedQuery, type: 'quote', id: quote.id })}
+                      onClick={() => posthog?.capture('search_result_clicked', { type: 'quote', id: quote.id })}
                       className="group block py-7"
                     >
                       <blockquote className="font-serif text-xl leading-8 text-foreground">
@@ -271,7 +271,7 @@ export function SearchPage({ philosophers, topics, quotes, initialQuery, initial
                     <Link
                       key={philosopher.id}
                       href={getPhilosopherPath(philosopher.id, philosopher.nameEn)}
-                      onClick={() => posthog?.capture('search_result_clicked', { query: trimmedQuery, type: 'philosopher', id: philosopher.id })}
+                      onClick={() => posthog?.capture('search_result_clicked', { type: 'philosopher', id: philosopher.id })}
                       className="group flex items-center justify-between gap-5 py-6"
                     >
                       <div className="min-w-0">

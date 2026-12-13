@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { getPhilosopherSymbol } from "@/lib/philosopher-symbols";
 import { getPhilosopherPath } from "@/lib/philosopher-slugs";
+import { usePostHog } from "posthog-js/react";
 
 interface PhilosopherCardProps {
   philosopher: Philosopher;
@@ -17,6 +18,7 @@ interface PhilosopherCardProps {
 }
 
 export function PhilosopherCard({ philosopher, description, index = 0, keywords, years, region }: PhilosopherCardProps) {
+  const posthog = usePostHog()
   const symbol = getPhilosopherSymbol(philosopher.name);
   const visibleKeywords = keywords?.slice(0, 3) ?? [];
 
@@ -29,6 +31,7 @@ export function PhilosopherCard({ philosopher, description, index = 0, keywords,
       <Link
         href={getPhilosopherPath(philosopher.id, philosopher.nameEn)}
         prefetch={false}
+        onClick={() => posthog?.capture('philosopher_card_clicked', { philosopher: philosopher.nameEn, source: 'home' })}
         className="group relative flex flex-col gap-3 border-b border-primary/10 pb-8 transition-all duration-300"
       >
         {/* 철학자 심볼 배경 워터마크 */}

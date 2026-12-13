@@ -78,10 +78,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
                 .then((res) => res.ok ? res.json() : null)
                 .then((data) => {
                   if (data?.prescriptionId) {
+                    posthog.capture('preview_save_completed')
                     window.location.href = `/prescription/ai/${data.prescriptionId}`
+                  } else {
+                    posthog.capture('preview_save_failed', { reason: 'response' })
                   }
                 })
-                .catch(() => {})
+                .catch(() => posthog.capture('preview_save_failed', { reason: 'network' }))
             } catch {}
             return
           }
