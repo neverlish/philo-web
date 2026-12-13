@@ -35,7 +35,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', background: '#F4F0E8' }}>
         {painting ? (
+          // eslint-disable-next-line @next/next/no-img-element -- next/image는 ImageResponse 안에서 쓸 수 없다
           <img
+            alt=""
             src={painting}
             width={470}
             height={630}
