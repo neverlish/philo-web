@@ -62,6 +62,14 @@ export const DISCOVERY_PROMPTS: Record<string, DiscoveryPrompt> = {
       { kind: 'question', text: '아무도 모를 때에도 지키고 싶은 약속은 무엇일까?' },
     ],
   },
+  theseus: {
+    question: '모든 부분이 바뀌어도, 같은 것일까?',
+    suggestions: [
+      { kind: 'distinction', text: '재료가 같은 것과 역사가 이어지는 것은 다르다' },
+      { kind: 'reason', text: '무엇을 기준으로 삼느냐에 따라 답이 달라진다' },
+      { kind: 'question', text: '나를 나로 만드는 기준은 어디에 있을까?' },
+    ],
+  },
   control: {
     question: '무엇이 내 선택이고, 무엇이 아닐까?',
     suggestions: [
@@ -88,6 +96,7 @@ export const EPISODE_LINKS: Record<string, { path: string; label: string; image:
   friendship: { path: '/practice/friendship', label: '친구에게 화가 난 날', image: '/explorer/aristotle-scene-v2.webp', imageAlt: '마주한 두 사람의 손과 작은 잔을 그린 회화' },
   control: { path: '/practice/control', label: '통제할 수 있는 것 나누기', image: '/explorer/descartes-scene-v2.webp', imageAlt: '흐린 창문과 물이 든 유리잔이 놓인 고요한 방을 그린 회화' },
   promise: { path: '/practice/promise', label: '아무도 보지 않는다면', image: '/explorer/plato-oil-v1.webp', imageAlt: '어두운 공간에 드리워진 그림자와 빛을 그린 회화' },
+  theseus: { path: '/practice/theseus', label: '모든 판자가 바뀐 배는', image: '/explorer/theseus-ship-pd.webp', imageAlt: '돛을 올린 고대 그리스 배가 바다를 항해하는 회화' },
 }
 
 export type EpisodeLink = { path: string; label: string; image?: string; imageAlt?: string; accent?: string; symbol?: string }

@@ -31,14 +31,14 @@ export function FeaturedQuestion({ serverDate }: { serverDate?: string }) {
         href={href}
         prefetch={false}
         onClick={() => {
-          if (featured.episode === 'promise') trackHomePractice('home_practice_opened', 'promise')
+          if (featured.episode === 'promise' || featured.episode === 'theseus') trackHomePractice('home_practice_opened', featured.episode)
           else trackExplorer('explorer_entry_clicked', featured.episode, { source: 'home' })
         }}
         className="group mt-6 block border border-[#35463d]/20 bg-[#eeece3] p-3 focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <figure>
-          <Image src={featured.image} alt={featured.alt} width={1536} height={1024} sizes="(max-width: 448px) calc(100vw - 74px), 374px" preload className="h-auto w-full" />
-          <figcaption className="mt-2 text-right text-[10px] text-muted">질문을 여는 상상화 · AI 생성 그림</figcaption>
+          <Image src={featured.image} alt={featured.alt} width={featured.imageWidth} height={featured.imageHeight} sizes="(max-width: 448px) calc(100vw - 74px), 374px" preload className="h-auto w-full" />
+          <figcaption className="mt-2 text-right text-[10px] text-muted">{featured.credit}</figcaption>
         </figure>
         <span className="mt-4 flex min-h-12 items-center justify-between gap-3 bg-[#35463d] px-4 py-3 text-sm text-[#faf9f5] transition-colors group-hover:bg-[#29372f]">
           이 질문에서 시작하기 <span aria-hidden="true">→</span>

@@ -6,7 +6,7 @@ it('rotates deterministically through the questions by KST day', () => {
   expect(getFeaturedQuestion('2026-04-16')).toEqual(first)
   const next = getFeaturedQuestion('2026-04-17')
   expect(next).not.toEqual(first)
-  const cycle = new Set([0, 1, 2, 3].map(offset => {
+  const cycle = new Set(Array.from({ length: FEATURED_QUESTIONS.length }, (_, offset) => {
     const day = 16 + offset
     return getFeaturedQuestion(`2026-04-${day}`).episode
   }))
@@ -20,7 +20,7 @@ it('covers every question over consecutive days and survives malformed input', (
 
 it('points every question at an existing curiosity episode with an image', () => {
   for (const question of FEATURED_QUESTIONS) {
-    expect(['plato', 'aristotle', 'descartes', 'promise']).toContain(question.episode)
+    expect(['plato', 'aristotle', 'descartes', 'promise', 'theseus']).toContain(question.episode)
     expect(question.image).toMatch(/^\/explorer\/.+\.webp$/)
     expect(question.question.length).toBeGreaterThan(0)
     expect(question.hook.length).toBeGreaterThan(0)

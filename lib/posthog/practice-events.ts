@@ -3,6 +3,7 @@ import posthog from 'posthog-js'
 type PracticeEvent =
   | 'control_practice_started' | 'control_practice_completed' | 'control_practice_reset'
   | 'promise_practice_started' | 'promise_practice_reasons_explored' | 'promise_practice_compared'
+  | 'theseus_practice_started' | 'theseus_practice_criteria_explored' | 'theseus_practice_compared'
   | 'dialogue_started' | 'dialogue_message_submitted' | 'dialogue_reply_received'
   | 'dialogue_request_failed' | 'dialogue_ended' | 'dialogue_resumed'
   | 'dialogue_rewrite_used' | 'dialogue_experiment_opened' | 'dialogue_experiment_used'
