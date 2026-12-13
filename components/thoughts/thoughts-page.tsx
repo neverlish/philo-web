@@ -8,6 +8,7 @@ import { formatInTimeZone } from 'date-fns-tz'
 import { DISCOVERY_KIND_LABELS, loadDiscoveries, removeDiscovery, type DiscoveryRecord } from '@/lib/discoveries'
 import { getEpisodeLink } from '@/lib/discovery-prompts'
 import { trackDiscovery } from '@/lib/posthog/discovery-events'
+import { BottomNav } from '@/components/navigation/bottom-nav'
 
 function formatDay(savedAt: number): string {
   return formatInTimeZone(new Date(savedAt), 'Asia/Seoul', 'yyyy년 M월 d일')
@@ -36,7 +37,8 @@ export function ThoughtsPage() {
   }
 
   return (
-    <main className="mx-auto min-h-dvh max-w-md px-6 pb-24 pt-6 text-[#29372f]">
+    <div className="flex min-h-dvh flex-col bg-background">
+    <main className="mx-auto w-full max-w-md flex-1 px-6 pb-10 pt-6 text-[#29372f]">
       <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted underline underline-offset-4">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> 오늘의철학
       </Link>
@@ -110,5 +112,7 @@ export function ThoughtsPage() {
         <p className="mt-2">로그인해서 받은 처방은 계정에 저장되는 별도 기록입니다. <Link href="/saved" className="underline underline-offset-4">저장된 처방</Link>에서 볼 수 있어요.</p>
       </section>
     </main>
+    <BottomNav />
+    </div>
   )
 }

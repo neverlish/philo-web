@@ -6,6 +6,9 @@ import { DISCOVERIES_KEY } from '@/lib/discoveries'
 const { capture } = vi.hoisted(() => ({ capture: vi.fn() }))
 vi.mock('@/lib/posthog/discovery-events', () => ({ trackDiscovery: capture }))
 
+vi.mock('next/navigation', () => ({ usePathname: () => '/thoughts' }))
+vi.mock('posthog-js/react', () => ({ usePostHog: () => undefined }))
+
 const entry = { version: 1, id: 'a1', episode: 'aristotle', kind: 'question', text: '반복된다면 어디까지 이해해야 할까?', savedAt: Date.now() - 86400000 }
 const other = { version: 1, id: 'b2', episode: 'control', kind: 'distinction', text: '결과와 행동은 다른 칸에 있다', savedAt: Date.now() }
 
