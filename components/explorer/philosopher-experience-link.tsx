@@ -13,6 +13,7 @@ const invitations: Record<string, Invitation> = {
   aristotle: { question: '같은 말도, 상황이 달라지면요?', action: '아리스토텔레스의 중용 체험하기', detail: '한마디를 고르고, 상황만 바꿔보세요.', path: '/explore/aristotle', image: '/explorer/aristotle-oil-v1.webp' },
   descartes: { question: '모든 것을 의심해도 남는 것은?', action: '데카르트의 방으로 들어가기', detail: '창문과 컵, 노트에서 생각을 시작해보세요.', path: '/explore/descartes', image: '/explorer/descartes-oil-v1.webp' },
   epictetus: { question: '무엇이 내 선택이고, 무엇이 아닐까?', action: '통제할 수 있는 것 나누기 연습', detail: '걱정을 두 칸으로 나눠보는 3분의 연습.', path: '/practice/control' },
+  nietzsche: { question: '이 삶이 영원히 반복된다면?', action: '영원회귀 생각 실험', detail: '니체가 가장 무거운 무게라 부른 질문을 직접 겪어보세요.', path: '/practice/recurrence' },
 }
 
 export function PhilosopherExperienceLink({ slug }: { slug: string }) {
