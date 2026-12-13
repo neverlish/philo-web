@@ -47,6 +47,7 @@ export function ContinueExploring({ slug }: { slug: ExplorerSlug }) {
         {([
           { key: 'promise', path: '/practice/promise', label: '아무도 보지 않는다면' },
           { key: 'theseus', path: '/practice/theseus', label: '모든 판자가 바뀐 배는' },
+          { key: 'recurrence', path: '/practice/recurrence', label: '이 삶이 영원히 반복된다면' },
           { key: 'friendship', path: '/practice/friendship', label: '친구에게 화가 난 날' },
           { key: 'control', path: '/practice/control', label: '통제할 수 있는 것 나누기' },
         ] as const).map(item =>
