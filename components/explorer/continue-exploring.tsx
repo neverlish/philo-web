@@ -43,6 +43,20 @@ export function ContinueExploring({ slug }: { slug: ExplorerSlug }) {
         )}
         <Link href="/" prefetch={false} onClick={() => trackExplorer('explorer_home_clicked', slug, { placement: 'footer' })} className="inline-flex min-h-11 items-center underline underline-offset-4">오늘의철학 홈</Link>
       </nav>
+      <nav aria-label="생각 실험과 연습" className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#7c623a]/20 pt-5 text-sm">
+        {([
+          { key: 'promise', path: '/practice/promise', label: '아무도 보지 않는다면' },
+          { key: 'theseus', path: '/practice/theseus', label: '모든 판자가 바뀐 배는' },
+          { key: 'friendship', path: '/practice/friendship', label: '친구에게 화가 난 날' },
+          { key: 'control', path: '/practice/control', label: '통제할 수 있는 것 나누기' },
+        ] as const).map(item =>
+          <Link key={item.key} prefetch={false} href={item.path}
+            onClick={() => trackExplorer('explorer_navigation_clicked', slug, { destination: item.key, placement: 'footer' })}
+            className="inline-flex min-h-11 items-center underline underline-offset-4">
+            {item.label}
+          </Link>
+        )}
+      </nav>
     </div>
   )
 }
