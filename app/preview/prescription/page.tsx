@@ -135,8 +135,8 @@ export default function PreviewPrescriptionPage() {
               <Bell className="w-4 h-4 text-primary" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground">내일도 처방 받기</p>
-              <p className="text-xs text-muted mt-0.5">회원가입하면 매일 오전 알림을 보내드려요</p>
+              <p className="text-sm font-medium text-foreground">매일 저녁, 질문 받아보기</p>
+              <p className="text-xs text-muted mt-0.5">회원가입하고 알림을 켜면 오늘의 질문을 보내드려요</p>
             </div>
             <ArrowLeft className="w-4 h-4 text-muted rotate-180 flex-shrink-0" />
           </button>

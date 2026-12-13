@@ -133,7 +133,7 @@ export function PushToggle() {
           {loading ? "처리 중..." : subscribed ? "매일 저녁 알림 켜짐" : "매일 저녁 알림 받기"}
         </p>
         <p className="text-xs text-muted-foreground">
-          {subscribed ? "체크인 리마인더를 보내드려요" : "오늘 하루 돌아볼 시간을 알려드려요"}
+          {subscribed ? "오늘의 질문을 알림으로 보내드려요" : "매일 저녁 생각해볼 질문 하나를 알려드려요"}
         </p>
       </div>
       <div className={`w-10 h-6 rounded-full transition-colors ${subscribed ? "bg-primary" : "bg-muted"} flex items-center ${subscribed ? "justify-end" : "justify-start"} px-1`}>

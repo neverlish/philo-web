@@ -94,8 +94,8 @@ export function PushPromptBanner() {
                 <p className="text-sm font-medium text-primary">알림이 설정됐어요 ✓</p>
               ) : (
                 <>
-                  <p className="text-sm font-medium text-foreground">내일도 철학 처방 받을까요?</p>
-                  <p className="text-xs text-muted mt-0.5">매일 저녁 체크인 알림을 보내드려요</p>
+                  <p className="text-sm font-medium text-foreground">저녁마다 질문 하나를 받아볼까요?</p>
+                  <p className="text-xs text-muted mt-0.5">오늘의 질문을 알림으로 보내드려요</p>
                 </>
               )}
             </div>

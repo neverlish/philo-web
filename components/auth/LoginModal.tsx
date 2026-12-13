@@ -39,8 +39,8 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
           처방을 저장하려면<br />로그인이 필요해요
         </h2>
         <p className="text-sm text-muted mb-8 leading-relaxed">
-          매일 새로운 처방, 다짐 기록, 철학자 탐색까지<br />
-          모든 기능을 무료로 사용할 수 있어요.
+          처방과 다짐이 계정에 저장되어 기기를 바꿔도 이어져요.<br />
+          모든 기능은 무료예요.
         </p>
 
         <button
