@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
-export const alt = '오늘의철학 - 매일 1분, 철학과 친구되기'
+export const alt = '오늘의철학 - 하루 한 질문, 철학과 친구되기'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -37,7 +37,7 @@ export default function Image() {
             letterSpacing: '2px',
           }}
         >
-          매일 1분, 철학과 친구되기
+          하루 한 질문, 철학과 친구되기
         </div>
       </div>
     ),
