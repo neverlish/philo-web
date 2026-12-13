@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Clock, Sparkles, Flame, Bell } from "lucide-react";
+import { ArrowLeft, Clock, Sparkles, Bell } from "lucide-react";
 import Link from "next/link";
 import { AI_INTERPRETATION_LABEL, AI_INTERPRETATION_NOTICE } from '@/lib/prescription-provenance'
 import { LoginModal } from "@/components/auth/LoginModal";
@@ -123,34 +123,6 @@ export default function PreviewPrescriptionPage() {
           </div>
           <p className="mt-3 text-xs text-muted">실천 방법은 로그인 없이 볼 수 있어요. 저장과 기록은 로그인 후 이용할 수 있습니다.</p>
           <Link href="/practice/control" className="mt-4 inline-block text-sm underline underline-offset-4">지금 할 수 있는 행동 나눠보기 →</Link>
-        </section>
-
-        {/* Streak Teaser */}
-        <section className="mb-8">
-          <div className="border border-foreground/10 rounded-2xl p-5">
-            <div className="flex items-center gap-2 mb-4">
-              <Flame className="w-4 h-4 text-orange-400" strokeWidth={1.5} />
-              <h3 className="text-sm font-bold">오늘이 1일차!</h3>
-            </div>
-            <div className="flex items-center gap-2 mb-4">
-              {[1, 2, 3, 4, 5, 6, 7].map((day) => (
-                <div
-                  key={day}
-                  className={`flex-1 flex flex-col items-center gap-1 py-2 rounded-xl text-xs font-medium transition-all ${
-                    day === 1
-                      ? "bg-orange-400/20 text-orange-400 border border-orange-400/30"
-                      : "bg-foreground/5 text-foreground/20"
-                  }`}
-                >
-                  <span>{day}</span>
-                  <span className="text-[9px] opacity-70">일</span>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-muted leading-relaxed">
-              회원가입하면 오늘부터 연속 기록이 시작돼요. 매일 처방을 받으며 철학적 사유의 습관을 만들어보세요.
-            </p>
-          </div>
         </section>
 
         {/* Notification Hook */}
