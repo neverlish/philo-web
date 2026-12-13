@@ -5,6 +5,7 @@ import { usePostHog } from "posthog-js/react";
 import Link from "next/link";
 import { Share2, Link2, ChevronUp } from "lucide-react";
 import { type PhilosopherKey, getMbtiMapping, type MbtiMapping } from "@/lib/quiz";
+import { episodeForType } from "@/lib/quiz/episode-map";
 
 interface ResultTrackerProps {
   philosopherKey: PhilosopherKey;
@@ -34,6 +35,8 @@ export function MbtiBanner({ philosopherKey, philosopherName }: MbtiBannerProps)
     const stored = sessionStorage.getItem('philo_quiz_mbti')
     if (!stored) return
     const mapping = getMbtiMapping(stored)
+    // Session-only quiz input must be read after hydration to match server markup.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (mapping) setState({ mbti: stored, mapping })
   }, []);
 
@@ -141,45 +144,50 @@ export function ResultCta({ philosopherKey, philosopherName }: ResultCtaProps) {
     }
   };
 
+  const episode = episodeForType(philosopherKey);
+
   return (
     <div className="flex flex-col gap-3">
-      {/* 전환 유인 카드 */}
+      {/* 전환 유인 카드 — 이번 답변과 가까운 질문을 직접 경험하는 쪽으로 */}
       <Link
-        href="/opening"
-        onClick={() => posthog?.capture("quiz_result_cta_clicked", { philosopher: philosopherKey })}
+        href={episode.path}
+        onClick={() => posthog?.capture("quiz_result_cta_clicked", { philosopher: philosopherKey, destination: episode.path, personal: episode.personal })}
         className="block rounded-2xl p-6 transition-all active:scale-[0.98]"
         style={{
-          background: "linear-gradient(135deg, #2C2420 0%, #5a3820 55%, #ec5b13 100%)",
+          background: "linear-gradient(135deg, #29372f 0%, #35463d 60%, #4a5d51 100%)",
           boxShadow: "0 8px 32px rgba(44,36,32,0.18)",
         }}
       >
         <p className="text-white/50 text-[11px] tracking-widest uppercase mb-2 font-sans">
-          오늘의 철학 처방
+          {episode.personal ? '이번 답변과 가까운 질문' : '읽는 대신 겪어보는 철학'}
         </p>
         <h3 className="font-serif text-white text-xl font-bold leading-snug mb-3">
-          {philosopherName}가 오늘<br />당신의 고민을 듣습니다
+          {episode.personal ? episode.question : <>고백 없이 시작하는<br />오늘의 질문들</>}
         </h3>
         <p className="text-white/65 text-sm leading-relaxed mb-5 font-sans">
-          지금 마음을 어지럽히는 것을 말해보세요.<br />
-          2천 년의 지혜로 오늘만의 처방을 드려요.
+          {episode.personal
+            ? `${philosopherName}의 관점이 가까웠던 당신에게 — 정답을 듣는 대신 이 질문을 직접 겪어보는 짧은 체험이에요. 로그인도 고민 고백도 필요 없어요.`
+            : '정답을 듣는 대신 질문 하나를 직접 겪어보는 짧은 체험들이에요. 로그인도 고민 고백도 필요 없어요.'}
         </p>
-        <div className="rounded-xl px-4 py-3 mb-5" style={{ background: "rgba(255,255,255,0.08)" }}>
-          <p className="text-white/40 text-xs mb-1.5 font-sans italic">&ldquo;인간관계가 너무 힘들어요&rdquo;</p>
-          <p className="text-white/70 text-sm leading-relaxed font-sans line-clamp-2">
-            {philosopherName}라면 이렇게 말했을 거예요 —
-            오늘 당신의 고민에 맞는 처방이 기다리고 있어요.
-          </p>
-        </div>
         <div
           className="flex items-center justify-center w-full py-3.5 rounded-xl font-serif font-medium text-sm tracking-wide text-white"
           style={{
-            background: "linear-gradient(135deg, #a33900 0%, #ec5b13 100%)",
-            boxShadow: "0 4px 16px rgba(236,91,19,0.4)",
+            background: "rgba(255,255,255,0.14)",
+            border: "1px solid rgba(255,255,255,0.25)",
           }}
         >
-          ✦ 지금 처방 받으러 가기
+          {episode.personal ? '이 질문을 직접 경험해보기' : '질문 둘러보기'}
         </div>
       </Link>
+      <div className="text-center">
+        <Link
+          href="/opening"
+          onClick={() => posthog?.capture("quiz_result_concern_clicked", { philosopher: philosopherKey })}
+          className="text-xs text-muted underline underline-offset-4"
+        >
+          마음에 걸리는 일을 직접 이야기하고 싶다면 →
+        </Link>
+      </div>
 
       {/* 공유 드롭업 */}
       <div className="relative">
