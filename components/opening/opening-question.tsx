@@ -1,13 +1,23 @@
 // components/opening/opening-question.tsx
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Leaf, Mic } from "lucide-react";
 import { usePostHog } from 'posthog-js/react';
+import { getFeaturedQuestion } from '@/lib/featured-question';
+import { getTodayKST } from '@/lib/date';
 
-export function OpeningQuestion() {
+export function OpeningQuestion({ serverDate }: { serverDate?: string }) {
   const router = useRouter();
   const posthog = usePostHog();
+  const [featured, setFeatured] = useState(() => getFeaturedQuestion(serverDate ?? getTodayKST()));
+  useEffect(() => {
+    // The server-rendered date can be stale on a statically generated page or across midnight KST.
+    const today = getFeaturedQuestion(getTodayKST())
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setFeatured(current => current.episode === today.episode ? current : today)
+  }, []);
 
   const skip = () => {
     posthog?.capture('checkin_skipped', { step: 'opening' });
@@ -55,10 +65,24 @@ export function OpeningQuestion() {
 
         <p className="text-sm font-medium text-primary mb-2">눌러서 이야기하기</p>
 
-        <p className="mt-4 text-sm text-muted text-center leading-relaxed max-w-xs mx-auto">
-          잠시 멈추어 내면을 들여다보세요.<br />
-          답하지 않고 둘러봐도 괜찮아요.
-        </p>
+        <div className="mt-10 w-full max-w-xs">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="h-px flex-1 bg-border" />
+            <p className="text-xs text-muted">고민을 말하지 않아도 괜찮아요</p>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              posthog?.capture('opening_taste_clicked', { episode: featured.episode });
+              router.push(featured.path);
+            }}
+            className="w-full rounded-2xl border border-primary/30 px-5 py-4 text-left transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            <p className="font-serif text-base leading-relaxed text-foreground">&ldquo;{featured.question}&rdquo;</p>
+            <p className="mt-2 text-xs text-muted">오늘의 질문 맛보기 · 몇 분 · 로그인 없이 <span aria-hidden="true">→</span></p>
+          </button>
+        </div>
       </main>
 
       {/* Footer */}
