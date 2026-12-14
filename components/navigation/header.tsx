@@ -34,9 +34,9 @@ export function Header({ title, showSearch = true, showBack }: HeaderProps) {
           <div className="w-9" />
         )}
         {title && (
-          <h1 className="text-base font-serif font-medium tracking-wide text-center flex-1">
+          <span className="text-base font-serif font-medium tracking-wide text-center flex-1">
             {title}
-          </h1>
+          </span>
         )}
         <div className="flex items-center gap-1">
           {showSearch && (
