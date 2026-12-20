@@ -33,7 +33,7 @@
 ### 해보실 분
 
 - 3분짜리 체험이라 부담 없습니다: https://philo-web.vercel.app
-- "나는 어떤 철학자에 가까운 사람인가" 유형 테스트(8문항)도 있어요: https://philo-web.vercel.app/type
+- "나는 어떤 철학자에 가까운 사람인가" 유형 테스트(7문항, 2분)도 있어요: https://philo-web.vercel.app/type
 
 솔직한 피드백 정말 환영합니다. 특히 **"한 번 겪고 나서 생각이 남았는가"**가 궁금해요. 혹시 체험해보시고 기억에 남는 게 있었다면 그게 무엇이었는지 알려주시면 큰 도움이 됩니다.
 
@@ -42,7 +42,17 @@
 ## 작성 가이드 (게시 전 체크)
 
 - [ ] 제목 1개 선택 또는 수정
-- [ ] 카드 이미지 1-2장 첨부 (`marketing/cards/promise.png` 추천)
-- [ ] 앱 화면 캡처 2-3장 추가 (홈 오늘의 질문, 에피소드 장면, 오늘의 한 장)
 - [ ] 디스콰이엇은 메이커 소개가 중요 — 첫 문단에 본인 소개 한 줄 추가 추천
 - [ ] 댓글 달린 초기 피드백에는 빠르게 답변 (첫 24시간이 노출 좌우)
+
+## 첨부 이미지 (준비 완료)
+
+실제 앱 화면 캡처(`marketing/screenshots/`):
+- `home-today-question.png` — 홈 오늘의 질문 + 프리드리히 그림. 대표 이미지로 추천
+- `practice-promise-intro.png` — 기게스의 반지 에피소드 첫 장면
+- `practice-recurrence-intro.png` — 영원회귀 에피소드 첫 장면
+- `explore-plato.png` — 플라톤 동굴 탐구 장면
+- `type-quiz-intro.png` — 유형 테스트 인트로
+
+SNS 카드(`marketing/cards/`): `promise.png`, `recurrence.png` 등 — 본문 중간 삽입용.
+추천 조합: 대표 이미지 home-today-question + 본문에 practice-promise-intro 1장.
