@@ -84,3 +84,10 @@
   이 두 페이지는 생활 연습형이라 `FEATURED_QUESTIONS` 순환에 없어 카드가 없음.
   카드 라우트는 `FEATURED_QUESTIONS` 기반이라, 별도 카드 데이터를 두거나 라우트를 일반화해야 함.
   우선순위 낮음 — 호기심형 에피소드 3종과 탐구 3인방은 카드로 교체 완료(0982986, 14a4581).
+
+## 진행 중 — 친구와 답 비교 (2026-12-14 프로토타입 배포)
+- 테세우스(`/practice/theseus`)에 URL 인코딩 방식으로 구현. `?vs=` 파라미터, 1바이트.
+- 검증 지표(PostHog): `theseus_compare_link_copied`(링크 생산) → `theseus_compare_landed`(친구 도착) →
+  `theseus_compare_revealed`(완주) 비율. landed/copied가 바이럴 계수의 직접 측정.
+- 데이터 확인 후 확장 결정: promise·recurrence에 같은 구조 적용(에피소드별 선택지 스키마만 다름).
+- 후보 2(답변 분포 "당신은 17% 쪽")는 미착수 — 익명 카운터 저장소 필요. 비교 기능 반응 보고 결정.
