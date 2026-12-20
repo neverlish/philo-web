@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import { TheseusReflection } from '@/components/practice/theseus-reflection'
 import { RelatedPractices } from '@/components/practice/related-practices'
 
@@ -30,7 +31,9 @@ export default function TheseusPage() {
   return (
     <main className="min-h-dvh bg-[#f2f0e9]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />
-      <TheseusReflection />
+      <Suspense>
+        <TheseusReflection />
+      </Suspense>
       <section className="mx-auto max-w-3xl border-t border-[#35463d]/20 px-6 py-10 text-[#29372f]" aria-labelledby="theseus-about">
         <h2 id="theseus-about" className="font-serif text-2xl">무엇이 어떤 것을 같은 것으로 만드는가</h2>
         <p className="mt-4 text-sm leading-8">플루타르코스의 『영웅전』에 전하는 이야기에서, 아테네 사람들은 테세우스의 배를 보존하며 썩은 판자를 계속 새것으로 갈았습니다. 판자가 모두 바뀐 뒤에도 그 배는 테세우스의 배일까요? 토마스 홉스는 여기에 질문을 하나 더했습니다. 바꿔 낸 낡은 판자를 모아 배를 다시 조립했다면, 어느 쪽이 진짜인가요?</p>

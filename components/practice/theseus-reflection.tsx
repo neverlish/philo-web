@@ -2,9 +2,11 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { useId, useRef, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { DiscoveryCard } from '@/components/discovery/discovery-card'
 import { trackPractice } from '@/lib/posthog/practice-events'
+import { decodeTheseusAnswers, buildCompareUrl } from '@/lib/practice-compare'
 
 const button = 'min-h-11 border border-[#35463d] px-5 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-40'
 const field = 'mt-3 block min-h-28 w-full border border-[#35463d]/35 bg-[#faf9f5] p-4 text-base leading-7 focus-visible:outline-2 focus-visible:outline-[#35463d]'
@@ -27,24 +29,50 @@ const CRITERIA: readonly { key: string; label: string; ship: Ship; note: string 
 
 const SHIP_LABEL: Record<Ship, string> = { rebuilt: '재조립된 배', repaired: '수리되어 온 배', both: '두 배 모두' }
 
+function compareSummary(myThought: number | null, myCriteria: string[], friendThought: number | null, friendCriteria: string[]): string {
+  const shared = myCriteria.filter(key => friendCriteria.includes(key))
+  const sameThought = myThought !== null && myThought === friendThought
+  const sameCriteria = myCriteria.length === friendCriteria.length && shared.length === myCriteria.length
+  if (sameThought && sameCriteria && myCriteria.length > 0) {
+    return '첫 생각도, 잣대도 같네요. 이 질문 앞에서 생각이 통했어요. 다른 친구와도 견줘보면 이 일치가 얼마나 드문지 알게 될 거예요.'
+  }
+  if (shared.length > 0) {
+    return '겹치는 기준도, 다른 기준도 있네요. 어디서 갈라졌는지가 둘의 대화거리입니다 — 왜 그 기준이 중요한지 서로에게 물어보세요.'
+  }
+  if (myCriteria.length > 0 && friendCriteria.length > 0) {
+    return '잣대가 하나도 겹치지 않네요. 이 차이 자체가 이 질문이 이천 년을 견뎌온 이유입니다. 친구는 무엇을 보고 골랐을까요?'
+  }
+  return '둘 중 한쪽은 아직 기준을 고르지 않았네요. 모르겠다는 것도 이 질문의 정직한 답 중 하나입니다.'
+}
+
 // A curiosity-type exploration that needs no confession: the Ship of Theseus
 // from Plutarch, with Hobbes' reassembly twist, rebuilt as a short interactive
 // thought experiment about what makes a thing the same thing over time.
 export function TheseusReflection() {
   const id = useId()
   const heading = useRef<HTMLHeadingElement>(null)
+  const searchParams = useSearchParams()
   const [step, setStep] = useState(0)
   const [firstThought, setFirstThought] = useState<number | null>(null)
   const [firstNote, setFirstNote] = useState('')
   const [criteria, setCriteria] = useState<string[]>([])
   const [after, setAfter] = useState('')
+  const [copied, setCopied] = useState<'yes' | 'no' | null>(null)
+  const [compareUrl, setCompareUrl] = useState('')
   const milestones = useRef(new Set<string>())
 
+  // 링크를 보낸 친구의 선택. 겪는 동안은 숨기고 끝에서 나란히 공개한다.
+  const compare = useMemo(() => {
+    const raw = searchParams.get('vs')
+    return raw ? decodeTheseusAnswers(raw) : null
+  }, [searchParams])
+
   function go(next: number) {
+    if (next === 4 && compare) milestone('theseus_compare_revealed')
     setStep(next)
     requestAnimationFrame(() => heading.current?.focus())
   }
-  function milestone(event: 'theseus_practice_started' | 'theseus_practice_criteria_explored' | 'theseus_practice_compared') {
+  function milestone(event: 'theseus_practice_started' | 'theseus_practice_criteria_explored' | 'theseus_practice_compared' | 'theseus_compare_landed' | 'theseus_compare_revealed') {
     if (!milestones.current.has(event)) {
       milestones.current.add(event)
       trackPractice(event)
@@ -52,6 +80,20 @@ export function TheseusReflection() {
   }
   function toggleCriterion(key: string) {
     setCriteria(current => current.includes(key) ? current.filter(k => k !== key) : [...current, key])
+  }
+useEffect(() => {
+    if (compare) milestone('theseus_compare_landed')
+  }, [compare])
+
+  function copyCompareLink() {
+    const url = buildCompareUrl(window.location.origin, '/practice/theseus', { firstThought, criteria })
+    setCompareUrl(url)
+    trackPractice('theseus_compare_link_copied')
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).then(() => setCopied('yes')).catch(() => setCopied('no'))
+    } else {
+      setCopied('no')
+    }
   }
 
   const chosen = CRITERIA.filter(c => criteria.includes(c.key))
@@ -79,6 +121,9 @@ export function TheseusReflection() {
         <p className="text-base leading-8">아테네 사람들은 영웅 테세우스가 크레테에서 돌아올 때 탄 배를 기념으로 보존했습니다. 판자가 썩으면 새 판자로 갈아 끼우며요. 그러기를 오랜 세월 — 배의 판자가 하나같이 바뀌었습니다.</p>
         <p className="mt-4 text-base leading-8">그때 누군가 물었어요. <strong className="font-normal">이 배는 아직도 테세우스의 배인가?</strong> 플루타르코스가 전하는 이야기이고, 철학자들이 이천 년 넘게 붙들고 있는 질문입니다.</p>
         <p className="mt-4 text-sm leading-7 text-muted">고백이 아니라 상상이에요. 정답을 맞히는 자리도 아니고, 생각만 하고 끝나도 괜찮습니다.</p>
+        {compare && (
+          <p className="mt-5 border-l-2 border-[#9A5B38] pl-4 text-sm leading-7">친구가 먼저 겪어보고 보낸 질문이에요. 친구의 생각은 숨겨두었습니다 — 다 겪고 나면 나란히 비교해드려요.</p>
+        )}
         <button className={`${button} mt-8 bg-[#35463d] text-white`} onClick={() => { milestone('theseus_practice_started'); go(1) }}>배에 오르기</button>
       </>}
 
@@ -143,6 +188,55 @@ export function TheseusReflection() {
         <label htmlFor={`${id}-after`} className="text-sm">지금의 생각 · 선택 입력</label>
         <textarea id={`${id}-after`} className={field} maxLength={300} value={after} onChange={e => setAfter(e.target.value)} placeholder="생각이 그대로여도 괜찮아요. 어떤 기준이 내게 중요한지 조금 보이나요?" />
         <DiscoveryCard episode="theseus" />
+
+        {compare && (
+          <section aria-labelledby="compare-heading" className="mt-10 border-y border-[#35463d]/20 py-7">
+            <h2 id="compare-heading" className="font-serif text-2xl">친구와 나란히 놓아보면</h2>
+            <p className="mt-2 text-xs leading-6 text-muted">링크를 보낸 친구의 생각이에요. 당신이 겪는 동안은 숨겨두었습니다.</p>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div>
+                <p className="text-xs tracking-widest text-muted">나의 첫 생각</p>
+                <p className="mt-2 text-sm leading-7">{firstThought !== null ? FIRST_THOUGHTS[firstThought] : '고르지 않고 생각했어요'}</p>
+              </div>
+              <div>
+                <p className="text-xs tracking-widest text-muted">친구의 첫 생각</p>
+                <p className="mt-2 text-sm leading-7">{compare.firstThought !== null ? FIRST_THOUGHTS[compare.firstThought] : '고르지 않고 생각했어요'}</p>
+              </div>
+            </div>
+            {CRITERIA.some(c => criteria.includes(c.key) || compare.criteria.includes(c.key)) ? (
+              <div className="mt-6 space-y-2.5">
+                <p className="text-xs tracking-widest text-muted">‘같은 것’을 만드는 기준</p>
+                {CRITERIA.filter(c => criteria.includes(c.key) || compare.criteria.includes(c.key)).map(c => {
+                  const mine = criteria.includes(c.key)
+                  const theirs = compare.criteria.includes(c.key)
+                  return (
+                    <div key={c.key} className="flex items-center justify-between gap-3">
+                      <span className="text-sm leading-6">{c.label}</span>
+                      <span className="flex shrink-0 gap-1.5 text-xs">
+                        <span className={`rounded-full px-2.5 py-1 ${mine ? 'bg-[#35463d] text-white' : 'border border-[#35463d]/25 text-muted'}`}>나</span>
+                        <span className={`rounded-full px-2.5 py-1 ${theirs ? 'bg-[#9A5B38] text-white' : 'border border-[#35463d]/25 text-muted'}`}>친구</span>
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
+            ) : (
+              <p className="mt-6 text-sm leading-7">친구는 기준 고르기에 머물렀네요. 아직 잘 모르겠다는 것도 좋은 답입니다.</p>
+            )}
+            <p className="mt-6 border-l-2 border-[#9b9377] pl-4 text-sm leading-7">{compareSummary(firstThought, criteria, compare.firstThought, compare.criteria)}</p>
+          </section>
+        )}
+
+        <section aria-labelledby="share-compare-heading" className="mt-10">
+          <h2 id="share-compare-heading" className="font-serif text-xl">친구와 비교하기</h2>
+          <p className="mt-3 text-sm leading-7 text-muted">내 생각이 담긴 링크를 보내보세요. 친구는 당신의 답을 모른 채 겪고, 끝나면 둘의 생각이 나란히 공개됩니다. 적은 내용은 링크 밖으로 나가지 않아요.</p>
+          <button type="button" className={`${button} mt-5`} onClick={copyCompareLink}>
+            {copied === 'yes' ? '복사했어요 — 친구에게 보내보세요' : '비교 링크 복사하기'}
+          </button>
+          {copied === 'no' && compareUrl && (
+            <p className="mt-3 break-all border border-[#35463d]/25 bg-[#faf9f5] p-3 text-xs leading-6 text-muted select-all">복사가 되지 않았어요 — 이 링크를 직접 보내주세요. {compareUrl}</p>
+          )}
+        </section>
       </>}
 
       {step > 0 && <button className={`${button} mr-3 mt-6`} onClick={() => go(step - 1)}>이전으로</button>}
