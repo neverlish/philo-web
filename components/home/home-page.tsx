@@ -186,7 +186,7 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
           </Link>
         </div>
         <Link href="/gallery/night" prefetch={false} onClick={() => trackPractice('gallery_entry_clicked')}
-          className="relative my-4 flex min-h-32 isolate items-end overflow-hidden bg-[#15241f] p-4 text-white">
+          className="relative mt-4 flex min-h-32 isolate items-end overflow-hidden bg-[#15241f] p-4 text-white">
           <Image src="/explorer/vangogh-night-pd.webp" alt="" fill sizes="(max-width: 448px) calc(100vw - 48px), 400px"
             className="-z-20 object-cover object-[50%_28%]" />
           <span className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0c191a]/95 via-[#0c191a]/60 to-transparent" />
@@ -195,6 +195,16 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
             <span className="mt-2 block font-serif text-xl leading-7">그림 속 어디에 먼저<br />눈이 갔나요?</span>
           </span>
           <ArrowRight size={20} className="ml-auto mb-1" />
+        </Link>
+        <Link href="/gallery/mine" prefetch={false} onClick={() => trackPractice('exhibition_entry_clicked')}
+          className="mb-4 flex items-center justify-between gap-3 bg-[#eae5d5] px-4 py-3 text-[#243e33]">
+          <span className="flex -space-x-3" aria-hidden="true">
+            {['monet-sunrise', 'turner-temeraire', 'klimt-kiss'].map(name =>
+              <Image key={name} src={`/explorer/${name}-pd.webp`} width={32} height={42} alt="" className="h-[42px] w-8 border-2 border-[#fffaf1] object-cover object-top shadow-sm first:-rotate-6 last:rotate-6" />
+            )}
+          </span>
+          <span className="mr-auto break-keep font-serif text-[15px]">내 마음과 닮은 그림 찾기</span>
+          <ArrowRight size={16} className="shrink-0" />
         </Link>
         <LastThought />
         <FeaturedQuestion serverDate={serverDate} />

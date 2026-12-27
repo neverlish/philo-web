@@ -134,6 +134,10 @@ export function Gallery({ index }: { index: number }) {
           </Link>
         ))}
       </nav>
+      <Link href="/gallery/mine" prefetch={false} className="mt-4 w-full border-y border-[#f4e5c635] py-4 text-center font-serif text-[#ebc887]"
+        onClick={() => trackPractice('exhibition_entry_clicked')}>
+        세 점을 골라 나만의 전시 열기 <ArrowRight size={16} />
+      </Link>
       <footer className={styles.footer}>
         <span>작품에서 출발해 오늘의철학이 만든 질문입니다.</span>
         <Link href="/profile" prefetch={false} onClick={() => trackPractice('gallery_profile_clicked')}>로그인과 내 기록 <ArrowRight size={13} /></Link>

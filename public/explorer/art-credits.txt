@@ -1,5 +1,6 @@
 Public domain works via Wikimedia Commons. Local copies optimized for WebP.
 The council panels are cropped and toned; council-cover combines all three.
+exhibition-cover combines cropped details of The Starry Night, The Kiss and Impression, Sunrise.
 
 socrates-pd: Jacques-Louis David, The Death of Socrates (1787), detail, The Metropolitan Museum of Art.
 https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg

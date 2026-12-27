@@ -1,6 +1,11 @@
 import posthog from 'posthog-js'
 
 type PracticeEvent =
+  | 'exhibition_entry_clicked' | 'exhibition_viewed' | 'exhibition_pick_clicked' | 'exhibition_remove_clicked'
+  | 'exhibition_swap_clicked' | 'exhibition_completed' | 'exhibition_edit_clicked' | 'exhibition_restart_clicked'
+  | 'exhibition_home_clicked' | 'exhibition_gallery_clicked' | 'exhibition_profile_clicked'
+  | 'exhibition_card_completed' | 'exhibition_card_failed' | 'exhibition_download_clicked'
+  | 'exhibition_share_clicked' | 'exhibition_share_completed' | 'exhibition_share_failed'
   | 'gallery_entry_clicked' | 'gallery_viewed' | 'gallery_home_clicked' | 'gallery_profile_clicked'
   | 'gallery_detail_clicked' | 'gallery_markers_clicked' | 'gallery_next_clicked' | 'gallery_work_clicked'
   | 'gallery_link_clicked' | 'gallery_link_copied' | 'gallery_copy_failed'

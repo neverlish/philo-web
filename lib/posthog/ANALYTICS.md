@@ -10,6 +10,9 @@ and authentication identification are unchanged.
 | --- | --- |
 | Gallery | `gallery_entry_clicked`, `gallery_viewed`, `gallery_detail_clicked`, `gallery_markers_clicked`, `gallery_work_clicked`, `gallery_next_clicked`, `gallery_home_clicked`, `gallery_profile_clicked` |
 | Gallery links | `gallery_link_clicked`, `gallery_link_copied`, `gallery_copy_failed` |
+| Personal exhibition | `exhibition_entry_clicked`, `exhibition_viewed`, `exhibition_pick_clicked`, `exhibition_remove_clicked`, `exhibition_swap_clicked`, `exhibition_completed`, `exhibition_edit_clicked`, `exhibition_restart_clicked` |
+| Exhibition navigation | `exhibition_home_clicked`, `exhibition_gallery_clicked`, `exhibition_profile_clicked` |
+| Exhibition PNG | `exhibition_card_completed`, `exhibition_card_failed`, `exhibition_download_clicked`, `exhibition_share_clicked`, `exhibition_share_completed`, `exhibition_share_failed` |
 | Portrait PNG | `portrait_download_clicked`, `portrait_share_clicked`, `portrait_share_completed`, `portrait_share_failed` |
 | Council | `council_entry_clicked`, `council_viewed`, `council_example_clicked`, `council_submitted`, `council_completed`, `council_failed`, `council_cancel_clicked`, `council_edit_clicked` |
 | Council follow-up | `council_perspective_clicked`, `council_reselect_clicked`, `council_home_clicked`, `council_profile_clicked` |
@@ -45,6 +48,8 @@ social post. Download clicks are not confirmed saves.
 
 Gallery links identify the public painting only. Do not include a visitor's
 point of interest or corresponding prompt in links or event properties.
+Personal exhibitions use local state. Never include the artworks, sequence,
+title, or file in analytics. Opening a show and rendering its PNG are separate.
 
 ## Public explorer pages
 

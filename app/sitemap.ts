@@ -67,6 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/practice/recurrence`, lastModified: '2026-12-14', images: [`${siteUrl}/explorer/friedrich-wanderer-pd.webp`], changeFrequency: 'monthly', priority: 0.8 },
     ...typeResultUrls,
     ...wisdomUrls,
+    { url: `${siteUrl}/gallery/mine`, images: [`${siteUrl}/explorer/exhibition-cover.webp`], changeFrequency: 'monthly', priority: 0.8 },
     ...gallery.map(work => ({
       url: `${siteUrl}${galleryPath(work)}`,
       images: [`${siteUrl}${work.image.src}`],

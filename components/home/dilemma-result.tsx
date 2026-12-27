@@ -1,4 +1,4 @@
-import { Copy, ImageDown, Share2 } from 'lucide-react'
+import { Copy, Share2 } from 'lucide-react'
 import Image from 'next/image'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { dilemmaInviteUrl } from '@/lib/dilemma-invite'
@@ -6,6 +6,7 @@ import { compareDilemmas, portrait } from '@/lib/dilemma-results'
 import type { Choice } from '@/lib/dilemmas'
 import { trackPractice } from '@/lib/posthog/practice-events'
 import { renderPortrait } from '@/lib/portrait-image'
+import { CardImageActions } from '@/components/share/card-image-actions'
 import styles from './dilemma.module.css'
 
 const subscribeOnce = () => () => {}
@@ -62,7 +63,6 @@ function Invitation({ answers }: { answers: Choice[] }) {
 function PortraitActions({ result }: { result: ReturnType<typeof portrait> }) {
   const [image, setImage] = useState<File | null>(null)
   const [status, setStatus] = useState('')
-  const [sharing, setSharing] = useState(false)
 
   // Prepare the file before tapping so mobile share keeps the user gesture.
   useEffect(() => {
@@ -75,42 +75,8 @@ function PortraitActions({ result }: { result: ReturnType<typeof portrait> }) {
     return () => { active = false }
   }, [result])
 
-  function download() {
-    if (!image) return
-    trackPractice('portrait_download_clicked')
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(image)
-    link.download = image.name
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000)
-    setStatus('이미지 다운로드를 요청했어요.')
-  }
-
-  async function share() {
-    if (!image || sharing) return
-    trackPractice('portrait_share_clicked')
-    setSharing(true)
-    setStatus('')
-    try {
-      await navigator.share({ files: [image] })
-      trackPractice('portrait_share_completed')
-    } catch (error) {
-      if (error instanceof Error && error.name === 'AbortError') return
-      trackPractice('portrait_share_failed')
-      setStatus('이미지를 저장한 뒤 직접 공유해 주세요.')
-    } finally {
-      setSharing(false)
-    }
-  }
-
   return <>
-    <div className="flex justify-center gap-6 border-b border-[#35463d]/20 text-sm">
-      <button className="flex min-h-11 items-center gap-2 disabled:opacity-50" disabled={!image} onClick={download}>
-        <ImageDown size={16} /> 초상화 저장
-      </button>
-      {image && typeof navigator.share === 'function' && navigator.canShare?.({ files: [image] }) &&
-        <button disabled={sharing} className="flex min-h-11 items-center gap-2" onClick={share}><Share2 size={16} /> 이미지 공유</button>}
-    </div>
+    <CardImageActions image={image} kind="portrait" />
     {status && <p role="status" className="mt-2 text-center text-xs text-muted">{status}</p>}
   </>
 }
