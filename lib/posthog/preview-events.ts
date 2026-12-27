@@ -1,7 +1,9 @@
 import { after } from 'next/server'
 import { captureServerEvent } from './server'
 
-export function schedulePreviewOutcome(request: Request, mode: 'dialogue' | 'prescription' | 'unknown', status: number) {
+export type PreviewMode = 'dialogue' | 'prescription' | 'council' | 'unknown'
+
+export function schedulePreviewOutcome(request: Request, mode: PreviewMode, status: number) {
   // Only correlate opted-in, initialized client requests. Do not invent guest identities.
   const distinctId = request.headers.get('X-POSTHOG-DISTINCT-ID')
   const sessionId = request.headers.get('X-POSTHOG-SESSION-ID')

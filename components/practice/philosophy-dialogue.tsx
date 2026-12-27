@@ -5,15 +5,15 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { trackPractice, practiceAnalyticsHeaders } from '@/lib/posthog/practice-events'
 import { DIALOGUE_GOALS, MAX_DIALOGUE_MESSAGES, OPENING_QUESTION, type DialogueGoal, type DialogueMessage } from '@/lib/philosophy-dialogue'
 
-export function PhilosophyDialogue({ concern, context, entry = false }: { concern: string; context: string; entry?: boolean }) {
-  const [started, setStarted] = useState(false)
-  const [messages, setMessages] = useState<DialogueMessage[]>([{ role: 'assistant', content: OPENING_QUESTION }])
+export function PhilosophyDialogue({ concern, context, entry = false, openingQuestion }: { concern: string; context: string; entry?: boolean; openingQuestion?: string }) {
+  const [started, setStarted] = useState(!!openingQuestion)
+  const [messages, setMessages] = useState<DialogueMessage[]>([{ role: 'assistant', content: openingQuestion ?? OPENING_QUESTION }])
   const [draft, setDraft] = useState('')
   const [pending, setPending] = useState('')
   const [error, setError] = useState('')
   const [ended, setEnded] = useState(false)
   const [reflection, setReflection] = useState('')
-  const [goal, setGoal] = useState<DialogueGoal>('clarify')
+  const [goal, setGoal] = useState<DialogueGoal>(openingQuestion ? 'perspective' : 'clarify')
   const [rewrite, setRewrite] = useState(concern)
   const [confirmed, setConfirmed] = useState(false)
   const [exercise, setExercise] = useState(false)
@@ -75,9 +75,10 @@ export function PhilosophyDialogue({ concern, context, entry = false }: { concer
   return (
     <section className="ph-no-capture ph-mask my-10 border-y border-primary/20 py-8" aria-labelledby="dialogue-heading">
       <p className="text-xs tracking-widest text-muted">정답보다, 다음 질문</p>
-      <h2 id="dialogue-heading" className="mt-3 font-serif text-2xl">{entry ? '오늘은 어떤 대화가 필요하세요?' : '이 생각을 조금 더 나눠볼까요?'}</h2>
+      <h2 id="dialogue-heading" className="mt-3 font-serif text-2xl">{openingQuestion ? '고른 질문으로 이어가기' : entry ? '오늘은 어떤 대화가 필요하세요?' : '이 생각을 조금 더 나눠볼까요?'}</h2>
       {entry && <div className="mt-5 border-l-2 border-primary/30 pl-4"><p className="text-xs text-muted">처음 적은 고민</p><p className="mt-2 whitespace-pre-wrap break-words font-serif leading-7">{concern}</p></div>}
       <p className="mt-4 text-sm leading-6 text-muted">철학자의 사상에 기반한 AI 해석입니다. 실제 철학자와의 대화나 전문 상담은 아닙니다.</p>
+      {openingQuestion && <p className="mt-2 text-xs leading-6 text-muted">보내면 처음 고민과 고른 관점, 후속 대화를 Anthropic에 전달해요. 계정에 저장하지 않아요.</p>}
       {!started ? <>
         {entry && <fieldset className="mt-5 space-y-2">
           <legend className="mb-3 text-sm">원하는 방향을 골라도, 그냥 시작해도 괜찮아요.</legend>

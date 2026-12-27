@@ -21,6 +21,7 @@ import { EverydayPhilosophy } from "@/components/home/everyday-philosophy";
 import { FeaturedQuestion } from "@/components/home/featured-question";
 import { LastThought } from "@/components/home/last-thought";
 import { trackHomePractice } from "@/lib/posthog/home-practice-events";
+import { trackPractice } from "@/lib/posthog/practice-events";
 import { AI_INTERPRETATION_LABEL } from '@/lib/prescription-provenance';
 
 type ReflectionTarget = {
@@ -171,6 +172,16 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
 
       <main className="flex-1 flex flex-col px-6 pt-2 pb-32 overflow-y-auto">
         <Dilemma />
+        <div className="grid grid-cols-2 divide-x divide-[#35463d]/20 border-b border-[#35463d]/20 py-4 text-[#293c32]">
+          <Link href="/council" prefetch={false} onClick={() => trackPractice('council_entry_clicked')} className="py-1 pr-3">
+            <span className="flex items-center justify-between font-serif">철학자 회의실 <ArrowRight size={15} /></span>
+            <span className="mt-1 block break-keep text-xs text-muted">내 고민에 세 가지 시선 · AI</span>
+          </Link>
+          <Link href="/practice/theseus" prefetch={false} onClick={() => trackPractice('dilemma_compare_clicked')} className="py-1 pl-3">
+            <span className="flex items-center justify-between font-serif">테세우스의 배 <ArrowRight size={15} /></span>
+            <span className="mt-1 block break-keep text-xs text-muted">친구와 생각 비교하기</span>
+          </Link>
+        </div>
         <LastThought />
         <FeaturedQuestion serverDate={serverDate} />
         <div className="h-px w-full bg-primary/15 mt-2 mb-1" />

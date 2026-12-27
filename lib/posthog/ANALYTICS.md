@@ -8,6 +8,9 @@ and authentication identification are unchanged.
 
 | Area | Events |
 | --- | --- |
+| Portrait PNG | `portrait_download_clicked`, `portrait_share_clicked`, `portrait_share_completed`, `portrait_share_failed` |
+| Council | `council_entry_clicked`, `council_viewed`, `council_example_clicked`, `council_submitted`, `council_completed`, `council_failed`, `council_cancel_clicked`, `council_edit_clicked` |
+| Council follow-up | `council_perspective_clicked`, `council_reselect_clicked`, `council_home_clicked`, `council_profile_clicked` |
 | Control practice | `control_practice_started`, `control_practice_completed`, `control_practice_reset` |
 | Dialogue lifecycle | `dialogue_started`, `dialogue_message_submitted`, `dialogue_reply_received`, `dialogue_request_failed`, `dialogue_ended`, `dialogue_resumed` |
 | Reflection tools | `dialogue_rewrite_used`, `dialogue_experiment_opened`, `dialogue_experiment_used`, `dialogue_reflection_compared` |
@@ -30,6 +33,13 @@ Suggested funnels: start → message submitted → reply received → reflection
 compared; control practice started → completed. Filter by `entry` to distinguish
 direct dialogue from a prescription follow-up. Client and server success events
 are separate measurements, not additive conversion counts.
+
+For the council, distinguish local examples (`council_example_clicked`) from
+`council_submitted` → `council_completed` → `council_perspective_clicked`.
+Completion includes safety guidance; do not record its category, the selected
+perspective, or the text. Follow-up turns use the existing dialogue events.
+Image sharing completion means the native share API resolved, not a confirmed
+social post. Download clicks are not confirmed saves.
 
 ## Public explorer pages
 

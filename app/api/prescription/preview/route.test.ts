@@ -40,6 +40,47 @@ describe('POST /api/prescription/preview', () => {
     mockCreate.mockResolvedValue({ content: [{ type: 'text', text: '어떤 안정감을 원하시나요?' }], stop_reason: 'end_turn' })
   })
 
+  const council = {
+    tension: '일을 쉬는 것과 바꾸는 것은 달라요.',
+    socrates: { view: '전제를 살펴봐요.', question: '일이 힘든 이유는 무엇인가요?' },
+    epicurus: { view: '평온을 떠올려요.', question: '어떤 저녁을 보내고 싶나요?' },
+    nietzsche: { view: '내 기준을 생각해요.', question: '어떤 일을 원하나요?' },
+  }
+  async function askCouncil(concern: unknown) {
+    const { POST } = await import('./route')
+    return POST(new Request('http://localhost/api/prescription/preview', {
+      method: 'POST', body: JSON.stringify({ mode: 'council', concern }),
+    }))
+  }
+
+  it('uses one bounded call for all perspectives, returning no original concern', async () => {
+    mockParse.mockResolvedValueOnce({ parsed_output: { ...council, urgent: false }, stop_reason: 'end_turn' })
+    const response = await askCouncil('  비공개 고민  ')
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('no-store')
+    expect(await response.json()).toEqual({ council })
+    expect(mockParse).toHaveBeenCalledTimes(1)
+    expect(mockParse.mock.calls[0][0].messages).toEqual([{ role: 'user', content: JSON.stringify({ concern: '비공개 고민' }) }])
+    expect(mockCreate).not.toHaveBeenCalled()
+  })
+
+  it.each([null, ' ', 'a'.repeat(1001), { text: '고민' }])('rejects invalid council input before calling AI', async concern => {
+    expect((await askCouncil(concern)).status).toBe(400)
+    expect(mockParse).not.toHaveBeenCalled()
+  })
+
+  it('does not return interpretations when the provider flags immediate danger', async () => {
+    mockParse.mockResolvedValueOnce({ parsed_output: { urgent: true, ...council }, stop_reason: 'end_turn' })
+    expect(await (await askCouncil('테스트')).json()).toEqual({ urgent: true })
+  })
+
+  it('rejects an empty perspective and a truncated response', async () => {
+    mockParse.mockResolvedValueOnce({ parsed_output: { ...council, urgent: false, nietzsche: { question: ' ', view: '해석' } }, stop_reason: 'end_turn' })
+    expect((await askCouncil('퇴사 고민')).status).toBe(502)
+    mockParse.mockResolvedValueOnce({ parsed_output: { ...council, urgent: false }, stop_reason: 'max_tokens' })
+    expect((await askCouncil('퇴사 고민')).status).toBe(502)
+  })
+
   it('uses the bounded alternating history for guest follow-up without requiring login', async () => {
     const { POST } = await import('./route')
     const messages = [{ role: 'assistant', content: '어떤 부분이 다른가요?' }, { role: 'user', content: '경쟁보다 안정이 필요해요.' }]

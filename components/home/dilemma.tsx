@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { DILEMMAS, type Choice } from '@/lib/dilemmas'
@@ -123,10 +122,6 @@ function DilemmaRun({ code }: { code: string | null }) {
             setStep(step - 1)
           }}><ArrowLeft size={14} /> 이전으로</button>}
       </div>
-      <Link href="/practice/theseus" prefetch={false} onClick={() => trackPractice('dilemma_compare_clicked')}
-        className="mt-6 flex min-h-12 items-center justify-between border-t border-[#35463d]/20 pt-2 text-sm">
-        테세우스의 배로 친구와 생각 비교하기 <ArrowRight size={16} />
-      </Link>
     </section>
   )
 }
