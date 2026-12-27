@@ -1,4 +1,5 @@
 import { DILEMMAS, type Choice } from './dilemmas'
+import { art } from './dilemma-art'
 
 export function portrait(answers: readonly Choice[]) {
   const scenes = DILEMMAS.map((item, i) => {
@@ -8,14 +9,14 @@ export function portrait(answers: readonly Choice[]) {
   })
   const changed = scenes.filter(scene => scene.changed)
   const kept = scenes.filter(scene => !scene.changed)
-  const title = changed.length === 0 ? '일곱 번 지킨 첫마음'
-    : kept.length === 0 ? '매번 새로 그린 기준'
-    : changed.length <= 2 ? '뚜렷한 기준, 뜻밖의 예외'
-    : kept.length <= 2 ? '달라지는 마음속 한결같은 기준'
-    : '원칙과 사정 사이의 균형'
+  const edition = changed.length === 0 ? { title: '일곱 번 지킨 첫마음', artwork: art.wanderer }
+    : kept.length === 0 ? { title: '매번 새로 그린 기준', artwork: art.night }
+    : changed.length <= 2 ? { title: '뚜렷한 기준, 뜻밖의 예외', artwork: art.hay }
+    : kept.length <= 2 ? { title: '달라지는 마음속 한결같은 기준', artwork: art.temeraire }
+    : { title: '원칙과 사정 사이의 균형', artwork: art.sunrise }
   // Show a counterexample as well as the main pattern, even on uniform runs.
   const highlights = [kept[0] ?? changed[1], changed[0] ?? kept[1]]
-  return { scenes, title, highlights, changes: changed.length }
+  return { scenes, ...edition, highlights, changes: changed.length }
 }
 
 export function compareDilemmas(mine: readonly Choice[], friend: readonly Choice[]) {

@@ -1,10 +1,11 @@
 import { Copy, ImageDown, Share2 } from 'lucide-react'
+import Image from 'next/image'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { dilemmaInviteUrl } from '@/lib/dilemma-invite'
 import { compareDilemmas, portrait } from '@/lib/dilemma-results'
 import type { Choice } from '@/lib/dilemmas'
 import { trackPractice } from '@/lib/posthog/practice-events'
-import { portraitWaves, renderPortrait } from '@/lib/portrait-image'
+import { renderPortrait } from '@/lib/portrait-image'
 import styles from './dilemma.module.css'
 
 const subscribeOnce = () => () => {}
@@ -40,10 +41,10 @@ function Invitation({ answers }: { answers: Choice[] }) {
   }
 
   return (
-    <div className="my-4">
+    <div className="my-3">
       <h2 className="font-serif text-lg">내 답으로 친구 초대하기</h2>
-      <p className="mt-1 break-keep text-sm leading-6 text-muted">링크를 아는 사람은 누구나 내 답 14개를 보고 자기 답과 비교할 수 있어요.</p>
-      <div className="mt-3 flex gap-2">
+      <p className="mt-1 break-keep text-xs leading-5 text-muted">링크를 아는 사람은 누구나 내 답 14개를 볼 수 있어요.</p>
+      <div className="mt-2 flex gap-2">
         {canShare && <button disabled={status === 'pending'} className={styles.share} onClick={() => send(true)}><Share2 size={16} /> 공유하기</button>}
         <button disabled={status === 'pending'} className={styles.share} onClick={() => send(false)}><Copy size={16} /> 초대 링크 복사</button>
       </div>
@@ -118,12 +119,11 @@ function Portrait({ result }: { result: ReturnType<typeof portrait> }) {
   return (
     <>
     <div className={styles.portrait}>
-      <svg viewBox="0 0 320 82" className="w-full max-h-16" preserveAspectRatio="none" aria-hidden="true">
-        <circle cx="233" cy="30" r="21" fill="#e9b87d" />
-        {portraitWaves.map(path => (
-          <path key={path} d={path} fill="none" stroke="#b2c5af" strokeWidth=".85" />
-        ))}
-      </svg>
+      <figure className="relative aspect-[3.6] overflow-hidden">
+        <Image src={result.artwork.src} unoptimized fill alt={result.artwork.alt} className="object-cover"
+          style={{ objectPosition: `50% ${result.artwork.focus}%` }} />
+        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1 pt-4 text-right text-[10px] text-white">{result.artwork.label}</figcaption>
+      </figure>
       <div className="px-4 pb-4 pt-2">
         <p className="text-xs tracking-[.18em] text-[#f1ce9b]">오늘의철학 · 나의 가치관 초상화</p>
         <h2 className="mt-3 text-balance font-serif text-[23px] leading-snug">{result.title}</h2>
@@ -186,7 +186,10 @@ export function DilemmaResult({ answers, friend }: { answers: Choice[]; friend: 
               <span>0{i + 1} · {scene.theme}</span>
               {row && <span className="text-[#914525]">{!row.sameStart ? '다른 첫 선택' : row.sameFollowup ? '두 번 모두 일치' : '꼬리 질문에서 갈림'}</span>}
             </p>
-            <p className="mt-3 break-keep font-serif leading-7">{scene.question.replace('\n', ' ')}</p>
+            <div className="mt-3 flex items-center gap-3">
+              <Image src={scene.art.src} width={66} height={66} alt="" className="size-[66px] shrink-0 object-cover" style={{ objectPosition: `50% ${scene.art.focus}%` }} />
+              <p className="break-keep font-serif leading-7">{scene.question.replace('\n', ' ')}</p>
+            </div>
             {friend ? <>
               <div className="mt-3 grid grid-cols-2 divide-x divide-[#35463d]/25">
                 {[answers, friend].map((choices, side) => {

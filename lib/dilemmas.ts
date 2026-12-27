@@ -1,10 +1,12 @@
+import { art, type Artwork } from './dilemma-art'
+
 export type Choice = 0 | 1
 type Pair = readonly [string, string]
 
 type Dilemma = {
   theme: string
-  art: string
-  credit?: string
+  art: Artwork
+  followupArt: Artwork
   question: string
   options: Pair
   followups: Pair
@@ -19,7 +21,8 @@ type Dilemma = {
 export const DILEMMAS: readonly Dilemma[] = [
   {
     theme: '진실과 배려',
-    art: 'aristotle-scene-v2',
+    art: art.kiss,
+    followupArt: art.table,
     question: '연인의 마음이 변했다면,\n바로 알고 싶나요?',
     options: ['지금 바로 듣고 싶어요', '조금 뒤에 듣고 싶어요'],
     followups: [
@@ -35,7 +38,8 @@ export const DILEMMAS: readonly Dilemma[] = [
   },
   {
     theme: '우정과 공정함',
-    art: 'academy-scene-v1',
+    art: art.friends,
+    followupArt: art.distance,
     question: '막차를 기다리는 내게 친구가\n줄에 끼워 달라고 한다면?',
     options: ['내 앞에 세워 줘요', '맨 뒤로 가라고 해요'],
     followups: [
@@ -51,7 +55,8 @@ export const DILEMMAS: readonly Dilemma[] = [
   },
   {
     theme: '기억과 나',
-    art: 'descartes-scene-v2',
+    art: art.sunrise,
+    followupArt: art.window,
     question: '가장 아픈 기억 하나를\n지울 수 있다면요?',
     options: ['그 기억을 지워요', '그대로 간직해요'],
     followups: [
@@ -67,7 +72,8 @@ export const DILEMMAS: readonly Dilemma[] = [
   },
   {
     theme: '명예와 선의',
-    art: 'plato-scene-v1',
+    art: art.discussion,
+    followupArt: art.cave,
     question: '큰돈을 기부한다면\n이름을 밝힐 건가요?',
     options: ['이름을 공개해요', '익명으로 남아요'],
     followups: [
@@ -83,8 +89,8 @@ export const DILEMMAS: readonly Dilemma[] = [
   },
   {
     theme: '자유와 안정',
-    art: 'friedrich-wanderer-pd',
-    credit: '프리드리히, 〈안개 바다 위의 방랑자〉 일부 · 공개 저작물',
+    art: art.wanderer,
+    followupArt: art.hay,
     question: '월급이 절반으로 줄어도\n좋아하는 일을 할까요?',
     options: ['좋아하는 일로 옮겨요', '지금 일에 남아요'],
     followups: [
@@ -100,8 +106,8 @@ export const DILEMMAS: readonly Dilemma[] = [
   },
   {
     theme: '약속과 책임',
-    art: 'theseus-ship-pd',
-    credit: '워터하우스, 〈율리시스와 세이렌〉 일부 · 공개 저작물',
+    art: art.ship,
+    followupArt: art.temeraire,
     question: '여행을 떠나는 날에 친구가\n이사를 도와 달라고 한다면?',
     options: ['여행을 미루고 도와줘요', '예정대로 떠나요'],
     followups: [
@@ -117,7 +123,8 @@ export const DILEMMAS: readonly Dilemma[] = [
   },
   {
     theme: '행복과 현실',
-    art: 'plato-scene-v2',
+    art: art.night,
+    followupArt: art.shadow,
     question: '원하는 삶을 꿈속에서\n평생 살 수 있다면요?',
     options: ['꿈속의 삶을 택해요', '현실에서 살아가요'],
     followups: [

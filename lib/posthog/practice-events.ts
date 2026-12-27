@@ -6,6 +6,7 @@ type PracticeEvent =
   | 'dilemma_completed' | 'dilemma_restart_clicked' | 'dilemma_compare_clicked'
   | 'dilemma_invite_viewed' | 'dilemma_portrait_viewed' | 'dilemma_comparison_viewed'
   | 'dilemma_comparison_details_clicked'
+  | 'dilemma_art_clicked' | 'dilemma_art_closed'
   | 'dilemma_share_clicked' | 'dilemma_share_completed' | 'dilemma_share_failed'
   | 'dilemma_link_clicked' | 'dilemma_link_copied' | 'dilemma_copy_failed'
   | 'portrait_download_clicked' | 'portrait_share_clicked' | 'portrait_share_completed' | 'portrait_share_failed'

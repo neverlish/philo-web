@@ -1,6 +1,6 @@
 import type { portrait } from './dilemma-results'
 
-export const portraitWaves = Array.from({ length: 13 }, (_, i) =>
+const portraitWaves = Array.from({ length: 13 }, (_, i) =>
   `M0 ${21 + i * 5} Q48 ${7 + i * 4} 120 ${40 + i * 3} T244 ${47 + i * 2.5} T320 ${26 + i * 4}`)
 
 // Draw only the personal card, never the surrounding invite or comparison.
@@ -23,17 +23,35 @@ export async function renderPortrait(result: ReturnType<typeof portrait>): Promi
   ctx.strokeStyle = '#958a66'
   ctx.lineWidth = 2
   ctx.strokeRect(24, 24, 1032, 1302)
-  ctx.save()
-  ctx.translate(60, 65)
-  ctx.scale(3, 3)
-  ctx.fillStyle = '#e9b87d'
-  ctx.beginPath()
-  ctx.arc(233, 30, 21, 0, Math.PI * 2)
-  ctx.fill()
-  ctx.strokeStyle = '#b2c5af'
-  ctx.lineWidth = 0.85
-  for (const wave of portraitWaves) ctx.stroke(new Path2D(wave))
-  ctx.restore()
+  const image = new Image()
+  image.src = result.artwork.src
+  try {
+    await image.decode()
+    const cropHeight = image.naturalWidth / 3.6
+    const top = (image.naturalHeight - cropHeight) * result.artwork.focus / 100
+    ctx.drawImage(image, 0, top, image.naturalWidth, cropHeight, 60, 60, 960, 267)
+    const shade = ctx.createLinearGradient(0, 224, 0, 327)
+    shade.addColorStop(0, 'transparent')
+    shade.addColorStop(1, '#000000aa')
+    ctx.fillStyle = shade
+    ctx.fillRect(60, 224, 960, 103)
+    ctx.fillStyle = '#fffaf2'
+    ctx.font = `26px ${sans}`
+    ctx.fillText(result.artwork.label, 88, 300)
+  } catch {
+    // A missing artwork should not take away the offline export.
+    ctx.save()
+    ctx.translate(60, 65)
+    ctx.scale(3, 3)
+    ctx.fillStyle = '#e9b87d'
+    ctx.beginPath()
+    ctx.arc(233, 30, 21, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = '#b2c5af'
+    ctx.lineWidth = 0.85
+    for (const wave of portraitWaves) ctx.stroke(new Path2D(wave))
+    ctx.restore()
+  }
 
   function text(value: string, y: number, size: number, color = '#fffaf2', family = sans) {
     if (!ctx) return

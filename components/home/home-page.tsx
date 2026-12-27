@@ -15,6 +15,7 @@ import { ConcernSheet } from "@/components/home/concern-sheet";
 import { Dilemma } from "@/components/home/dilemma";
 import { usePostHog } from 'posthog-js/react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { getTodayKST } from "@/lib/date";
 import { calculateStreak } from "@/lib/streak";
 import { EverydayPhilosophy } from "@/components/home/everyday-philosophy";
@@ -172,13 +173,15 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
 
       <main className="flex-1 flex flex-col px-6 pt-2 pb-32 overflow-y-auto">
         <Dilemma />
-        <div className="grid grid-cols-2 divide-x divide-[#35463d]/20 border-b border-[#35463d]/20 py-4 text-[#293c32]">
-          <Link href="/council" prefetch={false} onClick={() => trackPractice('council_entry_clicked')} className="py-1 pr-3">
-            <span className="flex items-center justify-between font-serif">철학자 회의실 <ArrowRight size={15} /></span>
-            <span className="mt-1 block break-keep text-xs text-muted">내 고민에 세 가지 시선 · AI</span>
+        <div className="grid grid-cols-2 gap-3 border-b border-[#35463d]/20 py-4 text-[#293c32]">
+          <Link href="/council" prefetch={false} onClick={() => trackPractice('council_entry_clicked')}>
+            <Image src="/explorer/council-cover.webp" width={1200} height={630} sizes="(max-width: 448px) 44vw, 194px" className="aspect-[2.25] w-full object-cover object-[50%_38%]" alt="" />
+            <span className="mt-2 flex items-center justify-between font-serif">철학자 회의실 <ArrowRight size={15} /></span>
+            <span className="mt-1 block break-keep text-xs text-muted">고민 하나, 세 시선 · AI</span>
           </Link>
-          <Link href="/practice/theseus" prefetch={false} onClick={() => trackPractice('dilemma_compare_clicked')} className="py-1 pl-3">
-            <span className="flex items-center justify-between font-serif">테세우스의 배 <ArrowRight size={15} /></span>
+          <Link href="/practice/theseus" prefetch={false} onClick={() => trackPractice('dilemma_compare_clicked')}>
+            <Image src="/explorer/theseus-ship-pd.webp" width={1296} height={641} sizes="(max-width: 448px) 44vw, 194px" className="aspect-[2.25] w-full object-cover" alt="" />
+            <span className="mt-2 flex items-center justify-between font-serif">테세우스의 배 <ArrowRight size={15} /></span>
             <span className="mt-1 block break-keep text-xs text-muted">친구와 생각 비교하기</span>
           </Link>
         </div>

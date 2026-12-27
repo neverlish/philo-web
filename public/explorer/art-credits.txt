@@ -1,0 +1,26 @@
+Public domain works via Wikimedia Commons. Local copies optimized for WebP.
+The council panels are cropped and toned; council-cover combines all three.
+
+socrates-pd: Jacques-Louis David, The Death of Socrates (1787), detail, The Metropolitan Museum of Art.
+https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg
+
+epicurus-pd: Bust of Epicurus, British Museum. Photo by Marie-Lan Nguyen (2011), released into the public domain by the photographer.
+https://commons.wikimedia.org/wiki/File:Epikouros_BM_1843.jpg
+
+nietzsche-pd: Friedrich Hartmann, Friedrich Nietzsche (1875), scan processed by Anton (2005).
+https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg
+
+klimt-kiss-pd and kiss-cover (detail): Gustav Klimt, The Kiss (1907-1908), Belvedere, Google Cultural Institute.
+https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg
+
+vangogh-night-pd: Vincent van Gogh, The Starry Night (1889), cropped to remove border.
+https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg
+
+monet-sunrise-pd: Claude Monet, Impression, Sunrise (1872).
+https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg
+
+turner-temeraire-pd: J. M. W. Turner, The Fighting Temeraire (1839), National Gallery.
+https://commons.wikimedia.org/wiki/File:The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg
+
+constable-hay-pd: John Constable, The Hay Wain (1821), National Gallery.
+https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821)_-_National_Gallery.jpg

@@ -121,11 +121,16 @@ export function CouncilRoom() {
       <main className="ph-no-capture ph-mask break-keep" data-private>
         <h1 className="mt-6 font-serif text-3xl tracking-tight">철학자 회의실</h1>
         {!reading && !urgent ? <>
-          <p className="mt-3 text-sm leading-6">소크라테스, 에피쿠로스, 니체의 시선으로 살펴보고 마음에 걸리는 질문 하나를 골라보세요.</p>
-          <figure className="mt-5">
-            <Image src="/explorer/aristotle-scene-v1.webp" width={1536} height={1024} sizes="(max-width: 448px) calc(100vw - 48px), 400px" preload alt="올리브 나무 아래에서 대화하는 세 사람" className="aspect-[2.55] w-full object-cover object-[50%_39%]" />
-            <figcaption className="mt-1 text-right text-[10px] text-muted">대화의 장면 · AI 상상화</figcaption>
-          </figure>
+          <p className="mt-3 text-sm leading-6">세 철학자의 서로 다른 시선을 따라가며 마음에 걸리는 질문 하나를 골라보세요.</p>
+          <div className="my-5 grid grid-cols-3 gap-1">
+            {COUNCIL.map(member => <figure key={member.id} className="relative isolate overflow-hidden bg-[#484136]">
+              <Image src={`/explorer/${member.id}-pd.webp`} width={400} height={540} sizes="(max-width: 448px) 30vw, 130px" alt="" preload className="aspect-[.78] w-full object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-1 pb-2 pt-7 text-center text-white">
+                <span className="block font-serif text-[clamp(13px,3.9vw,16px)]">{member.name}</span>
+                <span className="block pt-0.5 text-[11px] tracking-wider text-[#f3d6a7]">{member.lens}</span>
+              </figcaption>
+            </figure>)}
+          </div>
           <form className="mt-4" onSubmit={event => { event.preventDefault(); void submit() }}>
             <div className="flex items-baseline justify-between">
               <label htmlFor="council-concern" className="font-serif text-lg">어떤 고민을 꺼내볼까요?</label>
@@ -166,9 +171,12 @@ export function CouncilRoom() {
             </div>
             {COUNCIL.map((member, i) => (
               <section key={member.id} className="border-b border-[#35463d]/20 py-6">
-                <h2 className="flex items-baseline gap-3 font-serif text-xl">
-                  <span className="text-sm italic text-[#985334]">0{i + 1}</span>{member.name}
-                  <span className="ml-auto font-sans text-xs text-muted">{member.lens}</span>
+                <h2 className="flex items-center gap-3 font-serif text-xl">
+                  <Image src={`/explorer/${member.id}-pd.webp`} width={52} height={64} alt="" className="h-16 w-[52px] object-cover" />
+                  <span>
+                    <span className="mb-1 block font-sans text-xs tracking-widest text-[#985334]">0{i + 1} · {member.lens}</span>
+                    {member.name}
+                  </span>
                 </h2>
                 <p className="mt-3 break-words text-sm leading-7">{reading.council[member.id].view}</p>
                 <p className="mt-3 break-words font-serif text-lg leading-8">{reading.council[member.id].question}</p>

@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/council' },
-  openGraph: { title, description, url: '/council', images: ['/explorer/aristotle-scene-v1.webp'] },
-  twitter: { card: 'summary_large_image', title, description, images: ['/explorer/aristotle-scene-v1.webp'] },
+  openGraph: { title, description, url: '/council', images: ['/explorer/council-cover.webp'] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/explorer/council-cover.webp'] },
 }
 
 export default function CouncilPage() {

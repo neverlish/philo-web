@@ -1,16 +1,43 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Maximize2, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { DILEMMAS, type Choice } from '@/lib/dilemmas'
 import { decodeInvite } from '@/lib/dilemma-invite'
+import type { Artwork } from '@/lib/dilemma-art'
 import { trackPractice } from '@/lib/posthog/practice-events'
 import { DilemmaResult } from './dilemma-result'
 import styles from './dilemma.module.css'
 
 const total = DILEMMAS.length
 const number = (n: number) => String(n).padStart(2, '0')
+
+function SceneArt({ artwork, followup, preload }: { artwork: Artwork; followup: boolean; preload: boolean }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [opened, setOpened] = useState(false)
+  return <figure className="mt-4">
+    <button className={`relative block w-full overflow-hidden bg-[#e7e1d4] ${followup ? 'aspect-[2.9]' : 'aspect-[2.15]'}`}
+      aria-label={`${artwork.label} 크게 보기`} aria-haspopup="dialog" onClick={() => {
+        trackPractice('dilemma_art_clicked')
+        setOpened(true)
+        dialog.current?.showModal()
+      }}>
+      <Image src={artwork.src} alt={artwork.alt} fill sizes="(max-width: 448px) calc(100vw - 48px), 400px" preload={preload} className="object-cover" style={{ objectPosition: `50% ${artwork.focus}%` }} />
+      <span className="absolute bottom-2 right-2 bg-black/50 p-1.5 text-white"><Maximize2 size={14} /></span>
+    </button>
+    <figcaption className="mt-1.5 text-right text-[10px] text-muted">{artwork.label}</figcaption>
+    <dialog ref={dialog} aria-label={artwork.label} className="fixed inset-0 m-auto w-[94vw] max-w-3xl bg-transparent text-white backdrop:bg-[#141914]/95"
+      onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}
+      onClose={() => trackPractice('dilemma_art_closed')}>
+      <div className="mb-2 flex items-center justify-between gap-4 pl-2">
+        <span className="font-serif text-sm">{artwork.label}</span>
+        <button aria-label="그림 닫기" className="p-3" onClick={() => dialog.current?.close()}><X size={20} /></button>
+      </div>
+      {opened && <Image src={artwork.src} width={1280} height={960} unoptimized alt={artwork.alt} className="h-auto max-h-[75dvh] w-full object-contain" />}
+    </dialog>
+  </figure>
+}
 
 function subscribeToInvitation(notify: () => void) {
   window.addEventListener('hashchange', notify)
@@ -91,6 +118,14 @@ function DilemmaRun({ code }: { code: string | null }) {
             다시 선택해 보기 <RotateCcw size={16} />
           </button>
         </> : phase === 2 ? <>
+          <div className="mt-4 grid grid-cols-2 gap-1" aria-hidden="true">
+            {[scene.art, scene.followupArt].map(artwork => (
+              <div key={artwork.src} className="relative aspect-[2] overflow-hidden bg-[#e7e1d4]">
+                <Image src={artwork.src} alt="" fill sizes="(max-width: 448px) calc(100vw - 48px), 400px"
+                  className="object-cover" style={{ objectPosition: `50% ${artwork.focus}%` }} />
+              </div>
+            ))}
+          </div>
           <div className="mt-5 border-l-2 border-[#985334] pl-4">
             <p className="break-keep text-sm leading-6 text-muted">{scene.followups[first]}</p>
             <p className="mt-2 font-serif text-lg">{scene.options[second]}</p>
@@ -100,12 +135,7 @@ function DilemmaRun({ code }: { code: string | null }) {
             {index === total - 1 ? (friend ? '친구와 내 답 비교하기' : '내 선택 모아보기') : '다음 딜레마'} <ArrowRight size={18} />
           </button>
         </> : <>
-          {phase === 0 && <figure className="mt-5">
-            <div className="relative aspect-[2.15] overflow-hidden bg-[#e7e1d4]">
-              <Image src={`/explorer/${scene.art}.webp`} alt="" fill sizes="(max-width: 448px) calc(100vw - 48px), 400px" preload={index === 0} className="object-cover" />
-            </div>
-            <figcaption className="mt-1.5 text-right text-[10px] text-muted">{scene.credit ?? '질문을 그린 AI 상상화'}</figcaption>
-          </figure>}
+          <SceneArt artwork={phase === 0 ? scene.art : scene.followupArt} followup={phase === 1} preload={step === 0} />
           <div className="mt-4 space-y-2.5">
             {([0, 1] as const).map(choice => (
               <button key={choice} className={styles.option} onClick={() => choose(choice)}>
