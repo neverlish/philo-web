@@ -1,6 +1,6 @@
 // 친구와 답 비교를 위한 URL 인코딩.
 // 선택지만 담고 자유 입력(생각 적기)은 절대 포함하지 않는다 —
-// 서버 저장 없이 링크만으로 비교가 성립하며, 프라이버시 약속과도 일치한다.
+// 새 링크는 HTTP 요청에 포함되지 않는 fragment를 사용한다. 암호화는 아니다.
 
 export const COMPARE_CRITERION_KEYS = ['material', 'form', 'continuity', 'name'] as const
 
@@ -24,13 +24,13 @@ export function encodeTheseusAnswers(answers: TheseusAnswers): string {
 
 export function decodeTheseusAnswers(encoded: string): TheseusAnswers | null {
   try {
-    if (!/^[A-Za-z0-9_-]{1,4}$/.test(encoded)) return null
+    if (!/^[A-Za-z0-9_-][AQgw]$/.test(encoded)) return null
     const normalized = encoded.replace(/-/g, '+').replace(/_/g, '/')
-    const binary = atob(normalized + '='.repeat((4 - (normalized.length % 4)) % 4))
-    if (binary.length !== 1) return null
+    const binary = atob(normalized + '==')
     const byte = binary.charCodeAt(0)
     const thoughtBits = byte & 0b111
     const mask = (byte >> 3) & 0b1111
+    if (byte > 127 || thoughtBits > 4 || !mask) return null
     const criteria = COMPARE_CRITERION_KEYS.filter((_, index) => mask & (1 << index))
     return {
       firstThought: thoughtBits > 0 ? thoughtBits - 1 : null,
@@ -42,5 +42,19 @@ export function decodeTheseusAnswers(encoded: string): TheseusAnswers | null {
 }
 
 export function buildCompareUrl(baseUrl: string, path: string, answers: TheseusAnswers): string {
-  return `${baseUrl}${path}?vs=${encodeTheseusAnswers(answers)}`
+  return `${baseUrl}${path}#vs=${encodeTheseusAnswers(answers)}`
+}
+
+// Run before pageview capture. Keep the invitation on this history entry,
+// not in the URL, localStorage, or the next visit to a plain episode link.
+export function prepareCompareEntry() {
+  const url = new URL(window.location.href)
+  if (url.pathname !== '/practice/theseus') return
+  const fromHash = url.hash.startsWith('#vs=')
+  if (!fromHash && !url.searchParams.has('vs')) return
+  const code = fromHash ? url.hash.slice(4) : url.searchParams.get('vs')
+  if (fromHash) url.hash = ''
+  url.searchParams.delete('vs')
+  const invite = code && decodeTheseusAnswers(code) ? code : null
+  window.history.replaceState({ ...window.history.state, theseusInvite: invite }, '', url)
 }

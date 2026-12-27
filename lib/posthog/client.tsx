@@ -9,6 +9,17 @@ if (typeof window !== 'undefined' && process.env.NODE_ENV === 'production') {
     api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
     defaults: '2026-01-30',
     capture_pageview: 'history_change',
+    before_send: event => {
+      if (!event) return null
+      // Same-document navigations can be observed before the hashchange handler.
+      for (const key of ['$current_url', '$referrer', '$prev_pageview_url']) {
+        const value = event.properties[key]
+        if (typeof value === 'string' && value.includes('/practice/theseus')) {
+          event.properties[key] = value.replace(/([?#&])vs=[^&#]*/g, '$1vs=redacted')
+        }
+      }
+      return event
+    },
   })
 }
 
