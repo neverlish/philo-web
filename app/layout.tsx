@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
+import "@fontsource-variable/noto-sans-kr";
+import "@fontsource-variable/noto-serif-kr";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthProvider";
 import { PostHogProvider } from "@/lib/posthog/client";
 import { ServiceWorkerRegister } from "@/components/notification/service-worker-register"
 import { IosInstallBanner } from "@/components/notification/ios-install-banner";
-
-const notoSans = Noto_Sans_KR({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const notoSerif = Noto_Serif_KR({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["400", "500", "600", "700"],
-});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://philo-web.vercel.app'
 
@@ -63,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${notoSans.variable} ${notoSerif.variable}`}>
+    <html lang="ko">
       <body className="font-sans antialiased bg-background text-foreground">
         <PostHogProvider>
           <AuthProvider>

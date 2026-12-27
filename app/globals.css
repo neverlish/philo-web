@@ -12,8 +12,8 @@
   --color-card: #ffffff;
   --color-border: #e7e5e4;
 
-  --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-geist-serif);
+  --font-sans: "Noto Sans KR Variable", sans-serif;
+  --font-serif: "Noto Serif KR Variable", serif;
 }
 
 @layer base {
