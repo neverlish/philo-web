@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { usePathname } from "next/navigation"
 import { X, Share, Plus, Copy, Check } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
@@ -21,20 +22,26 @@ function isInStandaloneMode() {
 }
 
 export function IosInstallBanner() {
+  const path = usePathname()
+  // Keep the fixed installation prompt clear of the answer and share controls.
+  if (path === "/" || path === "/council") return null
+  return <InstallationPrompt />
+}
+
+function InstallationPrompt() {
   const [visible, setVisible] = useState(false)
-  const [isSafari, setIsSafari] = useState(true)
+  const isSafari = visible && isIosSafari()
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     if (!isIOS() || isInStandaloneMode()) return
-    if (localStorage.getItem(STORAGE_KEY)) return
-    setIsSafari(isIosSafari())
+    try { if (localStorage.getItem(STORAGE_KEY)) return } catch { return }
     const timer = setTimeout(() => setVisible(true), 5000)
     return () => clearTimeout(timer)
   }, [])
 
   const dismiss = () => {
-    localStorage.setItem(STORAGE_KEY, "1")
+    try { localStorage.setItem(STORAGE_KEY, "1") } catch { /* Dismiss even without storage. */ }
     setVisible(false)
   }
 
@@ -66,7 +73,7 @@ export function IosInstallBanner() {
                   </p>
                 </div>
               </div>
-              <button onClick={dismiss} className="p-1 text-muted-foreground hover:text-foreground mt-0.5">
+              <button aria-label="설치 안내 닫기" onClick={dismiss} className="p-1 text-muted-foreground hover:text-foreground mt-0.5">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -100,7 +107,7 @@ export function IosInstallBanner() {
                     : <Copy className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                   }
                   <span className={`text-xs ${copied ? "text-primary" : "text-muted-foreground"}`}>
-                    {copied ? "복사됐어요" : "philoapp.kr 복사하기"}
+                    {copied ? "복사됐어요" : "사이트 주소 복사하기"}
                   </span>
                 </button>
               </div>
