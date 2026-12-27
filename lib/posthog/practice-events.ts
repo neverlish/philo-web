@@ -8,6 +8,7 @@ type PracticeEvent =
   | 'dilemma_comparison_details_clicked'
   | 'dilemma_share_clicked' | 'dilemma_share_completed' | 'dilemma_share_failed'
   | 'dilemma_link_clicked' | 'dilemma_link_copied' | 'dilemma_copy_failed'
+  | 'portrait_download_clicked' | 'portrait_share_clicked' | 'portrait_share_completed' | 'portrait_share_failed'
   | 'control_practice_started' | 'control_practice_completed' | 'control_practice_reset'
   | 'promise_practice_started' | 'promise_practice_reasons_explored' | 'promise_practice_compared'
   | 'theseus_practice_started' | 'theseus_practice_criteria_explored' | 'theseus_practice_compared'

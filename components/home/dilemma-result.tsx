@@ -1,9 +1,10 @@
-import { Copy, Share2 } from 'lucide-react'
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { Copy, ImageDown, Share2 } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { dilemmaInviteUrl } from '@/lib/dilemma-invite'
 import { compareDilemmas, portrait } from '@/lib/dilemma-results'
 import type { Choice } from '@/lib/dilemmas'
 import { trackPractice } from '@/lib/posthog/practice-events'
+import { portraitWaves, renderPortrait } from '@/lib/portrait-image'
 import styles from './dilemma.module.css'
 
 const subscribeOnce = () => () => {}
@@ -57,14 +58,70 @@ function Invitation({ answers }: { answers: Choice[] }) {
   )
 }
 
+function PortraitActions({ result }: { result: ReturnType<typeof portrait> }) {
+  const [image, setImage] = useState<File | null>(null)
+  const [status, setStatus] = useState('')
+  const [sharing, setSharing] = useState(false)
+
+  // Prepare the file before tapping so mobile share keeps the user gesture.
+  useEffect(() => {
+    let active = true
+    renderPortrait(result).then(file => {
+      if (active) setImage(file)
+    }).catch(() => {
+      if (active) setStatus('이미지를 만들 수 없어요. 화면을 캡처해 주세요.')
+    })
+    return () => { active = false }
+  }, [result])
+
+  function download() {
+    if (!image) return
+    trackPractice('portrait_download_clicked')
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(image)
+    link.download = image.name
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+    setStatus('이미지 다운로드를 요청했어요.')
+  }
+
+  async function share() {
+    if (!image || sharing) return
+    trackPractice('portrait_share_clicked')
+    setSharing(true)
+    setStatus('')
+    try {
+      await navigator.share({ files: [image] })
+      trackPractice('portrait_share_completed')
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return
+      trackPractice('portrait_share_failed')
+      setStatus('이미지를 저장한 뒤 직접 공유해 주세요.')
+    } finally {
+      setSharing(false)
+    }
+  }
+
+  return <>
+    <div className="flex justify-center gap-6 border-b border-[#35463d]/20 text-sm">
+      <button className="flex min-h-11 items-center gap-2 disabled:opacity-50" disabled={!image} onClick={download}>
+        <ImageDown size={16} /> 초상화 저장
+      </button>
+      {image && typeof navigator.share === 'function' && navigator.canShare?.({ files: [image] }) &&
+        <button disabled={sharing} className="flex min-h-11 items-center gap-2" onClick={share}><Share2 size={16} /> 이미지 공유</button>}
+    </div>
+    {status && <p role="status" className="mt-2 text-center text-xs text-muted">{status}</p>}
+  </>
+}
+
 function Portrait({ result }: { result: ReturnType<typeof portrait> }) {
   return (
+    <>
     <div className={styles.portrait}>
       <svg viewBox="0 0 320 82" className="w-full max-h-16" preserveAspectRatio="none" aria-hidden="true">
         <circle cx="233" cy="30" r="21" fill="#e9b87d" />
-        {Array.from({ length: 13 }, (_, i) => (
-          <path key={i} d={`M0 ${21 + i * 5} Q48 ${7 + i * 4} 120 ${40 + i * 3} T244 ${47 + i * 2.5} T320 ${26 + i * 4}`}
-            fill="none" stroke="#b2c5af" strokeWidth=".85" />
+        {portraitWaves.map(path => (
+          <path key={path} d={path} fill="none" stroke="#b2c5af" strokeWidth=".85" />
         ))}
       </svg>
       <div className="px-4 pb-4 pt-2">
@@ -79,6 +136,8 @@ function Portrait({ result }: { result: ReturnType<typeof portrait> }) {
         ))}
       </div>
     </div>
+    <PortraitActions result={result} />
+    </>
   )
 }
 
@@ -101,7 +160,7 @@ function Comparison({ result }: { result: ReturnType<typeof compareDilemmas> }) 
 }
 
 export function DilemmaResult({ answers, friend }: { answers: Choice[]; friend: Choice[] | null }) {
-  const result = portrait(answers)
+  const result = useMemo(() => portrait(answers), [answers])
   const comparison = friend ? compareDilemmas(answers, friend) : null
   const details = useRef<HTMLHeadingElement>(null)
 
