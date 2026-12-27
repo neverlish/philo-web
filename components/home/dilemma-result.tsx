@@ -1,0 +1,154 @@
+import { Copy, Share2 } from 'lucide-react'
+import { useRef, useState, useSyncExternalStore } from 'react'
+import { dilemmaInviteUrl } from '@/lib/dilemma-invite'
+import { compareDilemmas, portrait } from '@/lib/dilemma-results'
+import type { Choice } from '@/lib/dilemmas'
+import { trackPractice } from '@/lib/posthog/practice-events'
+import styles from './dilemma.module.css'
+
+const subscribeOnce = () => () => {}
+
+function Invitation({ answers }: { answers: Choice[] }) {
+  const canShare = useSyncExternalStore(subscribeOnce, () => typeof navigator.share === 'function', () => false)
+  const [status, setStatus] = useState<'ready' | 'pending' | 'copied' | 'manual' | 'cancelled'>('ready')
+  const [manualUrl, setManualUrl] = useState('')
+
+  async function send(native: boolean) {
+    const url = dilemmaInviteUrl(window.location.origin, answers)
+    trackPractice(native ? 'dilemma_share_clicked' : 'dilemma_link_clicked')
+    setStatus('pending')
+    try {
+      if (native) {
+        await navigator.share({ title: '오늘의철학', text: '일곱 가지 딜레마, 우리 생각은 어디서 갈릴까?', url })
+        trackPractice('dilemma_share_completed')
+        setStatus('ready')
+      } else {
+        await navigator.clipboard.writeText(url)
+        trackPractice('dilemma_link_copied')
+        setStatus('copied')
+      }
+    } catch (error) {
+      if (native && error instanceof Error && error.name === 'AbortError') {
+        setStatus('cancelled')
+        return
+      }
+      trackPractice(native ? 'dilemma_share_failed' : 'dilemma_copy_failed')
+      setManualUrl(url)
+      setStatus('manual')
+    }
+  }
+
+  return (
+    <div className="my-4">
+      <h2 className="font-serif text-lg">내 답으로 친구 초대하기</h2>
+      <p className="mt-1 break-keep text-sm leading-6 text-muted">링크를 아는 사람은 누구나 내 답 14개를 보고 자기 답과 비교할 수 있어요.</p>
+      <div className="mt-3 flex gap-2">
+        {canShare && <button disabled={status === 'pending'} className={styles.share} onClick={() => send(true)}><Share2 size={16} /> 공유하기</button>}
+        <button disabled={status === 'pending'} className={styles.share} onClick={() => send(false)}><Copy size={16} /> 초대 링크 복사</button>
+      </div>
+      <div role="status" className="text-sm leading-6">
+        {status === 'copied' && <p className="mt-3">복사했어요. 친구에게 링크를 보내보세요.</p>}
+        {status === 'cancelled' && <p className="mt-3">공유를 취소했어요.</p>}
+        {status === 'manual' && <label className="mt-3 block">아래 링크를 직접 복사해 주세요.
+          <input readOnly onFocus={event => event.target.select()} value={manualUrl} className="mt-2 w-full border border-[#35463d]/40 bg-white p-3" />
+        </label>}
+      </div>
+    </div>
+  )
+}
+
+function Portrait({ result }: { result: ReturnType<typeof portrait> }) {
+  return (
+    <div className={styles.portrait}>
+      <svg viewBox="0 0 320 82" className="w-full max-h-16" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="233" cy="30" r="21" fill="#e9b87d" />
+        {Array.from({ length: 13 }, (_, i) => (
+          <path key={i} d={`M0 ${21 + i * 5} Q48 ${7 + i * 4} 120 ${40 + i * 3} T244 ${47 + i * 2.5} T320 ${26 + i * 4}`}
+            fill="none" stroke="#b2c5af" strokeWidth=".85" />
+        ))}
+      </svg>
+      <div className="px-4 pb-4 pt-2">
+        <p className="text-xs tracking-[.18em] text-[#f1ce9b]">오늘의철학 · 나의 가치관 초상화</p>
+        <h2 className="mt-3 text-balance font-serif text-[23px] leading-snug">{result.title}</h2>
+        <p className="mt-2 text-sm text-[#d8e2d7]">일곱 장면 중 {result.changes}곳에서 선택이 달라졌어요.</p>
+        {result.highlights.map(scene => (
+          <div key={scene.theme} className="mt-3 border-t border-white/25 pt-2">
+            <p className="text-xs text-[#f1ce9b]">{scene.changed ? '마음이 바뀐 순간' : '지켜낸 선택'} · {scene.theme}</p>
+            <p className="mt-1 break-keep text-sm leading-6">{scene.insight}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Comparison({ result }: { result: ReturnType<typeof compareDilemmas> }) {
+  const { matches, followupMatches, talkingPoint } = result
+  return (
+    <div className="mt-5 border-y border-[#35463d]/30 py-5">
+      <p className="font-serif text-xl">첫 선택이 <strong className="text-[#914525]">7개 중 {matches}개</strong> 같아요.</p>
+      <p className="mt-2 break-keep text-sm leading-6 text-muted">
+        {matches ? `같은 꼬리 질문 ${matches}개 중 ${followupMatches}개에서 같은 답을 골랐어요.` : '첫 선택이 모두 달라서 서로 다른 꼬리 질문을 받았어요.'}
+      </p>
+      <div className="mt-5 bg-[#ede9dc] p-4">
+        <p className="text-xs tracking-wider text-[#754227]">
+          {!talkingPoint.sameStart ? '처음부터 갈린 생각' : talkingPoint.sameFollowup ? '같은 답, 같은 이유일까요?' : '같이 시작해 갈라진 순간'} · {talkingPoint.item.theme}
+        </p>
+        <p className="mt-2 break-keep font-serif text-lg leading-8">“{talkingPoint.item.conversation}”</p>
+      </div>
+    </div>
+  )
+}
+
+export function DilemmaResult({ answers, friend }: { answers: Choice[]; friend: Choice[] | null }) {
+  const result = portrait(answers)
+  const comparison = friend ? compareDilemmas(answers, friend) : null
+  const details = useRef<HTMLHeadingElement>(null)
+
+  return <>
+    {comparison ? <>
+      <Comparison result={comparison} />
+      <button className="inline-flex min-h-11 items-center text-sm underline underline-offset-4" onClick={() => {
+        trackPractice('dilemma_comparison_details_clicked')
+        details.current?.focus({ preventScroll: true })
+        details.current?.scrollIntoView({ block: 'start' })
+      }}>장면별로 둘의 답 보기 ↓</button>
+    </> : <Portrait result={result} />}
+    <Invitation answers={answers} />
+    {comparison && <Portrait result={result} />}
+    <p className="mt-4 text-xs leading-5 text-muted">이번 일곱 장면만 돌아본 기록이에요. 성격이나 관계를 평가하는 점수는 아니에요.</p>
+    <h2 ref={details} tabIndex={-1} className="mt-7 scroll-mt-20 font-serif text-xl outline-none">{friend ? '둘의 답 나란히 보기' : '장면별로 돌아보기'}</h2>
+    <ol className="mt-3 divide-y divide-[#35463d]/20 border-y border-[#35463d]/20">
+      {result.scenes.map((scene, i) => {
+        const row = comparison?.rows[i]
+        return (
+          <li key={scene.theme} className="py-5">
+            <p className="flex items-baseline justify-between gap-2 text-xs text-muted">
+              <span>0{i + 1} · {scene.theme}</span>
+              {row && <span className="text-[#914525]">{!row.sameStart ? '다른 첫 선택' : row.sameFollowup ? '두 번 모두 일치' : '꼬리 질문에서 갈림'}</span>}
+            </p>
+            <p className="mt-3 break-keep font-serif leading-7">{scene.question.replace('\n', ' ')}</p>
+            {friend ? <>
+              <div className="mt-3 grid grid-cols-2 divide-x divide-[#35463d]/25">
+                {[answers, friend].map((choices, side) => {
+                  const first = choices[i * 2], second = choices[i * 2 + 1]
+                  return <div key={side} className="break-keep text-sm leading-6 first:pr-3 last:pl-3">
+                    <strong className="text-xs">{side ? '친구' : '나'}</strong>
+                    <p>{scene.options[first]}</p>
+                    <p className="my-2 text-xs leading-5 text-muted">{scene.followups[first]}</p>
+                    <p>→ {scene.options[second]}</p>
+                  </div>
+                })}
+              </div>
+              <p className="mt-4 break-keep text-sm leading-6 text-[#87482a]">“{scene.conversation}”</p>
+            </> : <>
+              <p className="mt-2 break-keep text-sm leading-6 text-muted">{scene.followups[scene.first]}</p>
+              <p className="mt-2 text-sm">{!scene.changed ? `두 번 모두 · ${scene.options[scene.first]}` : <>{scene.options[scene.first]} → <strong className="text-[#914525]">{scene.options[scene.second]}</strong></>}</p>
+              <p className="mt-2 break-keep text-sm leading-6">{scene.insight}</p>
+            </>}
+          </li>
+        )
+      })}
+    </ol>
+  </>
+}

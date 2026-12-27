@@ -14,8 +14,8 @@ if (typeof window !== 'undefined' && process.env.NODE_ENV === 'production') {
       // Same-document navigations can be observed before the hashchange handler.
       for (const key of ['$current_url', '$referrer', '$prev_pageview_url']) {
         const value = event.properties[key]
-        if (typeof value === 'string' && value.includes('/practice/theseus')) {
-          event.properties[key] = value.replace(/([?#&])vs=[^&#]*/g, '$1vs=redacted')
+        if (typeof value === 'string') {
+          event.properties[key] = value.replace(/#duo=.*/, '').replace(/([?#&])vs=[^&#]*/g, '$1vs=redacted')
         }
       }
       return event
