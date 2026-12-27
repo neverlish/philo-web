@@ -1,6 +1,9 @@
 import posthog from 'posthog-js'
 
 type PracticeEvent =
+  | 'gallery_entry_clicked' | 'gallery_viewed' | 'gallery_home_clicked' | 'gallery_profile_clicked'
+  | 'gallery_detail_clicked' | 'gallery_markers_clicked' | 'gallery_next_clicked' | 'gallery_work_clicked'
+  | 'gallery_link_clicked' | 'gallery_link_copied' | 'gallery_copy_failed'
   | 'dilemma_viewed' | 'dilemma_choice_clicked' | 'dilemma_followup_viewed' | 'dilemma_followup_clicked'
   | 'dilemma_round_completed' | 'dilemma_next_clicked' | 'dilemma_back_clicked'
   | 'dilemma_completed' | 'dilemma_restart_clicked' | 'dilemma_compare_clicked'

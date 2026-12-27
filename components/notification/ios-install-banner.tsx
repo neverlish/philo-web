@@ -24,7 +24,7 @@ function isInStandaloneMode() {
 export function IosInstallBanner() {
   const path = usePathname()
   // Keep the fixed installation prompt clear of the answer and share controls.
-  if (path === "/" || path === "/council") return null
+  if (path === "/" || path === "/council" || path.startsWith("/gallery/")) return null
   return <InstallationPrompt />
 }
 

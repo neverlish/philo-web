@@ -185,6 +185,17 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
             <span className="mt-1 block break-keep text-xs text-muted">친구와 생각 비교하기</span>
           </Link>
         </div>
+        <Link href="/gallery/night" prefetch={false} onClick={() => trackPractice('gallery_entry_clicked')}
+          className="relative my-4 flex min-h-32 isolate items-end overflow-hidden bg-[#15241f] p-4 text-white">
+          <Image src="/explorer/vangogh-night-pd.webp" alt="" fill sizes="(max-width: 448px) calc(100vw - 48px), 400px"
+            className="-z-20 object-cover object-[50%_28%]" />
+          <span className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0c191a]/95 via-[#0c191a]/60 to-transparent" />
+          <span>
+            <span className="block text-xs tracking-widest text-[#f5dba2]">시선의 미술관 · 7점</span>
+            <span className="mt-2 block font-serif text-xl leading-7">그림 속 어디에 먼저<br />눈이 갔나요?</span>
+          </span>
+          <ArrowRight size={20} className="ml-auto mb-1" />
+        </Link>
         <LastThought />
         <FeaturedQuestion serverDate={serverDate} />
         <div className="h-px w-full bg-primary/15 mt-2 mb-1" />

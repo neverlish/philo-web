@@ -4,6 +4,7 @@ import { PHILOSOPHER_TYPES } from '@/lib/quiz'
 import { getPhilosopherPath } from '@/lib/philosopher-slugs'
 import { WISDOM_TOPIC_LIST } from '@/lib/wisdom-topics'
 import { PHILOSOPHER_PAGE_UPDATED_AT } from '@/lib/philosopher-guides'
+import { gallery, galleryPath } from '@/lib/gallery'
 import { EXPLORER_PAGES, EXPLORER_SLUGS } from '@/lib/explorer/pages'
 import { PAGE_VISUALS, visualPath, EXPLORER_UPDATED_AT } from '@/lib/explorer/visual-assets'
 
@@ -66,6 +67,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/practice/recurrence`, lastModified: '2026-12-14', images: [`${siteUrl}/explorer/friedrich-wanderer-pd.webp`], changeFrequency: 'monthly', priority: 0.8 },
     ...typeResultUrls,
     ...wisdomUrls,
+    ...gallery.map(work => ({
+      url: `${siteUrl}${galleryPath(work)}`,
+      images: [`${siteUrl}${work.image.src}`],
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     ...EXPLORER_SLUGS.map((slug) => ({
       url: `${siteUrl}${EXPLORER_PAGES[slug].path}`,
       lastModified: EXPLORER_UPDATED_AT,
