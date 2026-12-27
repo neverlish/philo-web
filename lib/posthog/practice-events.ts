@@ -1,6 +1,9 @@
 import posthog from 'posthog-js'
 
 type PracticeEvent =
+  | 'dilemma_viewed' | 'dilemma_choice_clicked' | 'dilemma_followup_viewed' | 'dilemma_followup_clicked'
+  | 'dilemma_round_completed' | 'dilemma_next_clicked' | 'dilemma_back_clicked'
+  | 'dilemma_completed' | 'dilemma_restart_clicked' | 'dilemma_compare_clicked'
   | 'control_practice_started' | 'control_practice_completed' | 'control_practice_reset'
   | 'promise_practice_started' | 'promise_practice_reasons_explored' | 'promise_practice_compared'
   | 'theseus_practice_started' | 'theseus_practice_criteria_explored' | 'theseus_practice_compared'
@@ -13,6 +16,7 @@ type PracticeEvent =
   | 'dialogue_prescription_requested' | 'dialogue_prescription_received' | 'dialogue_prescription_failed'
 
 type PracticeProperties = {
+  round?: number
   entry?: boolean
   intent?: 'explore' | 'summarize'
   turn_count?: number
@@ -30,6 +34,7 @@ export function trackPractice(event: PracticeEvent, properties: PracticeProperti
   try {
     if (posthog.has_opted_out_capturing()) return
     const safe: PracticeProperties = {}
+    if (event.startsWith('dilemma_') && Number.isInteger(properties.round) && properties.round! >= 1 && properties.round! <= 7) safe.round = properties.round
     if (typeof properties.entry === 'boolean') safe.entry = properties.entry
     if (typeof properties.interrupted === 'boolean') safe.interrupted = properties.interrupted
     if (properties.intent === 'explore' || properties.intent === 'summarize') safe.intent = properties.intent

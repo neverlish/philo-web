@@ -9,10 +9,10 @@ vi.mock('@/lib/posthog/explorer-events', () => ({ trackExplorer: capture }))
 vi.mock('@/lib/posthog/home-practice-events', () => ({ trackHomePractice: capturePractice }))
 afterEach(() => { cleanup(); capture.mockClear() })
 
-it('opens with one curiosity question as the main heading and a direct episode link', () => {
+it('offers the daily curiosity question with a direct episode link', () => {
   render(<FeaturedQuestion />)
   const questions = FEATURED_QUESTIONS.map(q => q.question.replace(/\s/g, ''))
-  const heading = screen.getByRole('heading', { level: 1 })
+  const heading = screen.getByRole('heading', { level: 2 })
   expect(questions).toContain(heading.textContent!.replace(/\s/g, ''))
   const start = screen.getByRole('link', { name: /이 질문에서 시작하기/ })
   expect(start.getAttribute('href')).toMatch(/^\/(explore\/(plato|aristotle|descartes)|practice\/(promise|theseus|recurrence))$/)

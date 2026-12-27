@@ -12,7 +12,7 @@ import { supabase } from "@/lib/supabase/client";
 import type { DbPhilosopher } from "@/types";
 import { ReflectionCard } from "@/components/home/reflection-card";
 import { ConcernSheet } from "@/components/home/concern-sheet";
-import { OnboardingSlides, useOnboarding } from "@/components/onboarding/onboarding-slides";
+import { Dilemma } from "@/components/home/dilemma";
 import { usePostHog } from 'posthog-js/react';
 import Link from 'next/link';
 import { getTodayKST } from "@/lib/date";
@@ -58,7 +58,6 @@ interface HomePageProps {
 export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: HomePageProps) {
   const { user, loading } = useAuth();
   const posthog = usePostHog();
-  const { show: showOnboarding, done: doneOnboarding } = useOnboarding();
   const [checking, setChecking] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState(0);
   const [reflectionTarget, setReflectionTarget] = useState<ReflectionTarget | null>(null);
@@ -167,17 +166,13 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
   }, [user])
 
   return (
-    <>
-    {showOnboarding && <OnboardingSlides onDone={doneOnboarding} />}
-    <div
-      className="min-h-dvh flex flex-col max-w-md mx-auto bg-background shadow-2xl"
-      aria-hidden={showOnboarding || undefined}
-    >
+    <div className="min-h-dvh flex flex-col max-w-md mx-auto bg-background shadow-2xl">
       <Header title="오늘의철학" />
 
       <main className="flex-1 flex flex-col px-6 pt-2 pb-32 overflow-y-auto">
-        <FeaturedQuestion serverDate={serverDate} />
+        <Dilemma />
         <LastThought />
+        <FeaturedQuestion serverDate={serverDate} />
         <div className="h-px w-full bg-primary/15 mt-2 mb-1" />
         <EverydayPhilosophy />
         <div className="px-6 py-3 text-center">
@@ -351,6 +346,5 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
         isLoggedIn={!!user}
       />
     </div>
-    </>
   );
 }

@@ -17,8 +17,7 @@ vi.mock('@/components/navigation/bottom-nav', () => ({ BottomNav: () => null }))
 vi.mock('@/components/home/philosophers-list', () => ({ PhilosophersList: () => <div>철학자 탐색</div> }))
 vi.mock('@/components/home/reflection-card', () => ({ ReflectionCard: () => null }))
 vi.mock('@/components/home/concern-sheet', () => ({ ConcernSheet: () => null }))
-vi.mock('@/components/home/everyday-philosophy', () => ({ EverydayPhilosophy: () => <h1>철학 둘러보기</h1> }))
-vi.mock('@/components/onboarding/onboarding-slides', () => ({ OnboardingSlides: () => null, useOnboarding: () => ({ show: false, done: vi.fn() }) }))
+vi.mock('@/components/home/everyday-philosophy', () => ({ EverydayPhilosophy: () => <h2>철학 둘러보기</h2> }))
 
 beforeEach(() => {
   mocks.auth = { user: null, loading: false }
@@ -41,6 +40,9 @@ afterEach(() => { cleanup(); vi.clearAllMocks() })
 it.each([null, { id: 'test-user' }])('keeps the home accessible without a check-in for %j', async (user) => {
   mocks.auth.user = user
   render(<HomePage initialPhilosophers={[]} initialHasMore={false} />)
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('연인의 마음')
+  expect(screen.getByRole('button', { name: '지금 바로 듣고 싶어요' })).toBeEnabled()
   expect(screen.getByText('철학 둘러보기')).toBeVisible()
   expect(screen.getByText('철학자 탐색')).toBeVisible()
   await waitFor(() => expect(mocks.capture).toHaveBeenCalledWith('home_viewed', expect.any(Object)))

@@ -8,8 +8,7 @@ import { getTodayKST } from '@/lib/date'
 import { trackExplorer } from '@/lib/posthog/explorer-events'
 import { trackHomePractice } from '@/lib/posthog/home-practice-events'
 
-// The front door for a first visit: one curiosity question that needs
-// no login, no confession, and no correct answer.
+// Keep the daily long-form episode available independently of the dilemmas.
 export function FeaturedQuestion({ serverDate }: { serverDate?: string }) {
   const [featured, setFeatured] = useState(() => getFeaturedQuestion(serverDate ?? getTodayKST()))
   useEffect(() => {
@@ -23,7 +22,7 @@ export function FeaturedQuestion({ serverDate }: { serverDate?: string }) {
   return (
     <section aria-labelledby="featured-question-heading" className="pt-6 pb-2 text-[#29372f]">
       <p className="mb-4 text-[10px] tracking-[0.22em] text-muted">오늘의철학 · 오늘의 질문</p>
-      <h1 id="featured-question-heading" className="font-serif text-[30px] leading-[1.65] tracking-tight break-keep">{featured.question}</h1>
+      <h2 id="featured-question-heading" className="font-serif text-[26px] leading-[1.65] tracking-tight break-keep">{featured.question}</h2>
       <p className="mt-4 text-sm leading-7 text-muted">
         {featured.hook}.<br />정답을 맞히지 않아도, 고민을 말하지 않아도 괜찮아요.
       </p>
@@ -37,7 +36,7 @@ export function FeaturedQuestion({ serverDate }: { serverDate?: string }) {
         className="group mt-6 block border border-[#35463d]/20 bg-[#eeece3] p-3 focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <figure>
-          <Image src={featured.image} alt={featured.alt} width={featured.imageWidth} height={featured.imageHeight} sizes="(max-width: 448px) calc(100vw - 74px), 374px" preload className="h-auto w-full" />
+          <Image src={featured.image} alt={featured.alt} width={featured.imageWidth} height={featured.imageHeight} sizes="(max-width: 448px) calc(100vw - 74px), 374px" className="h-auto w-full" />
           <figcaption className="mt-2 text-right text-[10px] text-muted">{featured.credit}</figcaption>
         </figure>
         <span className="mt-4 flex min-h-12 items-center justify-between gap-3 bg-[#35463d] px-4 py-3 text-sm text-[#faf9f5] transition-colors group-hover:bg-[#29372f]">

@@ -39,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: siteUrl,
-      lastModified: '2026-09-26',
+      lastModified: '2026-12-27',
       changeFrequency: 'daily',
       priority: 1.0,
     },
