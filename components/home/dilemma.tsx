@@ -3,11 +3,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { SocialLink } from '@/components/share/social-link'
-import { ArrowLeft, ArrowRight, Maximize2, RotateCcw, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, ImageDown, Maximize2, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { DILEMMAS, type Choice } from '@/lib/dilemmas'
 import { decodeInvite } from '@/lib/dilemma-invite'
-import type { Artwork } from '@/lib/dilemma-art'
+import { art, type Artwork } from '@/lib/dilemma-art'
 import { trackPractice } from '@/lib/posthog/practice-events'
 import { DilemmaResult } from './dilemma-result'
 import styles from './dilemma.module.css'
@@ -15,20 +15,23 @@ import styles from './dilemma.module.css'
 const total = DILEMMAS.length
 const number = (n: number) => String(n).padStart(2, '0')
 
-function SceneArt({ artwork, followup, preload }: { artwork: Artwork; followup: boolean; preload: boolean }) {
+function SceneArt({ artwork, preload }: { artwork: Artwork; preload: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [opened, setOpened] = useState(false)
-  return <figure className="mt-4">
-    <button className={`relative block w-full overflow-hidden bg-[#e7e1d4] ${followup ? 'aspect-[2.9]' : 'aspect-[2.15]'}`}
+  const kiss = artwork === art.kiss
+  const position = artwork === art.table ? '24%' : '50%'
+  return <figure className={styles.painting}>
+    <Image src={kiss ? '/explorer/kiss-panorama.webp' : artwork.src} alt={artwork.alt} fill
+      sizes="(max-aspect-ratio: 1/1) 140svh, 100vw" preload={preload} loading={preload ? undefined : 'eager'}
+      className="object-cover" style={{ objectPosition: kiss ? '73% 0%' : `${position} ${artwork.focus}%` }} />
+    <button className={styles.credit}
       aria-label={`${artwork.label} 크게 보기`} aria-haspopup="dialog" onClick={() => {
         trackPractice('dilemma_art_clicked')
         setOpened(true)
         dialog.current?.showModal()
       }}>
-      <Image src={artwork.src} alt={artwork.alt} fill sizes="(max-width: 448px) calc(100vw - 48px), 400px" preload={preload} className="object-cover" style={{ objectPosition: `50% ${artwork.focus}%` }} />
-      <span className="absolute bottom-2 right-2 bg-black/50 p-1.5 text-white"><Maximize2 size={14} /></span>
+      {artwork.label} <Maximize2 size={14} />
     </button>
-    <figcaption className="mt-1.5 text-right text-[10px] text-muted">{artwork.label}</figcaption>
     <dialog ref={dialog} aria-label={artwork.label} className="fixed inset-0 m-auto w-[94vw] max-w-3xl bg-transparent text-white backdrop:bg-[#141914]/95"
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}
       onClose={() => trackPractice('dilemma_art_closed')}>
@@ -60,8 +63,8 @@ export function Dilemma() {
 }
 
 export function SingleQuestion({ index }: { index: number }) {
-  return <div className="mx-auto min-h-dvh max-w-md px-6 pb-12 text-[#293c32]">
-    <header className="flex items-center justify-between border-b border-current/20 py-2 text-sm">
+  return <div className="min-h-dvh bg-[#17150f] text-[#fff8e9]">
+    <header className={styles.singleHeader}>
       <Link href="/" className="flex min-h-11 items-center gap-2" onClick={() => trackPractice('question_home_clicked')}><ArrowLeft size={16} /> 오늘의철학</Link>
       <span>한 장면 · 두 번의 선택</span>
     </header>
@@ -79,6 +82,7 @@ function DilemmaRun({ code, single }: { code: string | null; single?: number }) 
   const phase = step % 3
   const progress = single === undefined ? index : phase
   const finished = index === total
+  const cover = !finished
   const scene = DILEMMAS[index]
   const offset = single === undefined ? index * 2 : 0
   const first = answers[offset]
@@ -115,15 +119,18 @@ function DilemmaRun({ code, single }: { code: string | null; single?: number }) 
   }
 
   return (
-    <section aria-labelledby="dilemma-title" data-private className={`ph-no-capture ph-mask scroll-mt-16 ${styles.book} ${step === 0 && single === undefined ? styles.opening : ''}`}>
-      <div className="flex items-center justify-between text-xs tracking-widest">
+    <section aria-labelledby="dilemma-title" data-private data-cover={cover || undefined}
+      className={`ph-no-capture ph-mask ${styles.book} ${cover ? styles.cover : `scroll-mt-16 ${styles.result}`}`}>
+      {cover && <SceneArt key={step - (phase === 2 ? 1 : 0)} artwork={phase === 0 ? scene.art : scene.followupArt} preload={step === 0} />}
+      <div className={cover ? styles.panel : undefined}>
+      <div className={cover ? styles.eyebrow : 'flex items-center justify-between text-xs tracking-widest'}>
         <span>오늘의 딜레마 · {finished ? '돌아보기' : scene.theme}</span>
         {single === undefined ? <span className="font-serif tabular-nums"><b>{number(Math.min(index + 1, total))}</b> / {number(total)}</span> :
           <span>{['첫 선택', '한 가지 더', '돌아보기'][phase]}</span>}
       </div>
-      <div aria-hidden="true" className="mt-3 flex gap-1">
+      <div aria-hidden="true" className={cover ? styles.progress : 'mt-3 flex gap-1'}>
         {Array.from({ length: single === undefined ? total : 2 }, (_, i) =>
-          <span key={i} className={`h-0.5 flex-1 ${i <= progress ? 'bg-[#985334]' : 'bg-[#ded8ca]'}`} />)}
+          <span key={i} data-active={i <= progress || undefined} className={`h-0.5 flex-1 ${i <= progress ? 'bg-[#985334]' : 'bg-[#ded8ca]'}`} />)}
       </div>
       <div key={step} className={styles.page}>
         {step === 0 && friend && <p className="mt-4 border-l-2 border-[#985334] pl-3 text-sm leading-6">친구가 보낸 딜레마예요. 일곱 장면을 마치면 둘의 선택을 나란히 볼 수 있어요.</p>}
@@ -139,7 +146,7 @@ function DilemmaRun({ code, single }: { code: string | null; single?: number }) 
             다시 선택해 보기 <RotateCcw size={16} />
           </button>
         </> : phase === 2 ? <>
-          <div className="mt-4 grid grid-cols-2 gap-1" aria-hidden="true">
+          <div className={`mt-4 grid grid-cols-2 gap-1 ${styles.pair}`} aria-hidden="true">
             {[scene.art, scene.followupArt].map(artwork => (
               <div key={artwork.src} className="relative aspect-[2] overflow-hidden bg-[#e7e1d4]">
                 <Image src={artwork.src} alt="" fill sizes="(max-width: 448px) calc(100vw - 48px), 400px"
@@ -153,14 +160,12 @@ function DilemmaRun({ code, single }: { code: string | null; single?: number }) 
           </div>
           <p className="mt-6 break-keep text-base leading-8">{scene.reflection}</p>
           {single !== undefined ? <>
-            <p className="mt-4 border-l-2 border-[#985334] pl-4 font-serif leading-7">{scene.conversation}</p>
+            <p className="mt-4 border-l-2 border-[#ffdb96] pl-4 font-serif leading-7">{scene.conversation}</p>
             <Link href="/guess" className={styles.next} onClick={() => trackPractice('question_quiz_clicked')}>친구 퀴즈 7문제 만들기 <ArrowRight size={17} /></Link>
           </> : <button className={styles.next} onClick={() => { trackPractice('dilemma_next_clicked', { round: index + 1 }); setStep(step + 1) }}>
             {index === total - 1 ? (friend ? '친구와 내 답 비교하기' : '내 선택 모아보기') : '다음 딜레마'} <ArrowRight size={18} />
           </button>}
-        </> : <>
-          <SceneArt artwork={phase === 0 ? scene.art : scene.followupArt} followup={phase === 1} preload={step === 0} />
-          <div className="mt-4 space-y-2.5">
+        </> : <div className={styles.choices}>
             {([0, 1] as const).map(choice => (
               <button key={choice} className={styles.option} onClick={() => choose(choice)}>
                 <span aria-hidden="true" className="font-serif text-xl italic">{choice ? 'B' : 'A'}</span>
@@ -168,11 +173,14 @@ function DilemmaRun({ code, single }: { code: string | null; single?: number }) 
                 <ArrowRight size={17} strokeWidth={1.5} className="ml-auto shrink-0" />
               </button>
             ))}
-          </div>
-        </>}
-        {!finished && phase !== 1 && <SocialLink kind="question" compact reply={single !== undefined}
-          path={`/question/${scene.slug}?via=share`} text={`너라면 어떻게 할래? ${scene.question.replace('\n', ' ')}`} />}
-        {step === 0 ? <p className="mt-1 text-center text-xs leading-5 text-muted">{single !== undefined ? '로그인 없이 한 문제 · 답은 전송되지 않아요.' :
+        </div>}
+        {!finished && phase !== 1 && <div className={styles.tools}>
+          <SocialLink kind="question" compact reply={single !== undefined}
+            path={`/question/${scene.slug}?via=share`} text={`너라면 어떻게 할래? ${scene.question.replace('\n', ' ')}`} />
+          <a href={`/questions/${scene.slug}-story.jpg`} download={`오늘의철학-${scene.slug}.jpg`}
+            onClick={() => trackPractice('question_story_clicked')}><ImageDown size={16} /> 스토리 카드 저장</a>
+        </div>}
+        {step === 0 ? <p className={`mt-1 text-center text-xs leading-5 text-muted ${cover ? styles.hint : ''}`}>{single !== undefined ? '로그인 없이 한 문제 · 답은 전송되지 않아요.' :
           <>로그인 없이 7문항 · {friend ? '내 답은 자동으로 전송되지 않아요.' : '끝에서 나의 가치관 초상화를 만나요.'}</>}</p> :
           !finished && <button className="mt-2 inline-flex min-h-11 items-center gap-2 text-xs text-muted" onClick={() => {
             if (single !== undefined) trackPractice('question_back_clicked')
@@ -180,6 +188,10 @@ function DilemmaRun({ code, single }: { code: string | null; single?: number }) 
             setStep(step - 1)
           }}><ArrowLeft size={14} /> 이전으로</button>}
       </div>
+      </div>
+      {cover && single === undefined && <a href="#collection" className={styles.discover} onClick={() => trackPractice('home_collection_clicked')}>
+        다른 이야기 둘러보기 <ChevronDown size={17} strokeWidth={1.5} />
+      </a>}
     </section>
   )
 }

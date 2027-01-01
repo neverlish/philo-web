@@ -15,14 +15,14 @@ import { ConcernSheet } from "@/components/home/concern-sheet";
 import { Dilemma } from "@/components/home/dilemma";
 import { usePostHog } from 'posthog-js/react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { Collections } from './collections';
+import styles from './collections.module.css';
 import { getTodayKST } from "@/lib/date";
 import { calculateStreak } from "@/lib/streak";
 import { EverydayPhilosophy } from "@/components/home/everyday-philosophy";
 import { FeaturedQuestion } from "@/components/home/featured-question";
 import { LastThought } from "@/components/home/last-thought";
 import { trackHomePractice } from "@/lib/posthog/home-practice-events";
-import { trackPractice } from "@/lib/posthog/practice-events";
 import { AI_INTERPRETATION_LABEL } from '@/lib/prescription-provenance';
 
 type ReflectionTarget = {
@@ -168,56 +168,14 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
   }, [user])
 
   return (
-    <div className="min-h-dvh flex flex-col max-w-md mx-auto bg-background shadow-2xl">
-      <Header title="오늘의철학" />
+    <div className={`min-h-dvh ${styles.home}`}>
+      <Header title="오늘의철학" cover />
 
-      <main className="flex-1 flex flex-col px-6 pt-2 pb-32 overflow-y-auto">
+      <main>
         <Dilemma />
-        <div className="grid grid-cols-2 gap-3 border-b border-[#35463d]/20 py-3 text-[#293c32]">
-          <Link href="/guess" prefetch={false} onClick={() => trackPractice('guess_entry_clicked')}>
-            <Image src="/explorer/academy-scene-v1.webp" width={1536} height={1024} sizes="(max-width: 448px) 44vw, 194px" className="aspect-[2.35] w-full object-cover" alt="" />
-            <span className="mt-2 flex items-center justify-between font-serif text-[15px]">친구 퀴즈 만들기 <ArrowRight size={14} /></span>
-            <span className="mt-1 block break-keep text-xs text-muted">너는 나를 얼마나 잘 알아?</span>
-          </Link>
-          <Link href="/gallery/gift" prefetch={false} onClick={() => trackPractice('gift_entry_clicked')}>
-            <Image src="/explorer/exhibition-cover.webp" width={1200} height={630} sizes="(max-width: 448px) 44vw, 194px" className="aspect-[2.35] w-full object-cover" alt="" />
-            <span className="mt-2 flex items-center justify-between font-serif text-[15px]">그림 선물하기 <ArrowRight size={14} /></span>
-            <span className="mt-1 block break-keep text-xs text-muted">너를 생각하며 고른 세 점</span>
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-3 border-b border-[#35463d]/20 py-4 text-[#293c32]">
-          <Link href="/council" prefetch={false} onClick={() => trackPractice('council_entry_clicked')}>
-            <Image src="/explorer/council-cover.webp" width={1200} height={630} sizes="(max-width: 448px) 44vw, 194px" className="aspect-[2.25] w-full object-cover object-[50%_38%]" alt="" />
-            <span className="mt-2 flex items-center justify-between font-serif">철학자 회의실 <ArrowRight size={15} /></span>
-            <span className="mt-1 block break-keep text-xs text-muted">고민 하나, 세 시선 · AI</span>
-          </Link>
-          <Link href="/practice/theseus" prefetch={false} onClick={() => trackPractice('dilemma_compare_clicked')}>
-            <Image src="/explorer/theseus-ship-pd.webp" width={1296} height={641} sizes="(max-width: 448px) 44vw, 194px" className="aspect-[2.25] w-full object-cover" alt="" />
-            <span className="mt-2 flex items-center justify-between font-serif">테세우스의 배 <ArrowRight size={15} /></span>
-            <span className="mt-1 block break-keep text-xs text-muted">친구와 생각 비교하기</span>
-          </Link>
-        </div>
-        <Link href="/gallery/night" prefetch={false} onClick={() => trackPractice('gallery_entry_clicked')}
-          className="relative mt-4 flex min-h-32 isolate items-end overflow-hidden bg-[#15241f] p-4 text-white">
-          <Image src="/explorer/vangogh-night-pd.webp" alt="" fill sizes="(max-width: 448px) calc(100vw - 48px), 400px"
-            className="-z-20 object-cover object-[50%_28%]" />
-          <span className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0c191a]/95 via-[#0c191a]/60 to-transparent" />
-          <span>
-            <span className="block text-xs tracking-widest text-[#f5dba2]">시선의 미술관 · 7점</span>
-            <span className="mt-2 block font-serif text-xl leading-7">그림 속 어디에 먼저<br />눈이 갔나요?</span>
-          </span>
-          <ArrowRight size={20} className="ml-auto mb-1" />
-        </Link>
-        <Link href="/gallery/mine" prefetch={false} onClick={() => trackPractice('exhibition_entry_clicked')}
-          className="mb-4 flex items-center justify-between gap-3 bg-[#eae5d5] px-4 py-3 text-[#243e33]">
-          <span className="flex -space-x-3" aria-hidden="true">
-            {['monet-sunrise', 'turner-temeraire', 'klimt-kiss'].map(name =>
-              <Image key={name} src={`/explorer/${name}-pd.webp`} width={32} height={42} alt="" className="h-[42px] w-8 border-2 border-[#fffaf1] object-cover object-top shadow-sm first:-rotate-6 last:rotate-6" />
-            )}
-          </span>
-          <span className="mr-auto break-keep font-serif text-[15px]">내 마음과 닮은 그림 찾기</span>
-          <ArrowRight size={16} className="shrink-0" />
-        </Link>
+        <div>
+        <Collections />
+        <div className={styles.library}>
         <LastThought />
         <FeaturedQuestion serverDate={serverDate} />
         <div className="h-px w-full bg-primary/15 mt-2 mb-1" />
@@ -382,10 +340,10 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
           filter={categories[selectedCategory].params}
         />
 
+        </div>
+        <BottomNav />
+        </div>
       </main>
-
-
-      <BottomNav />
 
       <ConcernSheet
         isOpen={showSheet}

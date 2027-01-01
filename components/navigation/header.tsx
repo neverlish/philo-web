@@ -1,7 +1,7 @@
 // components/navigation/header.tsx
 "use client";
 
-import { Search, User, LogOut, ArrowLeft } from "lucide-react";
+import { Search, User, LogOut, ArrowLeft, Eclipse } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthProvider";
@@ -11,9 +11,10 @@ interface HeaderProps {
   title?: string;
   showSearch?: boolean;
   showBack?: boolean;
+  cover?: boolean;
 }
 
-export function Header({ title, showSearch = true, showBack }: HeaderProps) {
+export function Header({ title, showSearch = true, showBack, cover }: HeaderProps) {
   const router = useRouter();
   const { user, signOut } = useAuth();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
@@ -21,7 +22,7 @@ export function Header({ title, showSearch = true, showBack }: HeaderProps) {
 
   return (
     <>
-      <header className="flex items-center justify-between px-5 py-3 sticky top-0 z-20 bg-background/95 backdrop-blur-sm">
+      <header className={cover ? "flex items-center justify-between" : "flex items-center justify-between px-5 py-3 sticky top-0 z-20 bg-background/95 backdrop-blur-sm"}>
         {showBack ? (
           <button
             onClick={() => router.back()}
@@ -30,11 +31,13 @@ export function Header({ title, showSearch = true, showBack }: HeaderProps) {
           >
             <ArrowLeft className="w-5 h-5" strokeWidth={1.5} />
           </button>
+        ) : cover ? (
+          <Eclipse aria-hidden size={24} strokeWidth={1.4} />
         ) : (
           <div className="w-9" />
         )}
         {title && (
-          <span className="text-base font-serif font-medium tracking-wide text-center flex-1">
+          <span className={cover ? "ml-2 flex-1 font-serif text-xl font-medium tracking-wide" : "text-base font-serif font-medium tracking-wide text-center flex-1"}>
             {title}
           </span>
         )}
@@ -69,7 +72,7 @@ export function Header({ title, showSearch = true, showBack }: HeaderProps) {
               </button>
 
               {isUserMenuOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border py-2 z-30">
+                <div className="absolute right-0 mt-2 w-48 bg-white text-foreground rounded-lg shadow-lg border py-2 z-30">
                   <div className="px-4 py-2 border-b">
                     <p className="font-medium text-sm truncate">
                       {user.user_metadata?.full_name || user.email}

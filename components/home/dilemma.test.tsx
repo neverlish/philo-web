@@ -15,6 +15,20 @@ afterEach(() => {
 })
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
 
+it('offers the same public story before and after answering an invitation, never the private follow-up', () => {
+  history.replaceState({}, '', '/#duo=1.000')
+  prepareDilemmaEntry()
+  render(<Dilemma />)
+  const story = () => screen.queryByRole('link', { name: '스토리 카드 저장' })
+  expect(story()).toHaveAttribute('href', '/questions/truth-story.jpg')
+  click(DILEMMAS[0].options[1])
+  expect(story()).toBeNull()
+  click(DILEMMAS[0].options[0])
+  expect(story()).toHaveAttribute('href', '/questions/truth-story.jpg')
+  click('다음 딜레마')
+  expect(story()).toHaveAttribute('href', '/questions/fairness-story.jpg')
+})
+
 it('changes the follow-up on revision without exposing either choice in analytics', () => {
   render(<Dilemma />)
   click('지금 바로 듣고 싶어요')

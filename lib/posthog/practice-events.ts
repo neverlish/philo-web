@@ -1,6 +1,7 @@
 import posthog from 'posthog-js'
 
 type PracticeEvent =
+  | 'home_collection_clicked' | 'home_question_clicked' | 'question_story_clicked'
   | `${'guess' | 'gift' | 'question'}_${'share_clicked' | 'link_clicked' | 'share_completed' | 'link_copied' | 'send_failed' | 'viewed' | 'home_clicked' | 'completed'}`
   | `${'guess' | 'gift'}_${'entry_clicked' | 'invite_viewed' | 'invalid_viewed' | 'reply_clicked' | 'edit_clicked' | 'profile_clicked'}`
   | 'guess_choice_clicked' | 'guess_back_clicked' | 'guess_result_viewed'

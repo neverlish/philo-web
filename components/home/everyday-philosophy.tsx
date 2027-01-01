@@ -24,7 +24,7 @@ export function EverydayPhilosophy() {
     </fieldset>
     <article id="everyday-scene" className="mt-5 border border-[#35463d]/20 bg-[#eeece3] p-3">
       <figure>
-        <Image src={`/explorer/${scene.image}-scene-v2.webp`} alt={scene.alt} width={1536} height={1024} sizes="(max-width: 448px) calc(100vw - 74px), 374px" preload={selected === 0} className="h-auto w-full" />
+        <Image src={`/explorer/${scene.image}-scene-v2.webp`} alt={scene.alt} width={1536} height={1024} sizes="(max-width: 448px) calc(100vw - 74px), 374px" className="h-auto w-full" />
         <figcaption className="mt-2 text-right text-[10px] text-muted">{scene.caption}</figcaption>
       </figure>
       <div className="px-2 pb-3 pt-6">

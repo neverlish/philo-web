@@ -8,6 +8,7 @@ and authentication identification are unchanged.
 
 | Area | Events |
 | --- | --- |
+| Home collection and stories | `home_collection_clicked`, `home_question_clicked`, `question_story_clicked` (download request, not a confirmed save) |
 | Friend quiz | `guess_entry_clicked`, `guess_viewed`, `guess_completed`, `guess_invite_viewed`, `guess_result_viewed`, `guess_reply_clicked` |
 | Gallery gifts | `gift_entry_clicked`, `gift_viewed`, `gift_completed`, `gift_invite_viewed`, `gift_reply_clicked` |
 | Single dilemma | `question_viewed`, `question_choice_clicked`, `question_completed`, `question_quiz_clicked` |
