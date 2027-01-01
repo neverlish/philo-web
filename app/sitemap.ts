@@ -5,7 +5,7 @@ import { getPhilosopherPath } from '@/lib/philosopher-slugs'
 import { WISDOM_TOPIC_LIST } from '@/lib/wisdom-topics'
 import { PHILOSOPHER_PAGE_UPDATED_AT } from '@/lib/philosopher-guides'
 import { gallery, galleryPath } from '@/lib/gallery'
-import { DILEMMAS } from '@/lib/dilemmas'
+import { QUESTIONS } from '@/lib/dilemmas'
 import { EXPLORER_PAGES, EXPLORER_SLUGS } from '@/lib/explorer/pages'
 import { PAGE_VISUALS, visualPath, EXPLORER_UPDATED_AT } from '@/lib/explorer/visual-assets'
 
@@ -70,7 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...wisdomUrls,
     { url: `${siteUrl}/guess`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/gallery/gift`, images: [`${siteUrl}/explorer/exhibition-cover.webp`], changeFrequency: 'monthly', priority: 0.8 },
-    ...DILEMMAS.map(scene => ({
+    ...QUESTIONS.map(scene => ({
       url: `${siteUrl}/question/${scene.slug}`,
       images: [`${siteUrl}${scene.art.src}`],
       changeFrequency: 'monthly' as const,

@@ -8,10 +8,11 @@ and authentication identification are unchanged.
 
 | Area | Events |
 | --- | --- |
+| Home standalone questions | `spotlight_viewed`, `spotlight_switch_clicked`, `spotlight_choice_clicked`, `spotlight_followup_clicked`, `spotlight_completed`, `spotlight_portrait_clicked` |
 | Home collection and stories | `home_collection_clicked`, `home_question_clicked`, `question_story_clicked` (download request, not a confirmed save) |
 | Friend quiz | `guess_entry_clicked`, `guess_viewed`, `guess_completed`, `guess_invite_viewed`, `guess_result_viewed`, `guess_reply_clicked` |
 | Gallery gifts | `gift_entry_clicked`, `gift_viewed`, `gift_completed`, `gift_invite_viewed`, `gift_reply_clicked` |
-| Single dilemma | `question_viewed`, `question_choice_clicked`, `question_completed`, `question_quiz_clicked` |
+| Single dilemma | `question_viewed`, `question_choice_clicked`, `question_completed`, `question_quiz_clicked`, `question_next_clicked` |
 | Gallery | `gallery_entry_clicked`, `gallery_viewed`, `gallery_detail_clicked`, `gallery_markers_clicked`, `gallery_work_clicked`, `gallery_next_clicked`, `gallery_home_clicked`, `gallery_profile_clicked` |
 | Gallery links | `gallery_link_clicked`, `gallery_link_copied`, `gallery_copy_failed` |
 | Personal exhibition | `exhibition_entry_clicked`, `exhibition_viewed`, `exhibition_pick_clicked`, `exhibition_remove_clicked`, `exhibition_swap_clicked`, `exhibition_completed`, `exhibition_edit_clicked`, `exhibition_restart_clicked` |
@@ -26,6 +27,8 @@ and authentication identification are unchanged.
 | Optional prescription | `dialogue_prescription_requested`, `dialogue_prescription_received`, `dialogue_prescription_failed` |
 | API outcome | `preview_generation_succeeded`, `preview_generation_failed` |
 
+Home spotlight events can include the public `topic` (`love`, `billion`, `ten`).
+The two choices never count toward the seven-round portrait or friend quiz.
 Client properties are allowlisted in `practice-events.ts`: entry mode, intent,
 turn count, fixed failure/end reason, interruption flag, and schema version.
 No concern, answer, reflection, selected answer, or raw error is included.

@@ -140,3 +140,51 @@ export const DILEMMAS: readonly Dilemma[] = [
     conversation: '우리가 함께한 시간 중 꿈에서라도 다시 살고 싶은 하루가 있어?',
   },
 ]
+
+// Keep these out of the versioned seven-question quiz and portrait.
+export const SPOTLIGHT = [
+  {
+    slug: 'love', theme: '사랑의 이름', art: art.kiss, followupArt: art.distance,
+    question: '나를 가장 사랑한 사람,\n누군지 확인할 건가요?',
+    options: ['이름을 확인할래요', '모르는 채로 둘래요'],
+    followups: [
+      '내가 가장 사랑한 사람은 아니라는 걸 미리 안다면요?',
+      '오늘이 그 사람에게 고맙다고 말할 마지막 기회라면요?',
+    ],
+    insights: [
+      ['내가 사랑한 사람과 다른 이름이어도, 내가 받은 사랑을 알고 싶었어요.', '떠올린 그 이름이 아니라면, 굳이 확인하지 않기로 했어요.'],
+      ['이름은 몰라도 괜찮았지만, 고맙다는 말을 전할 기회는 놓치고 싶지 않았어요.', '마지막 기회여도 이름을 열어 보지 않았어요. 대신 지금 떠오르는 사람은 누구인가요?'],
+    ],
+    conversation: '그 이름을 확인하기 전에, 누구였으면 좋겠다고 생각했어?',
+  },
+  {
+    slug: 'billion', theme: '기억의 값', art: art.night, followupArt: art.sunrise,
+    question: '가장 행복한 기억을\n10억 원에 팔겠어요?',
+    options: ['기억을 지우고 10억을 받아요', '그 기억을 간직해요'],
+    followups: [
+      '그날을 함께한 사람도 그 기억을 잃게 된다면요?',
+      '그 돈으로 사랑하는 사람의 수술비를 마련할 수 있다면요?',
+    ],
+    insights: [
+      ['둘 다 그날을 잊어도 돈을 택했어요. 함께 만든 기억을 혼자 팔 수 있을까요?', '내 기억은 팔 수 있어도, 함께한 사람의 몫까지 지우지는 않기로 했어요.'],
+      ['10억 원만으로는 마음이 움직이지 않았지만, 그 돈으로 누군가를 도울 수 있다면 달랐어요.', '수술비를 마련할 수 있어도 그날을 간직하기로 했어요. 그 기억은 지금도 내게 어떤 힘을 주나요?'],
+    ],
+    conversation: '우리 둘만 기억하는 일 중에 절대 잊고 싶지 않은 날이 있어?',
+  },
+  {
+    slug: 'ten', theme: '다시 열 살', art: art.hay, followupArt: art.wanderer,
+    question: '지금의 기억 그대로\n열 살로 돌아갈까요?',
+    options: ['열 살로 돌아갈래요', '지금에 남을래요'],
+    followups: [
+      '지금 가장 소중한 사람과는 다시 만날 수 없다면요?',
+      '그때 딱 하루만 보내고 지금으로 돌아올 수 있다면요?',
+    ],
+    insights: [
+      ['소중한 사람과 다시 만나지 못해도 새로 시작하고 싶었어요. 열 살의 나에게 어떤 선택을 돌려주고 싶나요?', '다시 살 기회보다 지금 곁에 있는 사람과의 시간을 택했어요.'],
+      ['인생을 다시 쓰고 싶진 않아도, 하루쯤 돌아가 보고 싶은 순간은 있었어요.', '하루만 다녀올 수 있어도 지금에 남기로 했어요. 오늘의 어떤 순간이 훗날 그리워질까요?'],
+    ],
+    conversation: '열 살의 너를 딱 한 번 만난다면, 무슨 말을 해 주고 싶어?',
+  },
+] as const satisfies readonly Omit<Dilemma, 'reflection'>[]
+
+export const QUESTIONS = [...DILEMMAS, ...SPOTLIGHT]

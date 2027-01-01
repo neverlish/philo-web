@@ -41,8 +41,9 @@ it.each([null, { id: 'test-user' }])('keeps the home accessible without a check-
   mocks.auth.user = user
   render(<HomePage initialPhilosophers={[]} initialHasMore={false} />)
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('연인의 마음')
-  expect(screen.getByRole('button', { name: '지금 바로 듣고 싶어요' })).toBeEnabled()
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('나를 가장 사랑한 사람')
+  expect(screen.getByRole('button', { name: '이름을 확인할래요' })).toBeEnabled()
+  expect(screen.getByRole('button', { name: '나의 가치관 알아보기 · 7문항' })).toBeEnabled()
   expect(screen.getByText('철학 둘러보기')).toBeVisible()
   expect(screen.getByText('철학자 탐색')).toBeVisible()
   await waitFor(() => expect(mocks.capture).toHaveBeenCalledWith('home_viewed', expect.any(Object)))

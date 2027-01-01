@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Dilemma } from './dilemma'
+import { Dilemma, SingleQuestion } from './dilemma'
 import { DilemmaResult } from './dilemma-result'
-import { DILEMMAS } from '@/lib/dilemmas'
+import { DILEMMAS, QUESTIONS, SPOTLIGHT } from '@/lib/dilemmas'
 import { prepareDilemmaEntry } from '@/lib/dilemma-invite'
 
 const track = vi.hoisted(() => vi.fn())
@@ -14,6 +14,37 @@ afterEach(() => {
   window.history.replaceState({}, '', '/')
 })
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+
+it('keeps a standalone question separate from the seven-round portrait', () => {
+  render(<Dilemma />)
+  click('기억의 값')
+  click('기억을 지우고 10억을 받아요')
+  expect(screen.getByRole('heading')).toHaveTextContent('함께한 사람')
+  click('그 기억을 간직해요')
+  expect(screen.getByText(/함께한 사람의 몫/)).toBeVisible()
+  expect(track).toHaveBeenCalledWith('spotlight_completed', { topic: 'billion' })
+  click('다음 질문 · 다시 열 살')
+  expect(screen.getByRole('link', { name: '스토리 카드 저장' })).toHaveAttribute('href', '/questions/ten-story.jpg')
+  expect(track.mock.calls.some(([event]) => event.startsWith('dilemma_'))).toBe(false)
+  click('나의 가치관 알아보기 · 7문항')
+  expect(screen.getByRole('heading')).toHaveTextContent('연인의 마음')
+  expect(track).toHaveBeenCalledWith('dilemma_viewed', { round: 1 })
+})
+
+it.each(SPOTLIGHT)('opens $slug directly, revises the branch and shares no answers', scene => {
+  render(<SingleQuestion index={QUESTIONS.indexOf(scene)} />)
+  click(scene.options[0])
+  expect(screen.getByRole('heading')).toHaveTextContent(scene.followups[0])
+  click('이전으로')
+  click(scene.options[1])
+  expect(screen.getByRole('heading')).toHaveTextContent(scene.followups[1])
+  click(scene.options[0])
+  expect(screen.getByText(scene.insights[1][0])).toBeVisible()
+  expect(screen.getByRole('link', { name: /다음 질문/ })).not.toHaveAttribute('href', `/question/${scene.slug}`)
+  expect(screen.getByRole('link', { name: '스토리 카드 저장' })).toHaveAttribute('href', `/questions/${scene.slug}-story.jpg`)
+  expect(track).toHaveBeenCalledWith('question_completed')
+  expect(track).not.toHaveBeenCalledWith('dilemma_completed')
+})
 
 it('offers the same public story before and after answering an invitation, never the private follow-up', () => {
   history.replaceState({}, '', '/#duo=1.000')
@@ -31,6 +62,7 @@ it('offers the same public story before and after answering an invitation, never
 
 it('changes the follow-up on revision without exposing either choice in analytics', () => {
   render(<Dilemma />)
+  click('나의 가치관 알아보기 · 7문항')
   click('지금 바로 듣고 싶어요')
   expect(screen.getByRole('heading')).toHaveTextContent('면접')
   click('이전으로')
@@ -46,6 +78,7 @@ it('changes the follow-up on revision without exposing either choice in analytic
 
 it('compares each pair instead of scoring a personality, then starts a clean run', () => {
   render(<Dilemma />)
+  click('나의 가치관 알아보기 · 7문항')
   DILEMMAS.forEach((scene, i) => {
     click(scene.options[i % 2])
     click(scene.options[0])

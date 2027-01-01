@@ -2,11 +2,13 @@ import posthog from 'posthog-js'
 
 type PracticeEvent =
   | 'home_collection_clicked' | 'home_question_clicked' | 'question_story_clicked'
+  | 'spotlight_viewed' | 'spotlight_switch_clicked' | 'spotlight_choice_clicked'
+  | 'spotlight_followup_clicked' | 'spotlight_completed' | 'spotlight_portrait_clicked'
   | `${'guess' | 'gift' | 'question'}_${'share_clicked' | 'link_clicked' | 'share_completed' | 'link_copied' | 'send_failed' | 'viewed' | 'home_clicked' | 'completed'}`
   | `${'guess' | 'gift'}_${'entry_clicked' | 'invite_viewed' | 'invalid_viewed' | 'reply_clicked' | 'edit_clicked' | 'profile_clicked'}`
   | 'guess_choice_clicked' | 'guess_back_clicked' | 'guess_result_viewed'
   | 'gift_pick_clicked' | 'gift_remove_clicked' | 'gift_swap_clicked' | 'gift_gallery_clicked'
-  | 'question_choice_clicked' | 'question_back_clicked' | 'question_quiz_clicked'
+  | 'question_choice_clicked' | 'question_back_clicked' | 'question_quiz_clicked' | 'question_next_clicked'
   | 'exhibition_entry_clicked' | 'exhibition_viewed' | 'exhibition_pick_clicked' | 'exhibition_remove_clicked'
   | 'exhibition_swap_clicked' | 'exhibition_completed' | 'exhibition_edit_clicked' | 'exhibition_restart_clicked'
   | 'exhibition_home_clicked' | 'exhibition_gallery_clicked' | 'exhibition_profile_clicked'
@@ -40,6 +42,7 @@ type PracticeEvent =
   | 'dialogue_prescription_requested' | 'dialogue_prescription_received' | 'dialogue_prescription_failed'
 
 type PracticeProperties = {
+  topic?: 'love' | 'billion' | 'ten'
   round?: number
   entry?: boolean
   intent?: 'explore' | 'summarize'
@@ -58,6 +61,7 @@ export function trackPractice(event: PracticeEvent, properties: PracticeProperti
   try {
     if (posthog.has_opted_out_capturing()) return
     const safe: PracticeProperties = {}
+    if (event.startsWith('spotlight_') && ['love', 'billion', 'ten'].includes(properties.topic ?? '')) safe.topic = properties.topic
     if (event.startsWith('dilemma_') && Number.isInteger(properties.round) && properties.round! >= 1 && properties.round! <= 7) safe.round = properties.round
     if (typeof properties.entry === 'boolean') safe.entry = properties.entry
     if (typeof properties.interrupted === 'boolean') safe.interrupted = properties.interrupted

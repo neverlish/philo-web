@@ -109,6 +109,33 @@
 .credit { right: var(--gutter); color: #fff5db; }
 .discover { left: var(--gutter); }
 .panel { width: min(55%, 765px); }
+.selector {
+  display: flex;
+  width: fit-content;
+  gap: clamp(12px, 4vw, 28px);
+  border-bottom: 1px solid #fff8e955;
+}
+.selector button {
+  min-height: 44px;
+  color: var(--cream);
+  font-size: clamp(13px, 1.05vw, 16px);
+  letter-spacing: .045em;
+  margin-bottom: -1px;
+  padding-inline: 2px;
+  border-bottom: 2px solid transparent;
+}
+.selector button[aria-pressed="true"] { border-color: currentColor; color: var(--gold); font-weight: 600; }
+.selector button:hover { color: var(--gold); }
+.switchMode {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold);
+  font-size: 14px;
+}
+.switchMode:hover { text-decoration: underline; text-underline-offset: 5px; }
+.cover .page:has(.pair) .switchMode { margin-left: 18px; font-size: 13px; }
 .eyebrow {
   display: flex;
   align-items: center;
@@ -165,7 +192,9 @@
   .cover .page:has(.pair) h1 { font-size: clamp(22px, 6.4vw, 28px); }
   .cover .page:has(.pair) > p { line-height: 1.7; }
   .cover .page:has(.pair) .next { margin-top: 16px; }
-  .cover .page:has(.pair) > button:last-child { margin-top: 0; }
+  .cover .page:has(.pair) > button { margin-top: 0; }
+  .cover:has(.selector) { padding-top: max(95px, 24svh); }
+  .cover:has(.selector) h1 { font-size: clamp(23px, 7.35vw, 44px); }
   .cover::after { background: linear-gradient(180deg, #17120a88, transparent 20%); }
   .cover h1 { font-size: clamp(26px, 7.8vw, 44px); margin-block: 14px 22px; }
   .cover .option, .cover .next { font-size: 16px; min-height: 56px; padding: 10px 16px; }

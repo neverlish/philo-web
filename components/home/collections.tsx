@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { DILEMMAS } from '@/lib/dilemmas'
+import { DILEMMAS, SPOTLIGHT } from '@/lib/dilemmas'
 import { trackPractice } from '@/lib/posthog/practice-events'
 import styles from './collections.module.css'
 
@@ -30,7 +30,7 @@ export function Collections() {
     </div>)}
     <h2>한 번에 한 질문</h2>
     <div className={styles.topics}>
-      {DILEMMAS.map(scene => <Link key={scene.slug} href={`/question/${scene.slug}`} prefetch={false}
+      {[...SPOTLIGHT, ...DILEMMAS].map(scene => <Link key={scene.slug} href={`/question/${scene.slug}`} prefetch={false}
         onClick={() => trackPractice('home_question_clicked')}>
         {scene.theme}<ArrowUpRight aria-hidden size={15} />
       </Link>)}

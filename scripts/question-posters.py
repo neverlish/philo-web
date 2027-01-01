@@ -21,7 +21,7 @@ def scenes():
         subprocess.run(['node_modules/.bin/tsc', '--skipLibCheck', '--target', 'es2020',
                         '--module', 'commonjs', '--outDir', tmp, 'lib/dilemmas.ts'], check=True)
         return json.loads(subprocess.check_output([
-            'node', '-e', 'console.log(JSON.stringify(require(process.argv[1]).DILEMMAS))',
+            'node', '-e', 'console.log(JSON.stringify(require(process.argv[1]).QUESTIONS))',
             str(Path(tmp) / 'dilemmas.js'),
         ]))
 
@@ -54,7 +54,7 @@ def panorama():
 def poster(name, source, label, title, focus, vertical=False, options=None):
     width, height = (1080, 1920) if vertical else (1200, 630)
     image = ImageOps.fit(source, (width, height), Image.Resampling.LANCZOS,
-                         centering=(.69 if name == 'truth' else .5, focus))
+                         centering=(.69 if name in ('truth', 'love') else .5, focus))
     if vertical:
         opacity = [int(255 * (.09 + .8 * min(1, max(0, (y / height - .18) / .55)))) for y in range(height)]
         mask = Image.new('L', (1, height))
@@ -95,7 +95,7 @@ if __name__ == '__main__':
     kiss = panorama()
     for scene in scenes():
         name = scene['slug']
-        source = kiss if name == 'truth' else Image.open(PUBLIC / scene['art']['src'].lstrip('/')).convert('RGB')
+        source = kiss if scene['art']['src'].endswith('klimt-kiss-pd.webp') else Image.open(PUBLIC / scene['art']['src'].lstrip('/')).convert('RGB')
         for vertical in (False, True):
             poster(name, source, scene['theme'], scene['question'], scene['art']['focus'] / 100,
                    vertical, scene['options'])
