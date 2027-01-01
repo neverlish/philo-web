@@ -8,6 +8,7 @@ and authentication identification are unchanged.
 
 | Area | Events |
 | --- | --- |
+| Anonymous comparison | `question_poll_viewed`, `question_poll_join_clicked`, `question_poll_refresh_clicked`, `question_poll_submitted`, `question_poll_duplicate`, `question_poll_failed` |
 | Home standalone questions | `spotlight_viewed`, `spotlight_switch_clicked`, `spotlight_choice_clicked`, `spotlight_followup_clicked`, `spotlight_completed`, `spotlight_portrait_clicked` |
 | Home collection and stories | `home_collection_clicked`, `home_question_clicked`, `question_story_clicked` (download request, not a confirmed save) |
 | Friend quiz | `guess_entry_clicked`, `guess_viewed`, `guess_completed`, `guess_invite_viewed`, `guess_result_viewed`, `guess_reply_clicked` |
@@ -33,6 +34,13 @@ Client properties are allowlisted in `practice-events.ts`: entry mode, intent,
 turn count, fixed failure/end reason, interruption flag, and schema version.
 No concern, answer, reflection, selected answer, or raw error is included.
 Completion means the user submitted the practice, not that learning was proven.
+
+The comparison reads totals after a round. Only an explicit opt-in sends
+the first choice and whether it changed to the poll API. No receipt, choice,
+change flag, or count enters analytics. `question_poll_submitted` counts
+confirmed new votes only. Participation is per question and browser storage,
+not verified unique people. Clearing storage or changing devices can allow
+another response. Each follow-up rate uses only its own first-choice group.
 
 For `guess`, `gift` and `question`, `_link_copied` and `_share_completed`
 mean the browser API resolved, not message delivery. `_send_failed` offers

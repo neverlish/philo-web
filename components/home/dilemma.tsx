@@ -10,6 +10,7 @@ import { decodeInvite } from '@/lib/dilemma-invite'
 import { art, type Artwork } from '@/lib/dilemma-art'
 import { trackPractice } from '@/lib/posthog/practice-events'
 import { DilemmaResult } from './dilemma-result'
+import { QuestionPoll } from './question-poll'
 import styles from './dilemma.module.css'
 
 const total = DILEMMAS.length
@@ -192,6 +193,7 @@ function DilemmaRun({ code, single, onPick }: {
             <p className="mt-2 font-serif text-lg">{scene.options[second]}</p>
           </div>
           <p className="mt-6 break-keep text-base leading-8">{'reflection' in scene ? scene.reflection : scene.insights[first][second]}</p>
+          <QuestionPoll key={scene.slug} slug={scene.slug} first={first} second={second} />
           {single !== undefined ? <>
             <p className="mt-4 border-l-2 border-[#ffdb96] pl-4 font-serif leading-7">{scene.conversation}</p>
             {spotlight ? (
@@ -220,7 +222,7 @@ function DilemmaRun({ code, single, onPick }: {
           <a href={`/questions/${scene.slug}-story.jpg`} download={`오늘의철학-${scene.slug}.jpg`}
             onClick={() => trackPractice('question_story_clicked')}><ImageDown size={16} /> 스토리 카드 저장</a>
         </div>}
-        {step === 0 && !(spotlight && onPick) && <p className={`mt-1 text-center text-xs leading-5 text-muted ${styles.hint}`}>{single !== undefined ? '로그인 없이 한 문제 · 답은 전송되지 않아요.' :
+        {step === 0 && !(spotlight && onPick) && <p className={`mt-1 text-center text-xs leading-5 text-muted ${styles.hint}`}>{single !== undefined ? '로그인 없이 한 문제 · 답은 자동으로 전송되지 않아요.' :
           <>로그인 없이 7문항 · {friend ? '내 답은 자동으로 전송되지 않아요.' : '끝에서 나의 가치관 초상화를 만나요.'}</>}</p>}
         {!finished && step > 0 && <button className="mt-2 inline-flex min-h-11 items-center gap-2 text-xs text-muted" onClick={() => {
             if (single !== undefined) trackPractice('question_back_clicked')

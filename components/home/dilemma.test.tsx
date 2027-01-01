@@ -7,6 +7,7 @@ import { prepareDilemmaEntry } from '@/lib/dilemma-invite'
 
 const track = vi.hoisted(() => vi.fn())
 vi.mock('@/lib/posthog/practice-events', () => ({ trackPractice: track }))
+vi.mock('./question-poll', () => ({ QuestionPoll: () => null }))
 afterEach(() => {
   cleanup()
   track.mockClear()

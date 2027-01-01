@@ -1,6 +1,8 @@
 import posthog from 'posthog-js'
 
 type PracticeEvent =
+  | 'question_poll_viewed' | 'question_poll_join_clicked' | 'question_poll_refresh_clicked'
+  | 'question_poll_submitted' | 'question_poll_duplicate' | 'question_poll_failed'
   | 'home_collection_clicked' | 'home_question_clicked' | 'question_story_clicked'
   | 'spotlight_viewed' | 'spotlight_switch_clicked' | 'spotlight_choice_clicked'
   | 'spotlight_followup_clicked' | 'spotlight_completed' | 'spotlight_portrait_clicked'

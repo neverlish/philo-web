@@ -10,6 +10,7 @@ import { SocialLink } from './social-link'
 
 const track = vi.hoisted(() => vi.fn())
 vi.mock('@/lib/posthog/practice-events', () => ({ trackPractice: track }))
+vi.mock('@/components/home/question-poll', () => ({ QuestionPoll: () => null }))
 
 afterEach(() => {
   cleanup()
