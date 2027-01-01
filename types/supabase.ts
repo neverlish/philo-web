@@ -589,7 +589,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      question_poll_v1: {
+        Args: { p_slug: string; p_receipt?: string; p_first?: number; p_changed?: boolean }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
