@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props) {
   const title = scene.question.replace('\n', ' ')
   const description = `너라면 어떻게 할래? ${scene.options.join(' vs ')}. 조건이 달라져도 같은 선택을 할까요?`
   const url = `/question/${slug}`
-  const images = [scene.slug === 'truth' ? '/explorer/kiss-cover.webp' : scene.art.src]
+  const images = [{ url: `/questions/${slug}.jpg`, width: 1200, height: 630, alt: title }]
   return {
     title, description, alternates: { canonical: url },
     openGraph: { title, description, url, images },

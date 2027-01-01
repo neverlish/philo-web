@@ -24,7 +24,7 @@ export const DILEMMAS: readonly Dilemma[] = [
     slug: 'truth', theme: '진실과 배려',
     art: art.kiss,
     followupArt: art.table,
-    question: '연인의 마음이 변했다면,\n바로 알고 싶나요?',
+    question: '연인의 마음이 떠났다면,\n지금 알고 싶나요?',
     options: ['지금 바로 듣고 싶어요', '조금 뒤에 듣고 싶어요'],
     followups: [
       '내일 아침에 일 년간 준비한 면접이 있다면, 언제 듣고 싶나요?',
