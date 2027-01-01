@@ -4,6 +4,7 @@ export type Choice = 0 | 1
 type Pair = readonly [string, string]
 
 type Dilemma = {
+  slug: string
   theme: string
   art: Artwork
   followupArt: Artwork
@@ -20,7 +21,7 @@ type Dilemma = {
 // follow-up depends on the first answer, never a score or personality label.
 export const DILEMMAS: readonly Dilemma[] = [
   {
-    theme: '진실과 배려',
+    slug: 'truth', theme: '진실과 배려',
     art: art.kiss,
     followupArt: art.table,
     question: '연인의 마음이 변했다면,\n바로 알고 싶나요?',
@@ -37,7 +38,7 @@ export const DILEMMAS: readonly Dilemma[] = [
     conversation: '내가 힘든 얘기를 꺼내야 할 때, 너는 언제 듣고 싶어?',
   },
   {
-    theme: '우정과 공정함',
+    slug: 'fairness', theme: '우정과 공정함',
     art: art.friends,
     followupArt: art.distance,
     question: '막차를 기다리는 내게 친구가\n줄에 끼워 달라고 한다면?',
@@ -54,7 +55,7 @@ export const DILEMMAS: readonly Dilemma[] = [
     conversation: '만약 우리 둘이 줄 맨 끝에 있었다면, 어떤 예외까지 받아들일 수 있을까?',
   },
   {
-    theme: '기억과 나',
+    slug: 'memory', theme: '기억과 나',
     art: art.sunrise,
     followupArt: art.window,
     question: '가장 아픈 기억 하나를\n지울 수 있다면요?',
@@ -71,7 +72,7 @@ export const DILEMMAS: readonly Dilemma[] = [
     conversation: '힘들었던 날에서 한 장면만 남길 수 있다면 어떤 순간이었으면 좋겠어?',
   },
   {
-    theme: '명예와 선의',
+    slug: 'generosity', theme: '명예와 선의',
     art: art.discussion,
     followupArt: art.cave,
     question: '큰돈을 기부한다면\n이름을 밝힐 건가요?',
@@ -88,7 +89,7 @@ export const DILEMMAS: readonly Dilemma[] = [
     conversation: '다른 사람도 따라 하게 하려면 내가 한 좋은 일을 어떻게 알리는 게 좋을까?',
   },
   {
-    theme: '자유와 안정',
+    slug: 'work', theme: '자유와 안정',
     art: art.wanderer,
     followupArt: art.hay,
     question: '월급이 절반으로 줄어도\n좋아하는 일을 할까요?',
@@ -105,7 +106,7 @@ export const DILEMMAS: readonly Dilemma[] = [
     conversation: '돈 걱정 없이 딱 일 년을 쓸 수 있다면, 무슨 일을 해보고 싶어?',
   },
   {
-    theme: '약속과 책임',
+    slug: 'promise', theme: '약속과 책임',
     art: art.ship,
     followupArt: art.temeraire,
     question: '여행을 떠나는 날에 친구가\n이사를 도와 달라고 한다면?',
@@ -122,7 +123,7 @@ export const DILEMMAS: readonly Dilemma[] = [
     conversation: '우리 약속을 미뤄야 할 때, 어떤 말부터 해주면 좋겠어?',
   },
   {
-    theme: '행복과 현실',
+    slug: 'dream', theme: '행복과 현실',
     art: art.night,
     followupArt: art.shadow,
     question: '원하는 삶을 꿈속에서\n평생 살 수 있다면요?',

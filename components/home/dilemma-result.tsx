@@ -7,6 +7,7 @@ import type { Choice } from '@/lib/dilemmas'
 import { trackPractice } from '@/lib/posthog/practice-events'
 import { renderPortrait } from '@/lib/portrait-image'
 import { CardImageActions } from '@/components/share/card-image-actions'
+import { QuizInvitation } from './friend-quiz'
 import styles from './dilemma.module.css'
 
 const subscribeOnce = () => () => {}
@@ -140,6 +141,7 @@ export function DilemmaResult({ answers, friend }: { answers: Choice[]; friend: 
       }}>장면별로 둘의 답 보기 ↓</button>
     </> : <Portrait result={result} />}
     <Invitation answers={answers} />
+    <QuizInvitation answers={answers.filter((_, i) => i % 2 === 0)} />
     {comparison && <Portrait result={result} />}
     <p className="mt-4 text-xs leading-5 text-muted">이번 일곱 장면만 돌아본 기록이에요. 성격이나 관계를 평가하는 점수는 아니에요.</p>
     <h2 ref={details} tabIndex={-1} className="mt-7 scroll-mt-20 font-serif text-xl outline-none">{friend ? '둘의 답 나란히 보기' : '장면별로 돌아보기'}</h2>

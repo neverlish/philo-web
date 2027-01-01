@@ -6,6 +6,8 @@
   border-bottom: 1px solid #35463d33;
 }
 
+.opening { padding-block: .75rem .5rem; }
+.opening figure { margin-top: .75rem; }
 .option, .next {
   display: flex;
   align-items: center;

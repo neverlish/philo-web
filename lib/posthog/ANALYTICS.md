@@ -8,6 +8,9 @@ and authentication identification are unchanged.
 
 | Area | Events |
 | --- | --- |
+| Friend quiz | `guess_entry_clicked`, `guess_viewed`, `guess_completed`, `guess_invite_viewed`, `guess_result_viewed`, `guess_reply_clicked` |
+| Gallery gifts | `gift_entry_clicked`, `gift_viewed`, `gift_completed`, `gift_invite_viewed`, `gift_reply_clicked` |
+| Single dilemma | `question_viewed`, `question_choice_clicked`, `question_completed`, `question_quiz_clicked` |
 | Gallery | `gallery_entry_clicked`, `gallery_viewed`, `gallery_detail_clicked`, `gallery_markers_clicked`, `gallery_work_clicked`, `gallery_next_clicked`, `gallery_home_clicked`, `gallery_profile_clicked` |
 | Gallery links | `gallery_link_clicked`, `gallery_link_copied`, `gallery_copy_failed` |
 | Personal exhibition | `exhibition_entry_clicked`, `exhibition_viewed`, `exhibition_pick_clicked`, `exhibition_remove_clicked`, `exhibition_swap_clicked`, `exhibition_completed`, `exhibition_edit_clicked`, `exhibition_restart_clicked` |
@@ -26,6 +29,14 @@ Client properties are allowlisted in `practice-events.ts`: entry mode, intent,
 turn count, fixed failure/end reason, interruption flag, and schema version.
 No concern, answer, reflection, selected answer, or raw error is included.
 Completion means the user submitted the practice, not that learning was proven.
+
+For `guess`, `gift` and `question`, `_link_copied` and `_share_completed`
+mean the browser API resolved, not message delivery. `_send_failed` offers
+manual copy. On link events, `entry: true` denotes a reply from a received
+quiz/gift or sharing from a single question page. Count actual invite opens
+separately; these are not necessarily new people. `_invalid_viewed` means
+a malformed quiz or gift. `question_viewed` uses `entry: true` for the
+public `?via=share` marker, never a sender identifier or answer.
 
 API outcomes are scheduled after the response using the initialized client's
 distinct/session IDs. Requests without valid correlation headers are skipped.

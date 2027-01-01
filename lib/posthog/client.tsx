@@ -15,7 +15,7 @@ if (typeof window !== 'undefined' && process.env.NODE_ENV === 'production') {
       for (const key of ['$current_url', '$referrer', '$prev_pageview_url']) {
         const value = event.properties[key]
         if (typeof value === 'string') {
-          event.properties[key] = value.replace(/#duo=.*/, '').replace(/([?#&])vs=[^&#]*/g, '$1vs=redacted')
+          event.properties[key] = value.replace(/#(?:duo|guess|gift)=.*/, '').replace(/([?#&])vs=[^&#]*/g, '$1vs=redacted')
         }
       }
       return event

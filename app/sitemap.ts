@@ -5,6 +5,7 @@ import { getPhilosopherPath } from '@/lib/philosopher-slugs'
 import { WISDOM_TOPIC_LIST } from '@/lib/wisdom-topics'
 import { PHILOSOPHER_PAGE_UPDATED_AT } from '@/lib/philosopher-guides'
 import { gallery, galleryPath } from '@/lib/gallery'
+import { DILEMMAS } from '@/lib/dilemmas'
 import { EXPLORER_PAGES, EXPLORER_SLUGS } from '@/lib/explorer/pages'
 import { PAGE_VISUALS, visualPath, EXPLORER_UPDATED_AT } from '@/lib/explorer/visual-assets'
 
@@ -67,6 +68,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/practice/recurrence`, lastModified: '2026-12-14', images: [`${siteUrl}/explorer/friedrich-wanderer-pd.webp`], changeFrequency: 'monthly', priority: 0.8 },
     ...typeResultUrls,
     ...wisdomUrls,
+    { url: `${siteUrl}/guess`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteUrl}/gallery/gift`, images: [`${siteUrl}/explorer/exhibition-cover.webp`], changeFrequency: 'monthly', priority: 0.8 },
+    ...DILEMMAS.map(scene => ({
+      url: `${siteUrl}/question/${scene.slug}`,
+      images: [`${siteUrl}${scene.art.src}`],
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     { url: `${siteUrl}/gallery/mine`, images: [`${siteUrl}/explorer/exhibition-cover.webp`], changeFrequency: 'monthly', priority: 0.8 },
     ...gallery.map(work => ({
       url: `${siteUrl}${galleryPath(work)}`,

@@ -173,6 +173,18 @@ export function HomePage({ initialPhilosophers, initialHasMore, serverDate }: Ho
 
       <main className="flex-1 flex flex-col px-6 pt-2 pb-32 overflow-y-auto">
         <Dilemma />
+        <div className="grid grid-cols-2 gap-3 border-b border-[#35463d]/20 py-3 text-[#293c32]">
+          <Link href="/guess" prefetch={false} onClick={() => trackPractice('guess_entry_clicked')}>
+            <Image src="/explorer/academy-scene-v1.webp" width={1536} height={1024} sizes="(max-width: 448px) 44vw, 194px" className="aspect-[2.35] w-full object-cover" alt="" />
+            <span className="mt-2 flex items-center justify-between font-serif text-[15px]">친구 퀴즈 만들기 <ArrowRight size={14} /></span>
+            <span className="mt-1 block break-keep text-xs text-muted">너는 나를 얼마나 잘 알아?</span>
+          </Link>
+          <Link href="/gallery/gift" prefetch={false} onClick={() => trackPractice('gift_entry_clicked')}>
+            <Image src="/explorer/exhibition-cover.webp" width={1200} height={630} sizes="(max-width: 448px) 44vw, 194px" className="aspect-[2.35] w-full object-cover" alt="" />
+            <span className="mt-2 flex items-center justify-between font-serif text-[15px]">그림 선물하기 <ArrowRight size={14} /></span>
+            <span className="mt-1 block break-keep text-xs text-muted">너를 생각하며 고른 세 점</span>
+          </Link>
+        </div>
         <div className="grid grid-cols-2 gap-3 border-b border-[#35463d]/20 py-4 text-[#293c32]">
           <Link href="/council" prefetch={false} onClick={() => trackPractice('council_entry_clicked')}>
             <Image src="/explorer/council-cover.webp" width={1200} height={630} sizes="(max-width: 448px) 44vw, 194px" className="aspect-[2.25] w-full object-cover object-[50%_38%]" alt="" />

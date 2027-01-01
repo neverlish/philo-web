@@ -1,6 +1,8 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
+import { SocialLink } from '@/components/share/social-link'
 import { ArrowLeft, ArrowRight, Maximize2, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { DILEMMAS, type Choice } from '@/lib/dilemmas'
@@ -57,52 +59,71 @@ export function Dilemma() {
   return <DilemmaRun key={code} code={code} />
 }
 
-function DilemmaRun({ code }: { code: string | null }) {
+export function SingleQuestion({ index }: { index: number }) {
+  return <div className="mx-auto min-h-dvh max-w-md px-6 pb-12 text-[#293c32]">
+    <header className="flex items-center justify-between border-b border-current/20 py-2 text-sm">
+      <Link href="/" className="flex min-h-11 items-center gap-2" onClick={() => trackPractice('question_home_clicked')}><ArrowLeft size={16} /> 오늘의철학</Link>
+      <span>한 장면 · 두 번의 선택</span>
+    </header>
+    <main><DilemmaRun code={null} single={index} /></main>
+  </div>
+}
+
+function DilemmaRun({ code, single }: { code: string | null; single?: number }) {
   // Each scene has three beats: a choice, a changed circumstance, a reflection.
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Choice[]>([])
   const heading = useRef<HTMLHeadingElement>(null)
   const lastStep = useRef<number | null>(null)
-  const index = Math.floor(step / 3)
+  const index = single ?? Math.floor(step / 3)
   const phase = step % 3
+  const progress = single === undefined ? index : phase
   const finished = index === total
   const scene = DILEMMAS[index]
-  const first = answers[index * 2]
-  const second = answers[index * 2 + 1]
+  const offset = single === undefined ? index * 2 : 0
+  const first = answers[offset]
+  const second = answers[offset + 1]
   const friend = code ? decodeInvite(code) : null
 
   useEffect(() => {
     // The server renders the solo entry before hydration reads the invitation.
-    if (code !== readInvite()) return
+    if (single === undefined && code !== readInvite()) return
     if (lastStep.current === step) return
     if (lastStep.current === null && code && code !== 'invalid') trackPractice('dilemma_invite_viewed')
     if (lastStep.current !== null) {
       heading.current?.focus({ preventScroll: true })
       heading.current?.closest('section')?.scrollIntoView?.({ block: 'start' })
     }
+    const entering = lastStep.current === null
     lastStep.current = step
-    if (finished) {
+    if (single !== undefined) {
+      if (entering) trackPractice('question_viewed', { entry: new URLSearchParams(location.search).get('via') === 'share' })
+      if (phase === 2) trackPractice('question_completed')
+    } else if (finished) {
       trackPractice('dilemma_completed')
       trackPractice(code && code !== 'invalid' ? 'dilemma_comparison_viewed' : 'dilemma_portrait_viewed')
     } else if (phase === 0) trackPractice('dilemma_viewed', { round: index + 1 })
     else if (phase === 1) trackPractice('dilemma_followup_viewed', { round: index + 1 })
     else trackPractice('dilemma_round_completed', { round: index + 1 })
-  }, [code, finished, index, phase, step])
+  }, [code, finished, index, phase, single, step])
 
   function choose(choice: Choice) {
-    trackPractice(phase === 0 ? 'dilemma_choice_clicked' : 'dilemma_followup_clicked', { round: index + 1 })
-    setAnswers([...answers.slice(0, index * 2 + phase), choice])
+    if (single !== undefined) trackPractice('question_choice_clicked')
+    else trackPractice(phase === 0 ? 'dilemma_choice_clicked' : 'dilemma_followup_clicked', { round: index + 1 })
+    setAnswers([...answers.slice(0, offset + phase), choice])
     setStep(step + 1)
   }
 
   return (
-    <section aria-labelledby="dilemma-title" data-private className={`ph-no-capture ph-mask scroll-mt-16 ${styles.book}`}>
+    <section aria-labelledby="dilemma-title" data-private className={`ph-no-capture ph-mask scroll-mt-16 ${styles.book} ${step === 0 && single === undefined ? styles.opening : ''}`}>
       <div className="flex items-center justify-between text-xs tracking-widest">
         <span>오늘의 딜레마 · {finished ? '돌아보기' : scene.theme}</span>
-        <span className="font-serif tabular-nums"><b>{number(Math.min(index + 1, total))}</b> / {number(total)}</span>
+        {single === undefined ? <span className="font-serif tabular-nums"><b>{number(Math.min(index + 1, total))}</b> / {number(total)}</span> :
+          <span>{['첫 선택', '한 가지 더', '돌아보기'][phase]}</span>}
       </div>
       <div aria-hidden="true" className="mt-3 flex gap-1">
-        {DILEMMAS.map((item, i) => <span key={item.theme} className={`h-0.5 flex-1 ${i <= index ? 'bg-[#985334]' : 'bg-[#ded8ca]'}`} />)}
+        {Array.from({ length: single === undefined ? total : 2 }, (_, i) =>
+          <span key={i} className={`h-0.5 flex-1 ${i <= progress ? 'bg-[#985334]' : 'bg-[#ded8ca]'}`} />)}
       </div>
       <div key={step} className={styles.page}>
         {step === 0 && friend && <p className="mt-4 border-l-2 border-[#985334] pl-3 text-sm leading-6">친구가 보낸 딜레마예요. 일곱 장면을 마치면 둘의 선택을 나란히 볼 수 있어요.</p>}
@@ -131,9 +152,12 @@ function DilemmaRun({ code }: { code: string | null }) {
             <p className="mt-2 font-serif text-lg">{scene.options[second]}</p>
           </div>
           <p className="mt-6 break-keep text-base leading-8">{scene.reflection}</p>
-          <button className={styles.next} onClick={() => { trackPractice('dilemma_next_clicked', { round: index + 1 }); setStep(step + 1) }}>
+          {single !== undefined ? <>
+            <p className="mt-4 border-l-2 border-[#985334] pl-4 font-serif leading-7">{scene.conversation}</p>
+            <Link href="/guess" className={styles.next} onClick={() => trackPractice('question_quiz_clicked')}>친구 퀴즈 7문제 만들기 <ArrowRight size={17} /></Link>
+          </> : <button className={styles.next} onClick={() => { trackPractice('dilemma_next_clicked', { round: index + 1 }); setStep(step + 1) }}>
             {index === total - 1 ? (friend ? '친구와 내 답 비교하기' : '내 선택 모아보기') : '다음 딜레마'} <ArrowRight size={18} />
-          </button>
+          </button>}
         </> : <>
           <SceneArt artwork={phase === 0 ? scene.art : scene.followupArt} followup={phase === 1} preload={step === 0} />
           <div className="mt-4 space-y-2.5">
@@ -146,9 +170,13 @@ function DilemmaRun({ code }: { code: string | null }) {
             ))}
           </div>
         </>}
-        {step === 0 ? <p className="mt-4 text-center text-xs leading-5 text-muted">로그인 없이 7문항 · {friend ? '내 답은 자동으로 전송되지 않아요.' : '끝에서 나의 가치관 초상화를 만나요.'}</p> :
+        {!finished && phase !== 1 && <SocialLink kind="question" compact reply={single !== undefined}
+          path={`/question/${scene.slug}?via=share`} text={`너라면 어떻게 할래? ${scene.question.replace('\n', ' ')}`} />}
+        {step === 0 ? <p className="mt-1 text-center text-xs leading-5 text-muted">{single !== undefined ? '로그인 없이 한 문제 · 답은 전송되지 않아요.' :
+          <>로그인 없이 7문항 · {friend ? '내 답은 자동으로 전송되지 않아요.' : '끝에서 나의 가치관 초상화를 만나요.'}</>}</p> :
           !finished && <button className="mt-2 inline-flex min-h-11 items-center gap-2 text-xs text-muted" onClick={() => {
-            trackPractice('dilemma_back_clicked', { round: index + 1 })
+            if (single !== undefined) trackPractice('question_back_clicked')
+            else trackPractice('dilemma_back_clicked', { round: index + 1 })
             setStep(step - 1)
           }}><ArrowLeft size={14} /> 이전으로</button>}
       </div>
